@@ -8,15 +8,15 @@
     "min_mm": [
       -10.0,
       0.0,
-      -34.3
+      -0.0
     ],
     "size_mm": [
       600.0,
       1450.0,
-      204.3
+      170.0
     ],
-    "solid_count": 12,
-    "volume_mm3": 11537513.4972
+    "solid_count": 10,
+    "volume_mm3": 11309381.9615
   },
   "parts": {
     "extrusion-40120-1450": {
@@ -75,25 +75,6 @@
       ],
       "solid_count": 1,
       "volume_mm3": 386299.181
-    },
-    "plate-mount": {
-      "max_mm": [
-        118.9,
-        154.3,
-        6.35
-      ],
-      "min_mm": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "size_mm": [
-        118.9,
-        154.3,
-        6.35
-      ],
-      "solid_count": 1,
-      "volume_mm3": 114065.7678
     },
     "plate-side": {
       "max_mm": [
