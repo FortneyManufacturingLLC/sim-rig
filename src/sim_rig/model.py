@@ -1,15 +1,12 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""TK Racing Pro assembly geometry.
+"""Fortney Sim Rig assembly geometry.
 
-The chassis is ten bodies: seven 40-series aluminium extrusions and three aluminium
-plates (two unique designs: the side plate x2 and the deck top plate).  The two
-transducer mounting plates from the early Fusion draft are intentionally not part
-of the rig.  :func:`build_assembly` returns the full chassis as one Compound in the
-Fusion reference frame; :func:`build_parts` returns the five unique manufactured
-parts for per-part exports.
+The rig is twenty bodies: the ten-body TK Racing Pro baseline chassis plus the
+superstructure carried over from the reference Pro Rig and Fortney's rebuild
+additions.  The shifter side arm is deliberately not carried over.
 
-Instance order of :func:`build_instances` (the reference STEP body index each one
-corresponds to is in brackets):
+Instance order of :func:`build_instances` (the reference STEP body index each
+chassis body corresponds to is in brackets):
 
 ====  ===========================================================
  0    rail, 40120 x 1450, left            [ref 1]
@@ -22,6 +19,16 @@ corresponds to is in brackets):
  7    top deck plate, 600 x 360 x 10      [ref 9]
  8    4040 crossbar x 580, deck front     [ref 10, 4040 scale corrected]
  9    4040 crossbar x 580, deck rear      [ref 11, 4040 scale corrected]
+ 10   existing Pro Rig upright, left       (4080 x 760, Y 800..880)
+ 11   existing Pro Rig upright, right      (4080 x 760, Y 800..880)
+ 12   existing Pro Rig wheel mount plate   (approx reference, Y 676..680)
+ 13   wheel mount bracket, left            (approx reference)
+ 14   wheel mount bracket, right           (approx reference)
+ 15   upper 40120 side beam, left          (Fortney mod, Z 240..360)
+ 16   upper 40120 side beam, right         (Fortney mod, Z 240..360)
+ 17   upper 40120 front crossmember        (Fortney mod, Y 1410..1450)
+ 18   donor 4080 front upright, left       (Fortney mod, Y 1370..1450)
+ 19   donor 4080 front upright, right      (Fortney mod, Y 1370..1450)
 ====  ===========================================================
 """
 from __future__ import annotations
@@ -32,9 +39,10 @@ from build123d import Compound, Location, Part
 from OCP.gp import gp_Trsf
 from OCP.TopLoc import TopLoc_Location
 
-from .params import PROFILES, VARIANTS, CrossmemberParams, RigParams
+from .params import PROFILES, VARIANTS, CrossmemberParams, RigParams, UprightPairParams
 from .plates import build_side_plate, build_top_plate
 from .profiles import extrude_profile
+from .superstructure import build_wheel_mount_bracket, build_wheel_mount_plate
 
 DEFAULT_VARIANT = "standard"
 
@@ -63,27 +71,63 @@ def _part_key(profile: str, length_mm: float) -> str:
     return f"extrusion-{profile}-{length_mm:g}"
 
 
+def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
+    """Collect every extrusion profile/length the rig uses for :func:`build_parts`."""
+    lengths: dict[str, set[float]] = {}
+
+    def add(profile: str, length: float) -> None:
+        lengths.setdefault(profile, set()).add(length)
+
+    add(params.rail_profile, params.rail_length_mm)
+    for crossmember in params.crossmembers:
+        add(params.crossmember_profile, crossmember.length_mm)
+    for bar in params.deck_crossbars:
+        add(params.deck_crossbar_profile, bar.length_mm)
+    add(params.upper_layer.profile, params.upper_layer.side_length_mm)
+    add(params.upper_layer.profile, params.upper_layer.front_crossmember_length_mm)
+    for pair in (params.existing_uprights, params.front_uprights):
+        add(pair.profile, pair.length_mm)
+    return lengths
+
+
 def build_parts(params: RigParams | None = None) -> dict[str, Part]:
-    """Build the unique chassis parts in their local frames (no placement)."""
+    """Build the unique parts of the rig in their local frames (no placement)."""
     params = params or VARIANTS[DEFAULT_VARIANT]
     parts: dict[str, Part] = {
         "plate-side": build_side_plate(),
         "plate-top": build_top_plate(),
+        "plate-wheel-mount": build_wheel_mount_plate(params.wheel_mount),
+        "bracket-wheel-mount": build_wheel_mount_bracket(params.wheel_mount),
     }
-    rail_lengths = {params.rail_length_mm} | {c.length_mm for c in params.crossmembers}
-    for length in sorted(rail_lengths):
-        parts[_part_key(params.rail_profile, length)] = extrude_profile(
-            params.rail_profile, length
-        )
-    for length in sorted({b.length_mm for b in params.deck_crossbars}):
-        parts[_part_key(params.deck_crossbar_profile, length)] = extrude_profile(
-            params.deck_crossbar_profile, length
-        )
+    for profile, lengths in _extrusion_lengths(params).items():
+        for length in sorted(lengths):
+            parts[_part_key(profile, length)] = extrude_profile(profile, length)
     return parts
 
 
+def _upright_instances(pair: UprightPairParams, label: str) -> list[RigInstance]:
+    """Place a left/right pair of 4080 uprights outside the base frame."""
+    profile = PROFILES[pair.profile]
+    # local section x (80) -> -Y, local section y (40) -> +X, length -> +Z
+    frame = ((0, -1, 0), (1, 0, 0), (0, 0, 1))
+    instances: list[RigInstance] = []
+    for side, x_min in zip(("left", "right"), pair.x_min_mm):
+        instances.append(
+            RigInstance(
+                f"{label}-{side}",
+                _part_key(pair.profile, pair.length_mm),
+                _placed(
+                    extrude_profile(pair.profile, pair.length_mm),
+                    (x_min, pair.y_min_mm + profile.width_mm, 0.0),
+                    *frame,
+                ),
+            )
+        )
+    return instances
+
+
 def build_instances(params: RigParams | None = None) -> list[RigInstance]:
-    """Build every chassis body fully placed, in the order documented above."""
+    """Build every body of the rig fully placed, in the order documented above."""
     params = params or VARIANTS[DEFAULT_VARIANT]
     rail_spec = PROFILES[params.rail_profile]
     bar_spec = PROFILES[params.deck_crossbar_profile]
@@ -93,6 +137,10 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     bar_h = bar_spec.height_mm
 
     instances: list[RigInstance] = []
+
+    # ------------------------------------------------------------------
+    # Baseline chassis (10 bodies, identical to tk-racing-pro v0.4.0)
+    # ------------------------------------------------------------------
 
     # 0 - left rail: section x(120) -> +Z, y(40) -> +X, z(len) -> +Y
     rail_frame = ((0, 0, 1), (1, 0, 0), (0, 1, 0))
@@ -115,8 +163,8 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
         origin = (c.center_x_mm - c.length_mm / 2.0, c.center_y_mm - rail_h / 2.0, rail_w)
         return RigInstance(
             f"crossmember-40120-{c.center_y_mm:g}",
-            _part_key(params.rail_profile, c.length_mm),
-            _placed(extrude_profile(params.rail_profile, c.length_mm), origin, *cross_frame),
+            _part_key(params.crossmember_profile, c.length_mm),
+            _placed(extrude_profile(params.crossmember_profile, c.length_mm), origin, *cross_frame),
         )
 
     front, middle, rear = params.crossmembers
@@ -185,20 +233,99 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
             )
         )
 
+    # ------------------------------------------------------------------
+    # Existing Pro Rig superstructure carried over (shifter arm removed)
+    # ------------------------------------------------------------------
+
+    # 10, 11 - existing 4080 x 760 uprights at Y 800..880
+    instances.extend(_upright_instances(params.existing_uprights, "upright-existing"))
+
+    # 12 - wheel mount plate (local XY -> world XZ, +Z local -> -Y world)
+    wm = params.wheel_mount
+    instances.append(
+        RigInstance(
+            "wheel-mount-plate",
+            "plate-wheel-mount",
+            _placed(
+                build_wheel_mount_plate(wm),
+                (wm.x_center_mm, wm.plate_y_mm, wm.bottom_z_mm),
+                (1, 0, 0), (0, 0, 1), (0, -1, 0),
+            ),
+        )
+    )
+    # 13, 14 - approximate wheel mount side brackets
+    for side, x_center in (
+        ("left", wm.x_center_mm - wm.width_mm / 2.0),
+        ("right", wm.x_center_mm + wm.width_mm / 2.0),
+    ):
+        instances.append(
+            RigInstance(
+                f"wheel-mount-bracket-{side}",
+                "bracket-wheel-mount",
+                _placed(
+                    build_wheel_mount_bracket(wm),
+                    (x_center, wm.bracket_center_y_mm, wm.bracket_center_z_mm),
+                    (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                ),
+            )
+        )
+
+    # ------------------------------------------------------------------
+    # Fortney modifications: second-level 40120 frame + donor front uprights
+    # ------------------------------------------------------------------
+    upper = params.upper_layer
+    upper_spec = PROFILES[upper.profile]
+    # 40120 section local x(120) -> +Z, so top_z - 120 is the beam underside
+    upper_z_bottom = upper.top_z_mm - upper_spec.width_mm
+
+    # 15, 16 - upper 40120 side beams above the base rails
+    for side, x0 in zip(("left", "right"), upper.side_x_mm):
+        instances.append(
+            RigInstance(
+                f"upper-beam-{side}",
+                _part_key(upper.profile, upper.side_length_mm),
+                _placed(
+                    extrude_profile(upper.profile, upper.side_length_mm),
+                    (x0, upper.side_y0_mm, upper_z_bottom),
+                    *rail_frame,
+                ),
+            )
+        )
+
+    # 17 - upper front crossmember across the front (pedal-deck) end
+    instances.append(
+        RigInstance(
+            "upper-front-crossmember",
+            _part_key(upper.profile, upper.front_crossmember_length_mm),
+            _placed(
+                extrude_profile(upper.profile, upper.front_crossmember_length_mm),
+                (
+                    upper.front_crossmember_center_x_mm - upper.front_crossmember_length_mm / 2.0,
+                    upper.front_crossmember_y0_mm,
+                    upper.top_z_mm,
+                ),
+                *cross_frame,
+            ),
+        )
+    )
+
+    # 18, 19 - donor 4080 x 760 front uprights at the very front outer corners
+    instances.extend(_upright_instances(params.front_uprights, "upright-front"))
+
     return instances
 
 
 def build_assembly(params: RigParams | None = None) -> Compound:
-    """Build the complete chassis as one Compound of ten located solids."""
+    """Build the complete rig as one Compound of twenty located solids."""
     instances = build_instances(params)
     children = [inst.body for inst in instances]
     for child, inst in zip(children, instances):
         child.label = inst.name
-    return Compound(children=children, label="TK Racing Pro chassis")
+    return Compound(children=children, label="Fortney Sim Rig")
 
 
 def bom(params: RigParams | None = None) -> list[dict]:
-    """Return a bill of materials for the chassis (one row per unique part)."""
+    """Return a bill of materials for the rig (one row per unique part)."""
     params = params or VARIANTS[DEFAULT_VARIANT]
     counts: dict[str, int] = {}
     for inst in build_instances(params):
@@ -206,6 +333,8 @@ def bom(params: RigParams | None = None) -> list[dict]:
     material = {
         "plate-side": "Aluminium 6061-T6, 10 mm plate",
         "plate-top": "Aluminium 6061-T6, 10 mm plate",
+        "plate-wheel-mount": "Aluminium 6061-T6, 4 mm plate (approximate reference)",
+        "bracket-wheel-mount": "Aluminium 6061-T6 bracket (approximate reference)",
     }
     rows = []
     for key in sorted(counts):

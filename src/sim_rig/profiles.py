@@ -3,7 +3,7 @@
 
 Three profiles are available:
 
-* ``profile_4040(length_mm)``  - 4-slot square section, 38.6926 mm across
+* ``profile_4040(length_mm)``  - 4-slot square section, true 40 x 40 mm across
 * ``profile_4080(length_mm)``  - 6-slot section, 80 mm x 40 mm
 * ``profile_40120(length_mm)`` - 8-slot section, 120 mm x 40 mm
 
@@ -67,7 +67,7 @@ def extrude_profile(profile: str, length_mm: float) -> Part:
 
 
 def profile_4040(length_mm: float) -> Part:
-    """4040 4-slot extrusion, 38.6926 mm square section x ``length_mm`` long."""
+    """4040 4-slot extrusion, true 40 x 40 mm section x ``length_mm`` long."""
     return extrude_profile("4040", length_mm)
 
 

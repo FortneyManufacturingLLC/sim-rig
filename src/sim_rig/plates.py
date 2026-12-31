@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Aluminium plate parts for the TK Racing Pro.
+"""Aluminium plate parts for the Fortney Sim Rig.
 
-Two unique plates make up the rig:
+Two unique chassis plates make up the baseline:
 
 * :func:`build_side_plate` - 10 mm side plate, 360 x 160 mm envelope with the
   rounded underside lobe, 60° heel, slots and Ø10 holes (2 off, identical)

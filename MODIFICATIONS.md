@@ -4,28 +4,41 @@
 Baseline: [`FortneyManufacturingLLC/tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro)
 v0.4.0 (reference commit `63032bf`), which reconstructs the Fusion 360 capture
 `reference/fusion-v1.0/Sim Rig.step` with the 4040 scale correction applied and the
-two transducer mounting plates removed.
+two transducer mounting plates removed. `sim-rig` is a product fork of that reference;
+the `upstream` git remote points at the reference checkout so updates can be fetched.
 
-All dimensions are millimetres in the assembly frame: +X across the rig, +Y from the pedal
-end to the wheel-deck end, +Z up, origin at the front-left-bottom corner of the base frame.
+All dimensions are millimetres in the assembly frame: +X across the rig, +Y from the seat
+end toward the pedal deck (Y = 1450), +Z up, origin at the seat-end left-bottom corner of
+the base frame.
 
 ## Status
 
-No Fortney modifications applied yet. The model is the unmodified TK Racing Pro baseline
-(v0.4.0: true 40 x 40 mm 4040 deck crossbars filling Z = 120..160; transducer mount
-plates removed; ten-body chassis).
+First rebuild pass built: base frame below Z = 120, pedal deck and seat setup kept;
+existing Pro Rig uprights + wheel mount plate carried over; shifter side arm removed;
+new upper 40120 frame (top Z = 360) and donor 4080 front uprights added. Rear corner
+supports are still TBD. Model: 20 solids, 8 unique parts, envelope 660 x 1450 x 760 mm,
+volume 22,019,932.28 mm3.
 
 ## Change register
 
-Add one row per Fortney change; keep the code, tests and exports in sync.
+Add one row per Fortney change; keep the code, tests, viewer and exports in sync.
 
 | ID | Date | Area / part | Change | Reason | Files touched | Status |
 |---|---|---|---|---|---|---|
 | - | 2026-12-31 | `extrusion-4040-580` | Baseline synced from `tk-racing-pro`: true 40 x 40 mm 4040 section replaces the capture's 96.731 % scaled section; crossbars fill Z = 120..160 | Fix McMaster-Carr import scale error | `profile_sections.py`, `params.py`, tests, exports | baseline |
-| - | 2026-12-31 | chassis | Removed the two transducer mounting plates (`plate-mount`, reference bodies 0 & 6); chassis is now 10 bodies / 11,309,381.96 mm³ | Transducer mounts were experiments, not part of the rig | `model.py`, `plates.py`, `params.py`, tests, exports | baseline |
+| - | 2026-12-31 | chassis | Removed the two transducer mounting plates (`plate-mount`, reference bodies 0 & 6); chassis is 10 bodies / 11,309,381.96 mm3 | Transducer mounts were experiments, not part of the rig | `model.py`, `plates.py`, `params.py`, tests, exports | baseline |
+| M-001 | 2026-12-31 | existing wheel uprights | Keep the two Pro Rig 4080 x 760 uprights about where they are: X -40..0 and 580..620, Y 800..880, Z 0..760 | Existing superstructure stays for now | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-002 | 2026-12-31 | shifter mount | Do not carry over the 4080 side arm / 4040 support leg / top plate; no shifter-mount geometry in the product model or viewer | Shifter mount removed from the rig plan | `model.py`, `viewer.json`, tests | done |
+| M-003 | 2026-12-31 | wheel mount | Carry over existing Pro Rig wheel mount plate (`plate-wheel-mount`, 580 x 160 x 4, approximate reference) + two approximate side brackets (`bracket-wheel-mount`), plate at X 0..580, Z 580..740, Y around 676..680 | Wheel mount stays with the existing uprights | `superstructure.py`, `params.py`, `model.py`, `export.py`, viewer, tests | done |
+| M-004 | 2026-12-31 | upper 40120 frame | Add two donor 40120 x 1450 upper side beams directly above the base rails (X 0..40 and 540..580, Y 0..1450, Z 240..360, top at Z = 360) + one donor 40120 x 500 front crossmember (X 40..540, Y 1410..1450, Z 240..360). Donor middle/rear crossmembers omitted (would interfere with the seat) | Second layer supported by six vertical supports (see M-006); top height chosen at a round 360 mm, about old shifter-arm height | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-005 | 2026-12-31 | donor front uprights | Add donor 4080 x 760 uprights at the very front outer corners: X -40..0 and 580..620, Y 1370..1450, Z 0..760 | Donor chassis wheel uprights moved to the front corners | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-006 | 2026-12-31 | rear corner supports | Add two outside rear-corner supports to carry the back of the upper 40120 beams (six supports total: front donor pair + existing middle pair + rear TBD pair) | Rear of upper frame needs support that clears the outside; extrusion type/length not chosen yet | pending design discussion | planned |
+| M-007 | 2026-12-31 | pedal deck | Minor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes
 
-Record candidate modifications here before implementing them.
-
-- (none recorded yet)
+- **M-006 rear supports** - two vertical supports in the rear outer corners, outside the
+  frame like the existing/front uprights; extrusion type and length to be chosen in the
+  next design discussion. Currently 4 of 6 supports are modelled.
+- **M-007 pedal deck** - minor position change only; deck geometry and base below Z = 120
+  stay unchanged.

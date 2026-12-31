@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: CERN-OHL-S-2.0
-"""Parameters for the TK Racing Pro.
+"""Parameters for the Fortney Sim Rig.
 
 Every dimension the geometry depends on lives here so a new rig configuration is
 an entry in ``VARIANTS``, not a second copy of the model.  Units are millimetres;
 angles are degrees.  The assembly frame matches the Fusion 360 design capture in
 ``reference/fusion-v1.0/Sim Rig.step``: +X across the rig (left to right), +Y from
-the pedal end to the wheel-deck end, +Z up, origin at the front-left-bottom corner
-of the 40120 base frame.
+the seat end to the pedal-deck end, +Z up, origin at the front-left-bottom corner
+of the 40120 base frame.  The five existing 4080 base uprights from the Pro Rig
+superstructure are kept in the reference placement (Y 800..880).
 """
 from __future__ import annotations
 
@@ -151,6 +152,51 @@ class DeckCrossbarParams:
 
 
 @dataclass(frozen=True)
+class UprightPairParams:
+    """A pair of 4080 uprights standing outside the frame (X -40..0 and 580..620)."""
+
+    profile: str = "4080"
+    length_mm: float = 760.0
+    x_min_mm: tuple[float, float] = (-40.0, 580.0)  # outer faces give 660 mm overall width
+    y_min_mm: float = 800.0  # front face; the 80 mm deep post runs to y_min + 80
+
+
+@dataclass(frozen=True)
+class UpperLayerParams:
+    """Second-level 40120 frame above the base rails (Fortney modification)."""
+
+    profile: str = "40120"
+    top_z_mm: float = 360.0
+    side_length_mm: float = 1450.0
+    side_x_mm: tuple[float, float] = (0.0, 540.0)
+    side_y0_mm: float = 0.0
+    front_crossmember_length_mm: float = 500.0
+    front_crossmember_center_x_mm: float = 290.0
+    front_crossmember_y0_mm: float = 1410.0  # flush with the base front crossmember
+
+
+@dataclass(frozen=True)
+class WheelMountParams:
+    """Existing Pro Rig wheel mount plate + two approximate side brackets."""
+
+    width_mm: float = 580.0
+    height_mm: float = 160.0
+    top_width_mm: float = 212.0
+    shoulder_height_mm: float = 89.0
+    thickness_mm: float = 4.0
+    center_bore_mm: float = 110.0
+    x_center_mm: float = 290.0
+    plate_y_mm: float = 680.0  # local +Z faces -Y, so the plate occupies Y 676..680
+    bottom_z_mm: float = 580.0
+    bracket_size_mm: tuple[float, float, float] = (12.0, 116.0, 105.0)
+    bracket_center_y_mm: float = 742.0
+    bracket_center_z_mm: float = 622.0
+
+
+WHEEL_MOUNT = WheelMountParams()
+
+
+@dataclass(frozen=True)
 class RigParams:
     """Dimensions and placement of the complete sim rig."""
 
@@ -176,6 +222,14 @@ class RigParams:
         DeckCrossbarParams(center_y_mm=1110.0, center_z_mm=140.0, length_mm=580.0),
         DeckCrossbarParams(center_y_mm=1430.0, center_z_mm=140.0, length_mm=580.0),
     )
+
+    # --- superstructure carried from the Pro Rig (shifter side arm removed)
+    existing_uprights: UprightPairParams = UprightPairParams(y_min_mm=800.0)
+    wheel_mount: WheelMountParams = WheelMountParams()
+
+    # --- Fortney modifications: second-level 40120 frame + donor front uprights
+    upper_layer: UpperLayerParams = UpperLayerParams(top_z_mm=360.0)
+    front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1370.0)
 
 
 VARIANTS: dict[str, RigParams] = {

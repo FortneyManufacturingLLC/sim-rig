@@ -1,0 +1,264 @@
+{
+  "schema": "fortney.hardware-viewer/v1",
+  "page": {
+    "title": "Fortney Sim Rig - rebuild concept | FortneyMFG",
+    "eyebrow": [
+      "Working product",
+      "build123d",
+      "CERN-OHL-S-2.0"
+    ],
+    "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
+    "heading_html": "Fortney <span>Sim Rig</span>",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong> marks the first Fortney additions: two donor 40120 side beams stacked above the base rails (top at Z = 360 mm) joined by one front crossmember, plus two donor 4080 x 760 front uprights at the outer front corners. The two rear corner supports (6 supports total) are still to be chosen and are not modelled yet.",
+    "specs": [
+      {
+        "label": "Envelope",
+        "value": "1450 x 660 x 760 mm"
+      },
+      {
+        "label": "Bodies",
+        "value": "20 solids / 8 unique parts"
+      },
+      {
+        "label": "New layer",
+        "value": "40120 side beams, Z 240..360"
+      },
+      {
+        "label": "Supports",
+        "value": "4 of 6 modelled (rear pair TBD)"
+      }
+    ],
+    "hints": [
+      "Drag to orbit",
+      "Scroll to zoom",
+      "Toggle parts in the sidebar",
+      "Slide Explode for a lifted view"
+    ],
+    "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim Rig",
+    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the uprights, wheel mount plate and brackets are approximate reference blockouts. Orange members are the first Fortney rebuild additions: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), and two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1370..1450). The shifter side arm is removed. Rear corner supports and the pedal-deck position adjustment are upcoming.",
+    "count_noun": "parts visible",
+    "stage_badge": "Fortney Sim Rig / rebuild concept"
+  },
+  "controls": [
+    {
+      "id": "show_base_frame",
+      "type": "checkbox",
+      "label": "Base frame - 40120 rails + crossmembers",
+      "section": "Baseline chassis (unchanged)",
+      "default": true
+    },
+    {
+      "id": "show_deck_crossbars",
+      "type": "checkbox",
+      "label": "4040 deck crossbars x 580",
+      "section": "Baseline chassis (unchanged)",
+      "default": true
+    },
+    {
+      "id": "show_deck_plates",
+      "type": "checkbox",
+      "label": "Pedal deck plates - 2 sides + top",
+      "section": "Baseline chassis (unchanged)",
+      "default": true
+    },
+    {
+      "id": "show_uprights_existing",
+      "type": "checkbox",
+      "label": "Existing wheel uprights - 2 x 4080 x 760",
+      "section": "Existing Pro Rig superstructure",
+      "default": true
+    },
+    {
+      "id": "show_wheel_mount",
+      "type": "checkbox",
+      "label": "Wheel mount plate + brackets",
+      "section": "Existing Pro Rig superstructure",
+      "default": true
+    },
+    {
+      "id": "show_upper_beams",
+      "type": "checkbox",
+      "label": "NEW upper 40120 side beams x 2 (orange)",
+      "section": "Fortney rebuild additions",
+      "default": true
+    },
+    {
+      "id": "show_upper_front_crossmember",
+      "type": "checkbox",
+      "label": "NEW upper 40120 front crossmember (orange)",
+      "section": "Fortney rebuild additions",
+      "default": true
+    },
+    {
+      "id": "show_front_uprights",
+      "type": "checkbox",
+      "label": "NEW donor 4080 front uprights x 2 (orange)",
+      "section": "Fortney rebuild additions",
+      "default": true
+    }
+  ],
+  "layers": [
+    {
+      "id": "base_frame",
+      "glb": "models/sim-rig.glb",
+      "node": "base_frame",
+      "when": {
+        "show_base_frame": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "deck_crossbars",
+      "glb": "models/sim-rig.glb",
+      "node": "deck_crossbars",
+      "when": {
+        "show_deck_crossbars": true
+      },
+      "explode": 0.3
+    },
+    {
+      "id": "deck_plates",
+      "glb": "models/sim-rig.glb",
+      "node": "deck_plates",
+      "when": {
+        "show_deck_plates": true
+      },
+      "explode": 0.6
+    },
+    {
+      "id": "uprights_existing",
+      "glb": "models/sim-rig.glb",
+      "node": "uprights_existing",
+      "when": {
+        "show_uprights_existing": true
+      },
+      "explode": 0.8
+    },
+    {
+      "id": "wheel_mount",
+      "glb": "models/sim-rig.glb",
+      "node": "wheel_mount",
+      "when": {
+        "show_wheel_mount": true
+      },
+      "explode": 1.2
+    },
+    {
+      "id": "upper_beams",
+      "glb": "models/sim-rig.glb",
+      "node": "upper_beams",
+      "when": {
+        "show_upper_beams": true
+      },
+      "explode": 1.6
+    },
+    {
+      "id": "upper_front_crossmember",
+      "glb": "models/sim-rig.glb",
+      "node": "upper_front_crossmember",
+      "when": {
+        "show_upper_front_crossmember": true
+      },
+      "explode": 1.6
+    },
+    {
+      "id": "front_uprights",
+      "glb": "models/sim-rig.glb",
+      "node": "front_uprights",
+      "when": {
+        "show_front_uprights": true
+      },
+      "explode": 1.0
+    }
+  ],
+  "presets": [
+    {
+      "id": "rebuild-concept",
+      "label": "Rebuild concept",
+      "description": "Baseline chassis, existing uprights and wheel mount, plus the new orange upper beams, front crossmember and front uprights.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true
+      }
+    },
+    {
+      "id": "new-structure-only",
+      "label": "New structure only",
+      "description": "Only the orange Fortney additions: upper 40120 side beams, front crossmember and donor front uprights.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": false,
+        "show_deck_crossbars": false,
+        "show_deck_plates": false,
+        "show_uprights_existing": false,
+        "show_wheel_mount": false,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true
+      }
+    },
+    {
+      "id": "existing-rig",
+      "label": "Existing Pro Rig",
+      "description": "Baseline chassis plus the carried-over uprights and wheel mount, without the new Fortney additions.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": false,
+        "show_upper_front_crossmember": false,
+        "show_front_uprights": false
+      }
+    },
+    {
+      "id": "base-only",
+      "label": "Base only",
+      "description": "Just the ten-body baseline chassis.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": false,
+        "show_wheel_mount": false,
+        "show_upper_beams": false,
+        "show_upper_front_crossmember": false,
+        "show_front_uprights": false
+      }
+    }
+  ],
+  "explode": {
+    "enabled": true,
+    "max_mm": 320,
+    "label": "Explode"
+  },
+  "camera": {
+    "fov": 32,
+    "default_view": "iso",
+    "view_order": [
+      "iso",
+      "front",
+      "top",
+      "side"
+    ],
+    "auto_fit_controls": true,
+    "zoom_min_m": 0.04,
+    "zoom_max_m": 6.0
+  },
+  "build": {
+    "outputs": [
+      "docs/index.html",
+      "exports/sim-rig-viewer.html"
+    ]
+  }
+}

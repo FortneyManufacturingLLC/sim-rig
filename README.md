@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="Bodies: 12 (7 extrusions, 5 plates)" src="https://img.shields.io/badge/bodies-12%20(7%20extrusions%20%2B%205%20plates)-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Bodies: 20 (baseline chassis 10 + superstructure/rebuild 10)" src="https://img.shields.io/badge/bodies-20%20(10%20chassis%20%2B%2010%20superstructure)-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
 
@@ -18,54 +18,110 @@ racing simulator cockpit, written in Python with
 [build123d](https://build123d.readthedocs.io/) on the shared
 [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad) toolkit.
 
-The baseline is the open-source reference reconstruction in
-[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro) v0.4.0
-(reference git commit `63032bf`), carried in this repository as the starting geometry.
-Fortney's own modifications are layered on top and listed in
-[`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifications).
+`sim-rig` is forked from the open-source reference reconstruction in
+[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro). The baseline is
+its `v0.4.0` reference (commit `63032bf`), carried here as the starting geometry and kept
+pullable through the `upstream` git remote. Fortney's own modifications are layered on top
+and listed in [`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifications).
 
 > **Unofficial, not affiliated with TK Racing.** This is an independent reconstruction
 > and modification of a commercially available simulator cockpit. "TK Racing",
 > "TK Racing Pro" and related marks belong to their respective owner and are used only to
 > identify the baseline product. See [`TRADEMARKS.md`](TRADEMARKS.md).
 
-## Modifications
+## Interactive 3D viewer
 
-**Status: baseline only - no Fortney modifications have been applied yet.** The geometry
-in this repository currently matches the `tk-racing-pro` v0.4.0 reference: ten aluminium
-bodies, 11,309,381.96 mm³ total, seven 40-series T-slot extrusions and three plates in two
-designs, no fasteners. The baseline includes the 4040 scale correction (true 40 x 40 mm deck
-crossbars) and removal of the two early-draft transducer mounting plates. Superstructure,
-monitor stand and accessories live in the reference repository.
+Open [`docs/index.html`](docs/index.html) in a browser (works offline from disk; same file
+is written to `exports/sim-rig-viewer.html`). It is the self-contained FortneyMFG
+[`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) page with
+one toggle per part group, explode slider, presets and click-to-inspect.
 
-Every future change (extra profile members, new or revised plates, repositioned deck or
-mount plates, hardware, accessories) gets a row in [`MODIFICATIONS.md`](MODIFICATIONS.md)
-and is reflected in `params.py` / `model.py` / new modules here. The untouched baseline
-stays available in the reference repository.
+Orange nodes are the new Fortney / donor-chassis additions; dark nodes are the baseline
+chassis and the carried-over Pro Rig superstructure (wheel uprights, wheel mount plate).
+Presets: **Rebuild concept**, **New structure only**, **Existing Pro Rig**, **Base only**.
 
-## Baseline: what is in the rig
+Regenerate the viewer after geometry changes:
+
+```powershell
+uv run python tools/generate_viewer_models.py
+python ../hardware-viewer/tools/build_viewer.py viewer.json
+```
+
+## Modifications (status)
+
+The rig is now **20 solids / 8 unique parts**, envelope **660 x 1450 x 760 mm**
+(X -40..620, Y 0..1450, Z 0..760), total volume **22,019,932.28 mm³**.
+
+| ID | Area | Change | Status |
+|---|---|---|---|
+| M-001 | Existing uprights | Keep the two Pro Rig 4080 x 760 uprights about where they are (X -40..0 / 580..620, Y 800..880, Z 0..760) | done |
+| M-002 | Shifter mount | Do not carry over the 4080 side arm / 4040 support leg / top plate | done |
+| M-003 | Existing superstructure | Carry over the Pro Rig wheel mount plate + two approximate side brackets (from the reference accessory models) | done |
+| M-004 | Upper 40120 frame | Add donor 40120 x 1450 side beams directly above the base rails (X 0..40 / 540..580, Z 240..360, top at 360) + donor 40120 x 500 front crossmember (Y 1410..1450, Z 240..360); donor middle/rear crossmembers omitted to clear the seat | done |
+| M-005 | Front uprights | Add donor 4080 x 760 uprights at the very front outer corners (X -40..0 / 580..620, Y 1370..1450, Z 0..760) | done |
+| M-006 | Rear supports | Add two outside rear-corner supports to carry the back of the upper beams (six supports total with M-001 + M-005); extrusion type/length TBD | planned |
+| M-007 | Pedal deck | Minor pedal-deck position change; geometry otherwise unchanged for now | planned |
+
+Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
+
+## What is in the rig
 
 | Part key | Qty | Envelope (mm) | Volume each (mm³) | Where it goes |
 |---|---:|---|---:|---|
-| `extrusion-40120-1450` | 2 | 40 x 120 x 1450 | 2,694,659.11 | Left and right base-frame side rails |
-| `extrusion-40120-500` | 3 | 40 x 120 x 500 | 929,192.80 | Front, middle and rear frame crossmembers |
-| `extrusion-4040-580` | 2 | 40 x 40 x 580 | 386,299.18 | Crossbars under the wheel deck (Y = 1110, 1430), fill Z = 120..160 |
-| `plate-side` | 2 | 360 x 160 x 10 | 217,661.19 | Left and right wheel-deck side plates |
-| `plate-top` | 1 | 600 x 360 x 10 | 1,924,564.60 | Wheel-deck top plate |
+| `extrusion-40120-1450` | 4 | 40 x 120 x 1450 | 2,694,659.11 | 2 base side rails (Z 0..120) + 2 upper side beams (Z 240..360) |
+| `extrusion-40120-500` | 4 | 40 x 120 x 500 | 929,192.80 | 3 base crossmembers (Y = 20, 470, 1430; Z 0..120) + 1 upper front crossmember (Y 1410..1450; Z 240..360) |
+| `extrusion-4040-580` | 2 | 40 x 40 x 580 | 386,299.18 | Deck crossbars (Y = 1110, 1430; Z 120..160) |
+| `extrusion-4080-760` | 4 | 40 x 80 x 760 | 959,321.32 | 2 existing wheel uprights (Y 800..880) + 2 donor front uprights (Y 1370..1450) |
+| `plate-side` | 2 | 360 x 160 x 10 | 217,661.19 | Deck side plates (Y 1090..1450, Z 0..160) |
+| `plate-top` | 1 | 600 x 360 x 10 | 1,924,564.60 | Deck top plate (Z 160..170) |
+| `plate-wheel-mount` | 1 | 580 x 160 x 4 | 262,434.04 | Existing Pro Rig wheel mount plate, approximate reference (Z 580..740) |
+| `bracket-wheel-mount` | 2 | 12 x 116 x 105 | 146,160.00 | Approximate wheel-mount brackets to the existing uprights |
 
-- **Base frame** - two 1450 mm `40120` side rails (X = 0..40 and 540..580) tied by three
-  500 mm `40120` crossmembers at Y = 0..40, 450..490 and 1410..1450.
-- **Wheel deck** - two 10 mm `plate-side` plates at X = -10..0 and 580..590, Y = 1090..1450,
-  Z = 0..160; one 10 mm `plate-top` (600 x 360 mm) at Z = 160..170; two `4040` crossbars
-  under it at Y = 1110 and 1430, Z = 120..160, filling the gap between frame top and top
-  plate. Left and right side plates are the same part.
-- No fasteners, brackets or T-nuts are modelled in the baseline. The early Fusion draft's
-  two transducer mounting plates (under the deck and in the back-left corner) are removed.
+- **Base frame (unchanged baseline)** - two 1450 mm `40120` side rails (X 0..40 and
+  540..580) tied by three 500 mm `40120` crossmembers at Y = 0..40, 450..490 and
+  1410..1450. Everything below Z = 120 stays as captured.
+- **Pedal deck (unchanged baseline)** - two 10 mm `plate-side` plates at X = -10..0 and
+  580..590, Y = 1090..1450, Z = 0..160; one 10 mm `plate-top` (600 x 360 mm) at
+  Z = 160..170; two true 40 x 40 `4040` crossbars under it at Y = 1110 and 1430,
+  Z = 120..160. Position adjustment is a later change (M-007).
+- **Existing Pro Rig superstructure** - two `4080` x 760 wheel uprights stay at
+  X = -40..0 and 580..620, Y = 800..880, Z = 0..760, carrying the trapezoid wheel mount
+  plate (X 0..580, Z 580..740, Y around 676..680) and its two brackets. The shifter side
+  arm is removed (M-002).
+- **Upper 40120 frame (new)** - two `40120` x 1450 upper side beams directly above the
+  base rails at X = 0..40 and 540..580, Y = 0..1450, Z = 240..360 (top at 360), joined at
+  the front (pedal-deck) end by one `40120` x 500 crossmember at Y = 1410..1450,
+  Z = 240..360. Only that front crossmember is kept; the donor's two other crossmembers
+  are omitted because they would run through the seat.
+- **Donor front uprights (new)** - two `4080` x 760 uprights at the very front outer
+  corners, X = -40..0 and 580..620, Y = 1370..1450, Z = 0..760.
+- **Rear supports (planned)** - two outside rear-corner supports still to be chosen; with
+  the existing and front pairs the upper beams will be carried by six supports total.
+  Currently four supports are modelled.
+- Fasteners, brackets and T-nuts are not modelled. Seat setup stays as on the real rig
+  (not part of the baseline chassis model).
 
-Eight of the ten baseline bodies match the Fusion capture 1:1 (worst per-body volume
-deviation 2.1e-7 relative, worst bounding-box deviation 0.0001 mm). The two 4040 deck
-crossbars intentionally use the corrected true 40 x 40 mm section instead of the capture's
-96.731 % scaled 38.6926 mm section; see the reference repository's fidelity table.
+Eight of the ten baseline chassis bodies still match the Fusion capture 1:1 (worst
+per-body volume deviation 2.1e-7 relative, worst bounding-box deviation 0.0001 mm). The
+two 4040 deck crossbars intentionally use the corrected true 40 x 40 mm section; the
+Fusion capture had them at 96.731 % scale. The two early-draft transducer mounting plates
+are removed in `tk-racing-pro` v0.4.0 and are not part of the baseline.
+
+## Fork / upstream workflow
+
+`sim-rig` is a product fork of `tk-racing-pro`: it carries its own commit history and
+takes reference updates on demand. The `upstream` remote points at the local reference
+checkout (`C:/dev/tk-racing-pro`; push disabled):
+
+```powershell
+git fetch upstream --tags
+# inspect / cherry-pick or copy reference updates deliberately
+git log --oneline upstream/main
+```
+
+When the GitHub repository is reachable, point `upstream` at
+`https://github.com/FortneyManufacturingLLC/tk-racing-pro.git`. The baseline currently
+carried here is `tk-racing-pro` `v0.4.0` (`63032bf`).
 
 ## Reusable extrusion profiles
 
@@ -76,47 +132,26 @@ cut length:
 from sim_rig.profiles import profile_4040, profile_4080, profile_40120
 
 leg   = profile_4040(580)     # 40 mm square section, 580 mm long
-beam  = profile_4080(1000)    # 80 x 40 mm, 1000 mm long
+beam  = profile_4080(760)     # 80 x 40 mm, 760 mm long
 rail  = profile_40120(1450)   # 120 x 40 mm, 1450 mm long
 ```
 
 Each builder returns one build123d `Part` whose cross-section lies in XY with its lower
 left corner at the origin and whose length runs along +Z from `0` to `length_mm`.
-`extrude_profile(name, length_mm)` is the generic entry point; `section_face(name)` returns
-the cached 2-D cross-section.
 
-| Profile | Section (mm) | Slots | Section area (mm²) | Used in baseline |
+| Profile | Section (mm) | Slots | Section area (mm²) | Used in rig |
 |---|---|---:|---:|---|
 | `4040` | 40 x 40 | 4 | 666.033071 | Yes - 2 deck crossbars |
-| `4080` | 80 x 40 | 6 | 1,262.264889 | No - spare member for modifications |
-| `40120` | 120 x 40 | 8 | 1,858.385596 | Yes - 2 rails + 3 crossmembers |
+| `4080` | 80 x 40 | 6 | 1,262.264889 | Yes - 4 uprights |
+| `40120` | 120 x 40 | 8 | 1,858.385596 | Yes - 4 + 4 beams/crossmembers |
 
-Vendor-section notes from the baseline capture:
+## Plates and superstructure parts
 
-- The base-frame rails are **40 x 120** (eight open T-slots), not 4080. The reference
-  contains no 4080 body; the `4080` builder is provided for our modifications and is
-  synthesised as the two-module member of the same 40120 family.
-- The `4040` builder is the true **40 x 40 mm** member of the 40-series family (1 module;
-  area 666.033071 mm²), matching the deck gap: the 580 mm crossbars run Z = 120..160, flush
-  with the frame top and the top plate underside. The Fusion capture had imported the
-  McMaster-Carr 4040 model at 96.731 % scale (38.6926 mm across, leaving a 0.654 mm gap);
-  the baseline carries the scale correction. `4080` is the 2-module section (spare, for
-  accessories and modifications).
-
-## Plates
-
-[`plates.py`](src/sim_rig/plates.py) builds each unique plate in local coordinates (outline
-in XY from the origin, thickness along +Z):
-
-- `build_mount_plate()` - 118.9 x 154.3 x 6.35 mm rounded plate (R15 corners), 6 x Ø6.35
-  holes. 2 off.
-- `build_side_plate()` - 10 mm wheel-deck side plate, 360 x 160 mm envelope: flat top band
-  above Z = 120, rounded R12.5 lobe below it, 65° tangent exit to the shoulder, 60° rear
-  diagonal tangent to the R20 heel, 6 top slots (30 mm overall), one 30 mm vertical slot,
-  one 50 mm vertical slot and 4 x Ø10 holes. 2 off.
-- `build_top_plate()` - 10 mm wheel-deck top plate, 600 x 360 mm with 12 slots (four rows
-  of two 230 mm horizontal slots, two 130 mm vertical slots per side) and 4 x Ø8 corner
-  holes. 1 off.
+- [`plates.py`](src/sim_rig/plates.py): `build_side_plate()` and `build_top_plate()` -
+  the two baseline chassis plate designs.
+- [`superstructure.py`](src/sim_rig/superstructure.py): `build_wheel_mount_plate()` and
+  `build_wheel_mount_bracket()` - approximate reference models carried from
+  `tk-racing-pro`, not for fabrication.
 
 ## Quick start
 
@@ -126,52 +161,59 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.11+ (3.13 recommended).
 uv sync
 uv run pytest -q
 uv run python -m sim_rig.export
+uv run python tools/generate_viewer_models.py
+python ../hardware-viewer/tools/build_viewer.py viewer.json
 ```
 
-`exports/` is committed: the `CAD` workflow reruns the export and fails if the committed
-STEP or JSON files are stale.
+`exports/` and the viewer assets are committed: the `CAD` workflow reruns the export and
+fails if the committed STEP or JSON files are stale.
 
 ```python
 from sim_rig import build_assembly, build_instances, profile_4080
 
-rig = build_assembly()             # 12-solid Compound in the baseline reference frame
+rig = build_assembly()             # 20-solid Compound in the assembly frame
 bodies = build_instances()         # placed bodies with names and part keys
 member = profile_4080(750)         # any length, local frame
 ```
 
-The assembly frame matches the baseline capture: +X across the rig, +Y from the pedal end
-to the wheel-deck end, +Z up, origin at the front-left-bottom corner of the base frame.
+Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y = 1450),
++Z up, origin at the seat-end left-bottom corner of the base frame.
 
 ## Exports
 
 | File | What it is |
 |---|---|
-| `exports/sim-rig.step` | Complete rig assembly |
-| `exports/parts/<part-key>.step` | One STEP per unique part |
+| `exports/sim-rig.step` | Complete 20-solid rig assembly |
+| `exports/parts/<part-key>.step` | One STEP per unique part (8 files) |
 | `exports/metrics.json` | Volume, area, bounding box and solid count for the assembly and each part |
 | `exports/bom.json` | Bill of materials with quantities and materials |
+| `docs/index.html` | Self-contained interactive 3D viewer (GitHub Pages artifact) |
+| `exports/sim-rig-viewer.html` | Copy of the interactive 3D viewer |
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
 | `MODIFICATIONS.md` | Register of Fortney changes against the `tk-racing-pro` baseline |
-| `src/sim_rig/params.py` | Every dimension as data: profiles, plates, layout, BOM materials |
+| `src/sim_rig/params.py` | Every dimension as data: profiles, plates, superstructure, layout |
 | `src/sim_rig/profiles.py` | Reusable 4040 / 4080 / 40120 extrusion builders |
 | `src/sim_rig/profile_sections.py` | Measured 2-D cross-sections of the vendor profiles |
-| `src/sim_rig/plates.py` | The three aluminium plate builders |
-| `src/sim_rig/model.py` | Placement of all bodies + BOM |
+| `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
+| `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
+| `src/sim_rig/model.py` | Placement of all 20 bodies + BOM |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
-| `tests/` | Profile, plate, assembly and 1:1 reference regression tests |
+| `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
+| `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |
+| `models/sim-rig.glb` | GLB asset for the viewer |
+| `tests/` | Profile, plate, superstructure, assembly, reference and viewer tests |
 | `reference/fusion-v1.0/Sim Rig.step` | Untouched Fusion 360 capture of the baseline (verification fixture only) |
 | `docs/images/` | Rendered views of the generated assembly |
-| `exports/` | Generated deliverables |
 
 ## Customising
 
 - Change a dimension: edit the matching dataclass in [`params.py`](src/sim_rig/params.py),
   add a row to [`MODIFICATIONS.md`](MODIFICATIONS.md), then run
-  `uv run python -m sim_rig.export` and commit the regenerated `exports/`.
+  `uv run python -m sim_rig.export`, regenerate the viewer and commit the outputs.
 - Call a profile or plate builder directly, e.g. `profile_4080(750)` or
   `build_side_plate(SidePlateParams(thickness_mm=12.0))`.
 - If a helper becomes useful to another product, promote it into `fortney-cad` per house
@@ -182,14 +224,15 @@ to the wheel-deck end, +Z up, origin at the front-left-bottom corner of the base
 Mixed-license repository following Fortney Manufacturing LLC policy:
 
 - Original CAD reconstruction, Fortney modifications and outputs (`exports/`, geometry
-  source `profile_sections.py`, `profiles.py`, `plates.py`, `model.py`, `params.py`,
-  `reference/`): **CERN-OHL-S-2.0** (`LICENSE`, `LICENSES/CERN-OHL-S-2.0.txt`). The
-  underlying TK Racing Pro design is not owned by Fortney Manufacturing LLC; see
-  [`NOTICE`](NOTICE) and [`COMMERCIAL_LICENSING.md`](COMMERCIAL_LICENSING.md).
-- Python software (`export.py`, tests, workflows): **GPL-3.0-only**
+  source `profile_sections.py`, `profiles.py`, `plates.py`, `superstructure.py`,
+  `model.py`, `params.py`, `reference/`, `models/`): **CERN-OHL-S-2.0** (`LICENSE`,
+  `LICENSES/CERN-OHL-S-2.0.txt`). The underlying TK Racing Pro design is not owned by
+  Fortney Manufacturing LLC; see [`NOTICE`](NOTICE) and
+  [`COMMERCIAL_LICENSING.md`](COMMERCIAL_LICENSING.md).
+- Python software (`export.py`, `tools/`, tests, workflows): **GPL-3.0-only**
   (`LICENSES/GPL-3.0-only.txt`)
-- Documentation (`README.md`, `MODIFICATIONS.md`, policy documents, rendered images):
-  **CC-BY-SA-4.0** (`LICENSES/CC-BY-SA-4.0.txt`)
+- Documentation (`README.md`, `MODIFICATIONS.md`, policy documents, rendered images,
+  viewer page): **CC-BY-SA-4.0** (`LICENSES/CC-BY-SA-4.0.txt`)
 
 See [`NOTICE`](NOTICE), [`TRADEMARKS.md`](TRADEMARKS.md),
 [`GOVERNANCE.md`](GOVERNANCE.md), [`CONTRIBUTING.md`](CONTRIBUTING.md),

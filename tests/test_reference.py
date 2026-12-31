@@ -79,7 +79,8 @@ def test_body_matches_fusion_reference(index: int, reference_solids, instances) 
 def test_removed_transducer_mount_plates_are_not_in_the_chassis(instances) -> None:
     keys = [inst.part_key for inst in instances]
     assert "plate-mount" not in keys
-    assert len(instances) == 10
+    assert len(instances[:10]) == 10  # baseline chassis bodies
+    assert len(instances) == 20  # + 10 carried-over / rebuild superstructure bodies
 
 
 @pytest.mark.parametrize("index", sorted(SCALE_CORRECTED))
@@ -107,10 +108,16 @@ def test_4040_crossbars_use_corrected_true_40mm_section(
 
 
 def test_assembly_matches_expected_volume(reference_solids, instances) -> None:
-    assembly = build_assembly()
-    assert len(assembly.solids()) == 10
+    chassis = instances[:10]
     matched_ref_volume = sum(reference_solids[i].volume for i in MATCHED.values())
-    crossbar_volume = sum(instances[i].body.volume for i in SCALE_CORRECTED)
-    expected = matched_ref_volume + crossbar_volume
-    assert assembly.volume == pytest.approx(expected, rel=1e-6)
+    crossbar_volume = sum(chassis[i].body.volume for i in SCALE_CORRECTED)
+    expected_chassis = matched_ref_volume + crossbar_volume
+    assert sum(inst.body.volume for inst in chassis) == pytest.approx(
+        expected_chassis, rel=1e-6
+    )
+    assembly = build_assembly()
+    assert len(assembly.solids()) == len(instances) == 20
+    assert assembly.volume == pytest.approx(
+        sum(inst.body.volume for inst in instances), rel=1e-6
+    )
     assert len(reference_solids) == 12  # untouched capture still has the two mount plates
