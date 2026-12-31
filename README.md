@@ -10,6 +10,7 @@
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <img alt="Bodies: 20 (baseline chassis 10 + superstructure/rebuild 10)" src="https://img.shields.io/badge/bodies-20%20(10%20chassis%20%2B%2010%20superstructure)-19457D?style=flat-square&labelColor=BCC4CC">
+  <a href="https://fortneymanufacturingllc.github.io/sim-rig/"><img alt="Live 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
 
@@ -30,6 +31,8 @@ and listed in [`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifi
 > identify the baseline product. See [`TRADEMARKS.md`](TRADEMARKS.md).
 
 ## Interactive 3D viewer
+
+**Live:** <https://fortneymanufacturingllc.github.io/sim-rig/>
 
 Open [`docs/index.html`](docs/index.html) in a browser (works offline from disk; same file
 is written to `exports/sim-rig-viewer.html`). It is the self-contained FortneyMFG
