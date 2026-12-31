@@ -2,7 +2,7 @@
   "assembly": {
     "max_mm": [
       620.0,
-      1450.0,
+      1530.0,
       760.0
     ],
     "min_mm": [
@@ -12,11 +12,11 @@
     ],
     "size_mm": [
       660.0,
-      1450.0,
+      1530.0,
       760.0
     ],
-    "solid_count": 20,
-    "volume_mm3": 22019932.2843
+    "solid_count": 25,
+    "volume_mm3": 25152417.6246
   },
   "parts": {
     "bracket-wheel-mount": {

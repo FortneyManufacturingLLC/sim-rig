@@ -197,6 +197,23 @@ WHEEL_MOUNT = WheelMountParams()
 
 
 @dataclass(frozen=True)
+class SecondPedalDeckParams:
+    """Donor pedal deck re-used as an overhead inverted-pedal deck.
+
+    The deck is the same five-part assembly as the baseline pedal deck (2 side
+    plates, top plate, 2 x 4040 crossbars).  It is turned 180 degrees about Z
+    (pointing the original heel end toward the driver) and tilted by
+    ``tilt_deg`` with the seat-facing edge raised; the lowest point of the deck
+    sits ``clearance_mm`` above the upper 40120 beams' top face.
+    """
+
+    center_x_mm: float = 290.0
+    center_y_mm: float = 1270.0
+    tilt_deg: float = 15.0  # seat-facing (driver side) edge raised
+    clearance_mm: float = 0.0
+
+
+@dataclass(frozen=True)
 class RigParams:
     """Dimensions and placement of the complete sim rig."""
 
@@ -229,7 +246,9 @@ class RigParams:
 
     # --- Fortney modifications: second-level 40120 frame + donor front uprights
     upper_layer: UpperLayerParams = UpperLayerParams(top_z_mm=360.0)
-    front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1370.0)
+    # front uprights sit in front of the chassis (Y 1450..1530), clear of the pedal deck
+    front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1450.0)
+    second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
 
 
 VARIANTS: dict[str, RigParams] = {

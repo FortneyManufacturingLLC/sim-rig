@@ -12,8 +12,8 @@ Run from the repository root::
 One GLB is written with world-placed nodes for the baseline chassis and the
 superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
 ``uprights_existing``, ``wheel_mount``, ``upper_beams``,
-``upper_front_crossmember`` and ``front_uprights``.  The Fortney additions are
-coloured orange so they stand out from the carried-over Pro Rig parts.
+``upper_front_crossmember``, ``front_uprights`` and ``second_deck``.  The Fortney
+additions are coloured orange/gold so they stand out from the carried-over parts.
 """
 from __future__ import annotations
 
@@ -54,6 +54,7 @@ NODE_ORDER = (
     "upper_beams",
     "upper_front_crossmember",
     "front_uprights",
+    "second_deck",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -76,6 +77,13 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
     "upper_beams": ("upper-beam-left", "upper-beam-right"),
     "upper_front_crossmember": ("upper-front-crossmember",),
     "front_uprights": ("upright-front-left", "upright-front-right"),
+    "second_deck": (
+        "inverted-deck-crossbar-1",
+        "inverted-deck-crossbar-2",
+        "inverted-deck-side-left",
+        "inverted-deck-side-right",
+        "inverted-deck-top-plate",
+    ),
 }
 
 # node -> (material name, linear RGB, metallic, roughness)
@@ -88,6 +96,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "upper_beams": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "upper_front_crossmember": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "front_uprights": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
+    "second_deck": ("second_deck_gold", (0.78, 0.48, 0.10), 0.58, 0.40),
 }
 
 

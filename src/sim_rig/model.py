@@ -27,19 +27,32 @@ chassis body corresponds to is in brackets):
  15   upper 40120 side beam, left          (Fortney mod, Z 240..360)
  16   upper 40120 side beam, right         (Fortney mod, Z 240..360)
  17   upper 40120 front crossmember        (Fortney mod, Y 1410..1450)
- 18   donor 4080 front upright, left       (Fortney mod, Y 1370..1450)
- 19   donor 4080 front upright, right      (Fortney mod, Y 1370..1450)
+ 18   donor 4080 front upright, left       (Fortney mod, Y 1450..1530)
+ 19   donor 4080 front upright, right      (Fortney mod, Y 1450..1530)
+ 20   second pedal deck, 4040 crossbar 1    (Fortney mod, inverted pedals, tilted)
+ 21   second pedal deck, 4040 crossbar 2    (Fortney mod, inverted pedals, tilted)
+ 22   second pedal deck, side plate left    (Fortney mod, inverted pedals, tilted)
+ 23   second pedal deck, side plate right   (Fortney mod, inverted pedals, tilted)
+ 24   second pedal deck, top plate          (Fortney mod, inverted pedals, tilted)
 ====  ===========================================================
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 from build123d import Compound, Location, Part
 from OCP.gp import gp_Trsf
 from OCP.TopLoc import TopLoc_Location
 
-from .params import PROFILES, VARIANTS, CrossmemberParams, RigParams, UprightPairParams
+from .params import (
+    PROFILES,
+    VARIANTS,
+    CrossmemberParams,
+    RigParams,
+    SecondPedalDeckParams,
+    UprightPairParams,
+)
 from .plates import build_side_plate, build_top_plate
 from .profiles import extrude_profile
 from .superstructure import build_wheel_mount_bracket, build_wheel_mount_plate
@@ -124,6 +137,90 @@ def _upright_instances(pair: UprightPairParams, label: str) -> list[RigInstance]
             )
         )
     return instances
+
+
+def _second_deck_instances(params: RigParams) -> list[RigInstance]:
+    """Place the donor pedal deck above the upper 40120 beams as an inverted deck.
+
+    The deck is modelled in its canonical pedal-deck pose (X -10..590,
+    Y 1090..1450, Z 0..170), turned 180 degrees about Z about its top-plate
+    centre (so the original heel end points at the driver), then tilted about
+    the X axis with the seat-facing edge raised.  It is finally lifted so its
+    lowest point sits ``clearance_mm`` above the upper beams' top face.
+    """
+    deck: SecondPedalDeckParams = params.second_deck
+    side_frame = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
+    bar_frame = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
+
+    canonical: list[tuple[str, str, Part]] = []
+    # Canonical X is flipped 180 deg in world, so canonical +X becomes world left.
+    for side, x0 in (("right", -params.deck_side_thickness_mm), ("left", params.frame_width_mm)):
+        canonical.append(
+            (
+                f"inverted-deck-side-{side}",
+                "plate-side",
+                _placed(build_side_plate(), (x0, 0.0, 0.0), *side_frame),
+            )
+        )
+    canonical.append(
+        (
+            "inverted-deck-top-plate",
+            "plate-top",
+            _placed(
+                build_top_plate(),
+                (-params.deck_side_thickness_mm, 0.0, params.deck_shoulder_height_mm),
+                (1, 0, 0), (0, 1, 0), (0, 0, 1),
+            ),
+        )
+    )
+    bar_spec = PROFILES[params.deck_crossbar_profile]
+    bar_w, bar_h = bar_spec.width_mm, bar_spec.height_mm
+    for i, bar in enumerate(params.deck_crossbars, start=1):
+        # canonical deck Y = 0..360: crossbar centres are 20 and 340
+        center_y_local = bar.center_y_mm - params.deck_y0_mm
+        center_z_local = bar.center_z_mm
+        canonical.append(
+            (
+                f"inverted-deck-crossbar-{i}",
+                _part_key(params.deck_crossbar_profile, bar.length_mm),
+                _placed(
+                    extrude_profile(params.deck_crossbar_profile, bar.length_mm),
+                    (0.0, center_y_local - bar_w / 2.0, center_z_local - bar_h / 2.0),
+                    *bar_frame,
+                ),
+            )
+        )
+
+    # Rigid rotation: R = Rx(-tilt) @ Rz(180).  Applied to canonical points;
+    # positive tilt raises the seat-facing (world -Y) edge after the 180 flip.
+    theta = math.radians(deck.tilt_deg)
+    c, s = math.cos(theta), math.sin(theta)
+    ex, ey, ez = (-1.0, 0.0, 0.0), (0.0, -c, s), (0.0, s, c)
+
+    # Top-plate top-surface centre in canonical coordinates (deck spans Y 0..360).
+    t0x, t0y, t0z = 290.0, 180.0, 170.0
+    rot_t0 = (
+        ex[0] * t0x + ey[0] * t0y + ez[0] * t0z,
+        ex[1] * t0x + ey[1] * t0y + ez[1] * t0z,
+        ex[2] * t0x + ey[2] * t0y + ez[2] * t0z,
+    )
+    origin0 = (
+        deck.center_x_mm - rot_t0[0],
+        deck.center_y_mm - rot_t0[1],
+        -rot_t0[2],
+    )
+
+    min_z = min(
+        _placed(body, origin0, ex, ey, ez).bounding_box().min.Z
+        for _, _, body in canonical
+    )
+    target_min_z = params.upper_layer.top_z_mm + deck.clearance_mm
+    origin = (origin0[0], origin0[1], origin0[2] + (target_min_z - min_z))
+
+    return [
+        RigInstance(name, part_key, _placed(body, origin, ex, ey, ez))
+        for name, part_key, body in canonical
+    ]
 
 
 def build_instances(params: RigParams | None = None) -> list[RigInstance]:
@@ -309,14 +406,17 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
         )
     )
 
-    # 18, 19 - donor 4080 x 760 front uprights at the very front outer corners
+    # 18, 19 - donor 4080 x 760 front uprights just in front of the chassis
     instances.extend(_upright_instances(params.front_uprights, "upright-front"))
+
+    # 20..24 - second (donor) pedal deck, inverted-pedal overhead deck
+    instances.extend(_second_deck_instances(params))
 
     return instances
 
 
 def build_assembly(params: RigParams | None = None) -> Compound:
-    """Build the complete rig as one Compound of twenty located solids."""
+    """Build the complete rig as one Compound of 25 located solids."""
     instances = build_instances(params)
     children = [inst.body for inst in instances]
     for child, inst in zip(children, instances):

@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="Bodies: 20 (baseline chassis 10 + superstructure/rebuild 10)" src="https://img.shields.io/badge/bodies-20%20(10%20chassis%20%2B%2010%20superstructure)-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Bodies: 25 (10 chassis + 10 superstructure + 5 second pedal deck)" src="https://img.shields.io/badge/bodies-25%20solids-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="https://fortneymanufacturingllc.github.io/sim-rig/"><img alt="Live 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
@@ -39,9 +39,10 @@ is written to `exports/sim-rig-viewer.html`). It is the self-contained FortneyMF
 [`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) page with
 one toggle per part group, explode slider, presets and click-to-inspect.
 
-Orange nodes are the new Fortney / donor-chassis additions; dark nodes are the baseline
-chassis and the carried-over Pro Rig superstructure (wheel uprights, wheel mount plate).
-Presets: **Rebuild concept**, **New structure only**, **Existing Pro Rig**, **Base only**.
+Orange nodes are the new Fortney / donor-chassis additions; gold is the donor second pedal
+deck; dark nodes are the baseline chassis and the carried-over Pro Rig superstructure
+(wheel uprights, wheel mount plate). Presets: **Rebuild concept**, **Second pedal deck
+only**, **Existing Pro Rig**, **Base only**.
 
 Regenerate the viewer after geometry changes:
 
@@ -52,8 +53,8 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 ## Modifications (status)
 
-The rig is now **20 solids / 8 unique parts**, envelope **660 x 1450 x 760 mm**
-(X -40..620, Y 0..1450, Z 0..760), total volume **22,019,932.28 mm³**.
+The rig is now **25 solids / 8 unique parts**, envelope **660 x 1530 x 760 mm**
+(X -40..620, Y 0..1530, Z 0..760), total volume **25,152,417.62 mm³**.
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -61,9 +62,10 @@ The rig is now **20 solids / 8 unique parts**, envelope **660 x 1450 x 760 mm**
 | M-002 | Shifter mount | Do not carry over the 4080 side arm / 4040 support leg / top plate | done |
 | M-003 | Existing superstructure | Carry over the Pro Rig wheel mount plate + two approximate side brackets (from the reference accessory models) | done |
 | M-004 | Upper 40120 frame | Add donor 40120 x 1450 side beams directly above the base rails (X 0..40 / 540..580, Z 240..360, top at 360) + donor 40120 x 500 front crossmember (Y 1410..1450, Z 240..360); donor middle/rear crossmembers omitted to clear the seat | done |
-| M-005 | Front uprights | Add donor 4080 x 760 uprights at the very front outer corners (X -40..0 / 580..620, Y 1370..1450, Z 0..760) | done |
+| M-005 | Front uprights | Add donor 4080 x 760 uprights just in front of the chassis (X -40..0 / 580..620, **Y 1450..1530**, Z 0..760) so they are clear of the pedal deck | done |
+| M-008 | Second pedal deck | Re-use the donor's pedal deck as a second overhead deck above the top beams: flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised, lowest point at Z = 360 (deck spans Y 1057..1444, Z 360..542) | done |
 | M-006 | Rear supports | Add two outside rear-corner supports to carry the back of the upper beams (six supports total with M-001 + M-005); extrusion type/length TBD | planned |
-| M-007 | Pedal deck | Minor pedal-deck position change; geometry otherwise unchanged for now | planned |
+| M-007 | Pedal deck | Minor floor pedal-deck position change; geometry otherwise unchanged for now | planned |
 
 Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 
@@ -73,10 +75,10 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 |---|---:|---|---:|---|
 | `extrusion-40120-1450` | 4 | 40 x 120 x 1450 | 2,694,659.11 | 2 base side rails (Z 0..120) + 2 upper side beams (Z 240..360) |
 | `extrusion-40120-500` | 4 | 40 x 120 x 500 | 929,192.80 | 3 base crossmembers (Y = 20, 470, 1430; Z 0..120) + 1 upper front crossmember (Y 1410..1450; Z 240..360) |
-| `extrusion-4040-580` | 2 | 40 x 40 x 580 | 386,299.18 | Deck crossbars (Y = 1110, 1430; Z 120..160) |
-| `extrusion-4080-760` | 4 | 40 x 80 x 760 | 959,321.32 | 2 existing wheel uprights (Y 800..880) + 2 donor front uprights (Y 1370..1450) |
-| `plate-side` | 2 | 360 x 160 x 10 | 217,661.19 | Deck side plates (Y 1090..1450, Z 0..160) |
-| `plate-top` | 1 | 600 x 360 x 10 | 1,924,564.60 | Deck top plate (Z 160..170) |
+| `extrusion-4040-580` | 4 | 40 x 40 x 580 | 386,299.18 | 2 floor deck crossbars + 2 in the second pedal deck |
+| `extrusion-4080-760` | 4 | 40 x 80 x 760 | 959,321.32 | 2 existing wheel uprights (Y 800..880) + 2 donor front uprights (Y 1450..1530) |
+| `plate-side` | 4 | 360 x 160 x 10 | 217,661.19 | 2 floor deck side plates + 2 second-deck side plates |
+| `plate-top` | 2 | 600 x 360 x 10 | 1,924,564.60 | Floor deck top plate + second-deck top plate |
 | `plate-wheel-mount` | 1 | 580 x 160 x 4 | 262,434.04 | Existing Pro Rig wheel mount plate, approximate reference (Z 580..740) |
 | `bracket-wheel-mount` | 2 | 12 x 116 x 105 | 146,160.00 | Approximate wheel-mount brackets to the existing uprights |
 
@@ -96,8 +98,15 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   the front (pedal-deck) end by one `40120` x 500 crossmember at Y = 1410..1450,
   Z = 240..360. Only that front crossmember is kept; the donor's two other crossmembers
   are omitted because they would run through the seat.
-- **Donor front uprights (new)** - two `4080` x 760 uprights at the very front outer
-  corners, X = -40..0 and 580..620, Y = 1370..1450, Z = 0..760.
+- **Donor front uprights (new)** - two `4080` x 760 uprights just in front of the chassis,
+  X = -40..0 and 580..620, Y = 1450..1530, Z = 0..760. They sit fully in front of the
+  floor pedal deck (which ends at Y = 1450) so they no longer interfere with it.
+- **Second pedal deck (new, inverted pedals)** - the donor chassis pedal deck re-used as
+  a second overhead deck: same five-part assembly (2 `plate-side` + `plate-top` +
+  2 `4040` x 580 crossbars). Flipped 180 degrees about Z, tilted 15 degrees about X with
+  the seat-facing edge raised (so inverted pedals hang angled up at the driver), and
+  positioned above the upper beams with its lowest point at Z = 360. It spans roughly
+  Y 1057..1444 and Z 360..542, clear of the front uprights.
 - **Rear supports (planned)** - two outside rear-corner supports still to be chosen; with
   the existing and front pairs the upper beams will be carried by six supports total.
   Currently four supports are modelled.
@@ -174,7 +183,7 @@ fails if the committed STEP or JSON files are stale.
 ```python
 from sim_rig import build_assembly, build_instances, profile_4080
 
-rig = build_assembly()             # 20-solid Compound in the assembly frame
+rig = build_assembly()             # 25-solid Compound in the assembly frame
 bodies = build_instances()         # placed bodies with names and part keys
 member = profile_4080(750)         # any length, local frame
 ```
@@ -186,7 +195,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 
 | File | What it is |
 |---|---|
-| `exports/sim-rig.step` | Complete 20-solid rig assembly |
+| `exports/sim-rig.step` | Complete 25-solid rig assembly |
 | `exports/parts/<part-key>.step` | One STEP per unique part (8 files) |
 | `exports/metrics.json` | Volume, area, bounding box and solid count for the assembly and each part |
 | `exports/bom.json` | Bill of materials with quantities and materials |
@@ -203,7 +212,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/profile_sections.py` | Measured 2-D cross-sections of the vendor profiles |
 | `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
-| `src/sim_rig/model.py` | Placement of all 20 bodies + BOM |
+| `src/sim_rig/model.py` | Placement of all 25 bodies + BOM |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |

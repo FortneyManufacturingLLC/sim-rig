@@ -9,23 +9,23 @@
     ],
     "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
     "heading_html": "Fortney <span>Sim Rig</span>",
-    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong> marks the first Fortney additions: two donor 40120 side beams stacked above the base rails (top at Z = 360 mm) joined by one front crossmember, plus two donor 4080 x 760 front uprights at the outer front corners. The two rear corner supports (6 supports total) are still to be chosen and are not modelled yet.",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong> marks the Fortney additions: two donor 40120 side beams stacked above the base rails (top at Z = 360 mm) joined by one front crossmember, plus two donor 4080 x 760 front uprights moved clear in front of the chassis (Y 1450..1530). The donor's second pedal deck sits above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised for inverted pedals. The two rear corner supports (6 supports total) are still to be chosen and are not modelled yet.",
     "specs": [
       {
         "label": "Envelope",
-        "value": "1450 x 660 x 760 mm"
+        "value": "1530 x 660 x 760 mm"
       },
       {
         "label": "Bodies",
-        "value": "20 solids / 8 unique parts"
+        "value": "25 solids / 8 unique parts"
       },
       {
         "label": "New layer",
         "value": "40120 side beams, Z 240..360"
       },
       {
-        "label": "Supports",
-        "value": "4 of 6 modelled (rear pair TBD)"
+        "label": "Second deck",
+        "value": "above beams, 15 deg head-up tilt"
       }
     ],
     "hints": [
@@ -35,7 +35,7 @@
       "Slide Explode for a lifted view"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim Rig",
-    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the uprights, wheel mount plate and brackets are approximate reference blockouts. Orange members are the first Fortney rebuild additions: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), and two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1370..1450). The shifter side arm is removed. Rear corner supports and the pedal-deck position adjustment are upcoming.",
+    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the uprights, wheel mount plate and brackets are approximate reference blockouts. Orange members are the Fortney rebuild additions: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), and two 4080 x 760 front uprights in front of the chassis (X -40..0 and 580..620, Y 1450..1530). Gold is the donor second pedal deck mounted overhead above the top beams: flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised (lowest point at Z = 360), floating from Y 1057 to 1444. The shifter side arm is removed. Rear corner supports and the floor pedal-deck position adjustment are upcoming.",
     "count_noun": "parts visible",
     "stage_badge": "Fortney Sim Rig / rebuild concept"
   },
@@ -50,14 +50,14 @@
     {
       "id": "show_deck_crossbars",
       "type": "checkbox",
-      "label": "4040 deck crossbars x 580",
+      "label": "Floor deck 4040 crossbars x 580",
       "section": "Baseline chassis (unchanged)",
       "default": true
     },
     {
       "id": "show_deck_plates",
       "type": "checkbox",
-      "label": "Pedal deck plates - 2 sides + top",
+      "label": "Floor pedal deck plates - 2 sides + top",
       "section": "Baseline chassis (unchanged)",
       "default": true
     },
@@ -92,7 +92,14 @@
     {
       "id": "show_front_uprights",
       "type": "checkbox",
-      "label": "NEW donor 4080 front uprights x 2 (orange)",
+      "label": "NEW donor 4080 front uprights x 2, in front (orange)",
+      "section": "Fortney rebuild additions",
+      "default": true
+    },
+    {
+      "id": "show_second_deck",
+      "type": "checkbox",
+      "label": "NEW second pedal deck, inverted, 15 deg tilt (gold)",
       "section": "Fortney rebuild additions",
       "default": true
     }
@@ -169,13 +176,22 @@
         "show_front_uprights": true
       },
       "explode": 1.0
+    },
+    {
+      "id": "second_deck",
+      "glb": "models/sim-rig.glb",
+      "node": "second_deck",
+      "when": {
+        "show_second_deck": true
+      },
+      "explode": 1.8
     }
   ],
   "presets": [
     {
       "id": "rebuild-concept",
       "label": "Rebuild concept",
-      "description": "Baseline chassis, existing uprights and wheel mount, plus the new orange upper beams, front crossmember and front uprights.",
+      "description": "Baseline chassis, existing uprights and wheel mount, new orange upper beams, front crossmember and front uprights, plus the gold inverted second pedal deck.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -185,13 +201,14 @@
         "show_wheel_mount": true,
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
-        "show_front_uprights": true
+        "show_front_uprights": true,
+        "show_second_deck": true
       }
     },
     {
-      "id": "new-structure-only",
-      "label": "New structure only",
-      "description": "Only the orange Fortney additions: upper 40120 side beams, front crossmember and donor front uprights.",
+      "id": "pedal-deck-focus",
+      "label": "Second pedal deck only",
+      "description": "Only the gold donor second pedal deck: flipped 180 degrees, tilted 15 degrees head-up, sitting above the upper beam height.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -199,15 +216,16 @@
         "show_deck_plates": false,
         "show_uprights_existing": false,
         "show_wheel_mount": false,
-        "show_upper_beams": true,
-        "show_upper_front_crossmember": true,
-        "show_front_uprights": true
+        "show_upper_beams": false,
+        "show_upper_front_crossmember": false,
+        "show_front_uprights": false,
+        "show_second_deck": true
       }
     },
     {
       "id": "existing-rig",
       "label": "Existing Pro Rig",
-      "description": "Baseline chassis plus the carried-over uprights and wheel mount, without the new Fortney additions.",
+      "description": "Baseline chassis plus the carried-over uprights and wheel mount, without the Fortney additions.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -217,7 +235,8 @@
         "show_wheel_mount": true,
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
-        "show_front_uprights": false
+        "show_front_uprights": false,
+        "show_second_deck": false
       }
     },
     {
@@ -233,7 +252,8 @@
         "show_wheel_mount": false,
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
-        "show_front_uprights": false
+        "show_front_uprights": false,
+        "show_second_deck": false
       }
     }
   ],
