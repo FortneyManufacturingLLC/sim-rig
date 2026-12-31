@@ -18,9 +18,9 @@ racing simulator cockpit, written in Python with
 [build123d](https://build123d.readthedocs.io/) on the shared
 [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad) toolkit.
 
-The baseline is the open-source 1:1 reference reconstruction in
-[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro) v0.1.0
-(reference git commit `ea647e1`), carried in this repository as the starting geometry.
+The baseline is the open-source reference reconstruction in
+[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro) v0.1.1
+(reference git commit `cf07c40`), carried in this repository as the starting geometry.
 Fortney's own modifications are layered on top and listed in
 [`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifications).
 
@@ -32,9 +32,10 @@ Fortney's own modifications are layered on top and listed in
 ## Modifications
 
 **Status: baseline only - no Fortney modifications have been applied yet.** The geometry
-in this repository currently matches the `tk-racing-pro` v0.1.0 reference 1:1: twelve
-aluminium bodies, 11,481,678.47 mm³ total, seven 40-series T-slot extrusions and five
-plates in three designs, no fasteners.
+in this repository currently matches the `tk-racing-pro` v0.1.1 reference: twelve aluminium
+bodies, 11,537,513.50 mm³ total, seven 40-series T-slot extrusions and five plates in three
+designs, no fasteners. The baseline includes the 4040 scale correction (true 40 x 40 mm deck
+crossbars; the Fusion capture had them at 96.731 % scale).
 
 Every future change (extra profile members, new or revised plates, repositioned deck or
 mount plates, hardware, accessories) gets a row in [`MODIFICATIONS.md`](MODIFICATIONS.md)
@@ -47,7 +48,7 @@ stays available in the reference repository.
 |---|---:|---|---:|---|
 | `extrusion-40120-1450` | 2 | 40 x 120 x 1450 | 2,694,659.11 | Left and right base-frame side rails |
 | `extrusion-40120-500` | 3 | 40 x 120 x 500 | 929,192.80 | Front, middle and rear frame crossmembers |
-| `extrusion-4040-580` | 2 | 38.693 x 38.693 x 580 | 358,381.67 | Crossbars under the wheel deck (Y = 1110, 1430) |
+| `extrusion-4040-580` | 2 | 40 x 40 x 580 | 386,299.18 | Crossbars under the wheel deck (Y = 1110, 1430), fill Z = 120..160 |
 | `plate-mount` | 2 | 118.9 x 154.3 x 6.35 | 114,065.77 | One horizontal inside the deck, one vertical on the left rail |
 | `plate-side` | 2 | 360 x 160 x 10 | 217,661.19 | Left and right wheel-deck side plates |
 | `plate-top` | 1 | 600 x 360 x 10 | 1,924,564.60 | Wheel-deck top plate |
@@ -56,15 +57,17 @@ stays available in the reference repository.
   500 mm `40120` crossmembers at Y = 0..40, 450..490 and 1410..1450.
 - **Wheel deck** - two 10 mm `plate-side` plates at X = -10..0 and 580..590, Y = 1090..1450,
   Z = 0..160; one 10 mm `plate-top` (600 x 360 mm) at Z = 160..170; two `4040` crossbars
-  under it at Y = 1110 and 1430, Z centre 140. Left and right side plates are the same part.
+  under it at Y = 1110 and 1430, Z = 120..160, filling the gap between frame top and top
+  plate. Left and right side plates are the same part.
 - **Mount plates** - one `plate-mount` horizontal inside the deck
   (X = 230.55..349.45, Y = 1195.7..1350, Z = 143.65..150) and one vertical on the inner
   face of the left rail (X = 40..46.35, Y = 53.67..172.57, Z = -34.3..120).
 - No fasteners, brackets or T-nuts are modelled in the baseline.
 
-The baseline capture and the rebuild match 1:1 (see the reference repository's fidelity
-table): assembly volume 11,481,678.47 mm³ vs 11,481,678.56 mm³, worst per-body volume
-deviation 2.1e-7 relative, worst bounding-box deviation 0.0001 mm.
+Ten of the twelve baseline bodies match the Fusion capture 1:1 (worst per-body volume
+deviation 2.1e-7 relative, worst bounding-box deviation 0.0001 mm). The two 4040 deck
+crossbars intentionally use the corrected true 40 x 40 mm section instead of the capture's
+96.731 % scaled 38.6926 mm section; see the reference repository's fidelity table.
 
 ## Reusable extrusion profiles
 
@@ -74,7 +77,7 @@ cut length:
 ```python
 from sim_rig.profiles import profile_4040, profile_4080, profile_40120
 
-leg   = profile_4040(580)     # 38.693 mm square section, 580 mm long
+leg   = profile_4040(580)     # 40 mm square section, 580 mm long
 beam  = profile_4080(1000)    # 80 x 40 mm, 1000 mm long
 rail  = profile_40120(1450)   # 120 x 40 mm, 1450 mm long
 ```
@@ -86,7 +89,7 @@ the cached 2-D cross-section.
 
 | Profile | Section (mm) | Slots | Section area (mm²) | Used in baseline |
 |---|---|---:|---:|---|
-| `4040` | 38.6926 x 38.6926 | 4 | 617.899430 | Yes - 2 deck crossbars |
+| `4040` | 40 x 40 | 4 | 666.033071 | Yes - 2 deck crossbars |
 | `4080` | 80 x 40 | 6 | 1,262.264889 | No - spare member for modifications |
 | `40120` | 120 x 40 | 8 | 1,858.385596 | Yes - 2 rails + 3 crossmembers |
 
@@ -95,11 +98,12 @@ Vendor-section notes from the baseline capture:
 - The base-frame rails are **40 x 120** (eight open T-slots), not 4080. The reference
   contains no 4080 body; the `4080` builder is provided for our modifications and is
   synthesised as the two-module member of the same 40120 family.
-- The part called `4040` in the capture is the McMaster-Carr T-slot framing model imported
-  into Fusion and measures **38.6926 mm** across: the 40-series geometry uniformly scaled
-  by 0.96731, slots included. The builder matches that exact vendor section for 1:1
-  fidelity. If a modification switches to standard 40 mm or 1-1/2" stock, check clearances
-  and add/select the right profile section.
+- The `4040` builder is the true **40 x 40 mm** member of the 40-series family (1 module;
+  area 666.033071 mm²), matching the deck gap: the 580 mm crossbars run Z = 120..160, flush
+  with the frame top and the top plate underside. The Fusion capture had imported the
+  McMaster-Carr 4040 model at 96.731 % scale (38.6926 mm across, leaving a 0.654 mm gap);
+  the baseline carries the scale correction. `4080` is the 2-module section (spare, for
+  accessories and modifications).
 
 ## Plates
 
