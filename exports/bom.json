@@ -68,5 +68,10 @@
     "material": "Aluminium 6061-T6, 4 mm plate (approximate reference)",
     "part": "plate-wheel-mount",
     "quantity": 1
+  },
+  {
+    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
+    "part": "plexi-panel-200x160x3",
+    "quantity": 4
   }
 ]

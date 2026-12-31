@@ -18,10 +18,11 @@ existing Pro Rig uprights + wheel mount plate carried over; shifter side arm rem
 new upper 40120 frame (top Z = 360) and donor 4080 front uprights added just in front of
 the chassis; donor second pedal deck mounted above the top beams, flipped 180 degrees and
 tilted 15 degrees with the seat-facing edge raised for inverted pedals; donor triple
-monitor stand uprights added directly behind the wheel uprights and the rest of the stock
-triple head mounted behind those uprights (no feet). Rear corner supports are still TBD.
-Model: 43 solids, 14 unique parts, envelope 1409.84 x 1530 x 1210 mm, volume
-31,601,004.80 mm3.
+monitor stand uprights added 80 mm behind the wheel uprights and the rest of the stock
+triple head mounted behind those uprights (no feet); four 3 mm plexiglass cable-channel
+panels enclosing the 40 mm cavity between the stacked 40120 beams. Rear corner supports
+are still TBD. Model: 47 solids, 15 unique parts, envelope 1409.84 x 1530 x 1210 mm,
+volume 31,983,412.01 mm3.
 
 ## Change register
 
@@ -36,8 +37,9 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-003 | 2026-12-31 | wheel mount | Carry over existing Pro Rig wheel mount plate (`plate-wheel-mount`, 580 x 160 x 4, approximate reference) + two approximate side brackets (`bracket-wheel-mount`), plate at X 0..580, Z 580..740, Y around 676..680 | Wheel mount stays with the existing uprights | `superstructure.py`, `params.py`, `model.py`, `export.py`, viewer, tests | done |
 | M-004 | 2026-12-31 | upper 40120 frame | Add two donor 40120 x 1450 upper side beams directly above the base rails (X 0..40 and 540..580, Y 0..1450, Z 240..360, top at Z = 360) + one donor 40120 x 500 front crossmember (X 40..540, Y 1410..1450, Z 240..360). Donor middle/rear crossmembers omitted (would interfere with the seat) | Second layer supported by six vertical supports (see M-006); top height chosen at a round 360 mm, about old shifter-arm height | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-005 | 2026-12-31 | donor front uprights | Add donor 4080 x 760 uprights just in front of the chassis: X -40..0 and 580..620, Y 1450..1530, Z 0..760 | Donor chassis wheel uprights in the front corners, moved fully in front of the pedal deck so they do not interfere with it | `params.py`, `model.py`, tests, viewer, exports | done |
-| M-008 | 2026-12-31 | second pedal deck | Re-use donor's pedal deck as a second overhead pedal deck: 2 side plates + top plate + 2 x 4040 x 580, flipped 180 degrees about Z, tilted 15 degrees about X with the seat-facing edge raised; lowest point at Z = 360, spans Y ~1057..1444 and Z 360..542 | Mount pedals inverted under the deck; flipped and tilted so pedals hang angled up toward the driver | `params.py`, `model.py`, tests, viewer, exports | done |
-| M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights directly behind wheel uprights in same orientation (X -40..0 / 580..620, Y 880..960, Z 0..1210) + stock head unit mounted behind them: 4080 x 805 crossbar (X -112.5..692.5, Y 960..1000, Z 1020..1100), 2 x 160 x 130 x 6 clamp plates + 8 x 26 mm brackets, 2 x 4080 x 580 side arms pivoting at X = 290 +/- 402.5 and 20 deg outward, 3 x 220 x 220 x 4 VESA 100/200 plates (stock 1410 mm overall width) | Mount the monitor triple setup on the rig using donor parts, with the head mounted behind the uprights instead of between them | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
+| M-008 | 2026-12-31 | second pedal deck | Re-use donor's pedal deck as a second overhead pedal deck: 2 side plates + top plate + 2 x 4040 x 580, flipped 180 degrees about Z, tilted 15 degrees about X with the seat-facing edge raised; lower arc centre of the lowest side-plate bolt slot (canonical U=40, V=80, the 30 mm vertical slot) aligned to the upper beams' top side-face T-slot centreline at Z = 340; deck lowered 32.5 mm from old Z=360 contact, spans Y ~1057..1444 and Z 327.5..509.8, crossbars clear beam top by ~9 mm | Mount pedals inverted under the deck; side-panel bolt slot now bolts into the top beam slot instead of floating above the beam | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights in same X lanes/orientation as wheel uprights, 80 mm behind their rear face (X -40..0 / 580..620, Y 960..1040, Z 0..1210) + stock head unit mounted behind them: 4080 x 805 crossbar (X -112.5..692.5, Y 1040..1080, Z 1020..1100), 2 x 160 x 130 x 6 clamp plates + 8 x 26 mm brackets, 2 x 4080 x 580 side arms pivoting at X = 290 +/- 402.5 and 20 deg outward, 3 x 220 x 220 x 4 VESA 100/200 plates (stock 1410 mm overall width) | Mount the monitor triple setup on the rig using donor parts, with the head behind the uprights; uprights moved back 80 mm from the wheel uprights | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
+| M-010 | 2026-12-31 | plexiglass cable-channel panels | Add four 3 mm clear plexiglass panels enclosing the vertical gap between the stacked 40120 beams on each side: outer + inner sheet per side (X -3..0, 40..43, 537..540, 580..583; Y 620..780; Z 80..280). Panel 200 mm tall (120 mm gap + 40 mm overlap each beam) x 160 mm long, four Ø6.5 mm holes at overlap centroids (Y 640/760; Z 100 lower rail first slot / Z 260 upper beam first slot) | Hide cables in the 40 mm wide channel between outer and inner sheets, bolted into the first side-face T-slot of each beam | `plates.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-006 | 2026-12-31 | rear corner supports | Add two outside rear-corner supports to carry the back of the upper 40120 beams (six supports total: front donor pair + existing middle pair + rear TBD pair) | Rear of upper frame needs support that clears the outside; extrusion type/length not chosen yet | pending design discussion | planned |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
@@ -48,12 +50,16 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   next design discussion. Currently 4 of 6 supports are modelled.
 - **M-007 floor pedal deck** - minor position change only; deck geometry and base below
   Z = 120 stay unchanged.
-- **Second-deck mounting** - current placement is a rigid-body layout study: the deck is
-  lifted only until its lowest point touches the Z = 360 beam top (0 mm clearance).
-  Actual tilt angle, fore/aft position, pivot/brackets and pedal hardware are still to be
-  refined once the layout is agreed.
-- **Monitor stand mounting** - the monitor uprights are assumed aligned with the wheel
-  uprights (X -40..0 / 580..620, Y 880..960, floor-standing 1210 mm donor length), with the
-  stock head unit shifted behind them (front face of the 805 mm crossbar at Y = 960) and no
-  feet. Brackets tying the monitor uprights to the rig and the head unit to the uprights
-  are not detailed yet.
+- **Second-deck mounting** - the lower arc centre of the lowest side-plate bolt slot (the
+  30 mm vertical slot at canonical U=40, V=80) now sits on the upper beams' topmost
+  side-face T-slot centreline at Z = 340, so the deck overlaps each upper beam between
+  Z 327.5 and 360 and can bolt into that slot. Actual tilt angle, fore/aft position,
+  pivot/brackets and pedal hardware are still to be refined once the layout is agreed.
+- **Monitor stand mounting** - the monitor uprights are aligned with the wheel uprights
+  (X -40..0 / 580..620), floor-standing 1210 mm donor length, and sit at Y 960..1040
+  (80 mm behind the wheel uprights' rear face at Y = 880). The stock head unit is shifted
+  back with them (crossbar front face at Y = 1040) with no feet. Brackets tying the
+  monitor uprights to the rig and the head unit to the uprights are not detailed yet.
+- **Plexiglass cable-channel panels** - four identical 200 x 160 x 3 mm panels with four
+  Ø6.5 mm holes at Y 640/760 and Z 100/260 (world), centred along the beams at Y = 700
+  for now; repeat/shift along Y as the cable run is planned. No bolts/T-nuts modelled.

@@ -36,6 +36,7 @@ chassis body corresponds to is in brackets):
  30..32 donor monitor VESA plates (centre + 2 side, 220 x 220 x 4)
  33, 34 donor monitor clamp plates (top-left + bottom-right, 160 x 130 x 6)
  35..42 donor monitor clamp corner brackets (8 x 26 mm cubes)
+ 43..46 3 mm plexiglass cable-channel panels (left/right, inner/outer, 200 x 160)
 ====  ===========================================================
 """
 from __future__ import annotations
@@ -52,11 +53,12 @@ from .params import (
     VARIANTS,
     CrossmemberParams,
     MonitorStandParams,
+    PlexiPanelParams,
     RigParams,
     SecondPedalDeckParams,
     UprightPairParams,
 )
-from .plates import build_side_plate, build_top_plate
+from .plates import build_plexi_panel, build_side_plate, build_top_plate
 from .profiles import extrude_profile
 from .superstructure import (
     build_monitor_clamp_bracket,
@@ -93,6 +95,23 @@ def _part_key(profile: str, length_mm: float) -> str:
     return f"extrusion-{profile}-{length_mm:g}"
 
 
+def _plexi_height_mm(params: RigParams) -> float:
+    """Panel height = beam gap + 2 x overlap (80 mm taller than the gap)."""
+    upper = params.upper_layer
+    upper_spec = PROFILES[upper.profile]
+    upper_bottom = upper.top_z_mm - upper_spec.width_mm
+    gap = upper_bottom - params.rail_height_mm
+    return gap + 2.0 * params.plexi_panel.overlap_each_rail_mm
+
+
+def _plexi_part_key(params: RigParams) -> str:
+    panel = params.plexi_panel
+    return (
+        f"plexi-panel-{_plexi_height_mm(params):g}x{panel.length_mm:g}"
+        f"x{panel.thickness_mm:g}"
+    )
+
+
 def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
     """Collect every extrusion profile/length the rig uses for :func:`build_parts`."""
     lengths: dict[str, set[float]] = {}
@@ -127,6 +146,7 @@ def build_parts(params: RigParams | None = None) -> dict[str, Part]:
         "plate-vesa-220": build_vesa_plate(params.monitor_stand),
         "plate-monitor-clamp": build_monitor_clamp_plate(params.monitor_stand),
         "bracket-monitor-clamp": build_monitor_clamp_bracket(params.monitor_stand),
+        _plexi_part_key(params): build_plexi_panel(_plexi_height_mm(params), params.plexi_panel),
     }
     for profile, lengths in _extrusion_lengths(params).items():
         for length in sorted(lengths):
@@ -159,10 +179,13 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
     """Place the donor pedal deck above the upper 40120 beams as an inverted deck.
 
     The deck is modelled in its canonical pedal-deck pose (X -10..590,
-    Y 1090..1450, Z 0..170), turned 180 degrees about Z about its top-plate
+    Y 0..360, Z 0..170), turned 180 degrees about Z about its top-plate
     centre (so the original heel end points at the driver), then tilted about
-    the X axis with the seat-facing edge raised.  It is finally lifted so its
-    lowest point sits ``clearance_mm`` above the upper beams' top face.
+    the X axis with the seat-facing edge raised.  It is positioned so the
+    lowest bolt slot feature of the tilted side plates (canonical U=40, V=80,
+    lower arc centre of the 30 mm vertical slot) lands exactly on the topmost
+    side-face T-slot centreline of the upper 40120 beams (20 mm below the beam
+    top), letting the deck bolt into the beams instead of floating in space.
     """
     deck: SecondPedalDeckParams = params.second_deck
     side_frame = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
@@ -226,12 +249,16 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
         -rot_t0[2],
     )
 
-    min_z = min(
-        _placed(body, origin0, ex, ey, ez).bounding_box().min.Z
-        for _, _, body in canonical
+    # Align the lowest side-plate bolt slot (canonical U=40, V=80; lower arc
+    # centre of the 30 mm vertical slot) with the upper beams' topmost
+    # side-face T-slot centreline: Z = upper top - 20 mm = 340 mm.
+    target_z = params.upper_layer.top_z_mm - deck.upper_slot_inset_mm
+    canonical_slot_z = s * deck.slot_align_u_mm + c * deck.slot_align_v_mm
+    origin = (
+        origin0[0],
+        origin0[1],
+        target_z - canonical_slot_z,
     )
-    target_min_z = params.upper_layer.top_z_mm + deck.clearance_mm
-    origin = (origin0[0], origin0[1], origin0[2] + (target_min_z - min_z))
 
     return [
         RigInstance(name, part_key, _placed(body, origin, ex, ey, ez))
@@ -373,6 +400,41 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
         )
 
     return instances
+
+
+def _plexi_panel_instances(params: RigParams) -> list[RigInstance]:
+    """Place the four 3 mm plexiglass panels enclosing the cable channel.
+
+    On each side the lower base 40120 rail and the upper 40120 beam are stacked
+    with a gap between them.  Two panels (outer face + inner face of the 40 mm
+    wide beam stack) bridge the gap and overlap each beam by 40 mm, so the
+    enclosed 40 mm wide space between the sheets becomes a hidden cable chase.
+    """
+    panel: PlexiPanelParams = params.plexi_panel
+    height = _plexi_height_mm(params)
+    key = _plexi_part_key(params)
+    overlap = panel.overlap_each_rail_mm
+    z_bottom = params.rail_height_mm - overlap
+    y0 = panel.center_y_mm - panel.length_mm / 2.0
+    t = panel.thickness_mm
+    beam_w = PROFILES[params.rail_profile].height_mm  # 40 mm beam width (local y)
+    frame_width = params.frame_width_mm
+    # local x(length) -> +Y, local y(height) -> +Z, local z(thickness) -> +X
+    frame = ((0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0))
+    placements = (
+        ("plexi-panel-left-outer", -t),
+        ("plexi-panel-left-inner", beam_w),
+        ("plexi-panel-right-inner", frame_width - beam_w - t),
+        ("plexi-panel-right-outer", frame_width),
+    )
+    return [
+        RigInstance(
+            name,
+            key,
+            _placed(build_plexi_panel(height, panel), (x0, y0, z_bottom), *frame),
+        )
+        for name, x0 in placements
+    ]
 
 
 def build_instances(params: RigParams | None = None) -> list[RigInstance]:
@@ -567,11 +629,14 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     # 25..42 - donor triple monitor stand uprights + head unit mounted behind them
     instances.extend(_monitor_stand_instances(params))
 
+    # 43..46 - 3 mm plexiglass cable-channel panels between the stacked 40120 beams
+    instances.extend(_plexi_panel_instances(params))
+
     return instances
 
 
 def build_assembly(params: RigParams | None = None) -> Compound:
-    """Build the complete rig as one Compound of 43 located solids."""
+    """Build the complete rig as one Compound of 47 located solids."""
     instances = build_instances(params)
     children = [inst.body for inst in instances]
     for child, inst in zip(children, instances):
@@ -593,6 +658,7 @@ def bom(params: RigParams | None = None) -> list[dict]:
         "plate-vesa-220": "Aluminium 6061-T6, 4 mm VESA plate (approximate reference)",
         "plate-monitor-clamp": "Aluminium 6061-T6, 6 mm plate (approximate reference)",
         "bracket-monitor-clamp": "Aluminium 6061-T6 bracket (approximate reference)",
+        _plexi_part_key(params): "Clear cast acrylic (plexiglass), 3 mm sheet",
     }
     rows = []
     for key in sorted(counts):

@@ -34,8 +34,10 @@ from build123d import (
 )
 
 from .params import (
+    PLEXI_PANEL,
     SIDE_PLATE,
     TOP_PLATE,
+    PlexiPanelParams,
     SidePlateParams,
     SlotParams,
     TopPlateParams,
@@ -144,4 +146,32 @@ def build_top_plate(params: TopPlateParams = TOP_PLATE) -> Part:
     return part.part
 
 
-__all__ = ["build_side_plate", "build_top_plate"]
+def build_plexi_panel(
+    height_mm: float, params: PlexiPanelParams = PLEXI_PANEL
+) -> Part:
+    """Build the 3 mm plexiglass cable-channel panel in local coordinates.
+
+    Local XY = panel face with lower-left corner at the origin: X runs along the
+    panel length (160 mm), Y runs up the panel height (200 mm for a 120 mm gap
+    plus 40 mm overlap each rail), thickness extrudes along +Z from 0 to 3 mm.
+    Four Ø6.5 bolt holes sit at the centroid of each overlap, aligned with the
+    first side-face T-slot of the lower and upper 40120 beams.
+    """
+    length = params.length_mm
+    thickness = params.thickness_mm
+    overlap = params.overlap_each_rail_mm
+    hole_x = (params.hole_end_inset_mm, length - params.hole_end_inset_mm)
+    hole_y = (
+        overlap - params.hole_rail_inset_mm,
+        height_mm - overlap + params.hole_rail_inset_mm,
+    )
+    with BuildPart() as part:
+        with BuildSketch():
+            Rectangle(length, height_mm, align=(Align.MIN, Align.MIN))
+            with Locations(*[(x, y) for x in hole_x for y in hole_y]):
+                Circle(params.hole_diameter_mm / 2.0, mode=Mode.SUBTRACT)
+        extrude(amount=thickness)
+    return part.part
+
+
+__all__ = ["build_plexi_panel", "build_side_plate", "build_top_plate"]

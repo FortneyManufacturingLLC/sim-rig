@@ -203,34 +203,47 @@ class SecondPedalDeckParams:
     The deck is the same five-part assembly as the baseline pedal deck (2 side
     plates, top plate, 2 x 4040 crossbars).  It is turned 180 degrees about Z
     (pointing the original heel end toward the driver) and tilted by
-    ``tilt_deg`` with the seat-facing edge raised; the lowest point of the deck
-    sits ``clearance_mm`` above the upper 40120 beams' top face.
+    ``tilt_deg`` with the seat-facing edge raised.  The lowest bolt slot feature
+    of the tilted side plates (canonical U=40, V=80, lower arc centre of the
+    30 mm vertical slot) is placed on the topmost side-face T-slot centreline of
+    the upper 40120 beams (20 mm below the beam top), so the deck bolts to the
+    beams instead of floating above them.
     """
 
     center_x_mm: float = 290.0
     center_y_mm: float = 1270.0
     tilt_deg: float = 15.0  # seat-facing (driver side) edge raised
-    clearance_mm: float = 0.0
+    #: Side-plate feature (canonical U along deck length, V up the plate) placed
+    #: on the upper 40120 beam's topmost side-face T-slot centreline.  (40, 80)
+    #: is the lower arc centre of the left 30 mm vertical slot - the lowest
+    #: bolt feature of the tilted deck - so a bolt at the bottom of that slot
+    #: goes straight into the beam's top side slot at Z = upper top - 20 = 340.
+    slot_align_u_mm: float = 40.0
+    slot_align_v_mm: float = 80.0
+    upper_slot_inset_mm: float = 20.0  # top side-face T-slot centre is 20 mm below beam top
 
 
 @dataclass(frozen=True)
 class MonitorStandParams:
     """Donor TK Racing triple monitor stand re-mounted on the rig (Fortney mod).
 
-    The two donor 4080 x 1210 uprights stand on the floor immediately behind the
-    existing wheel uprights, aligned with them in X and in the same orientation
-    (40 mm across X, 80 mm along Y).  The intact stock triple-monitor head unit
-    (4080 x 805 crossbar, two 160 x 130 x 6 clamp plates with 8 corner brackets,
-    two 4080 x 580 side arms and three 220 x 220 x 4 VESA plates) is mounted
-    behind the monitor uprights instead of spanning between them: the crossbar
-    front face sits at the uprights' rear face (Y = 960), centered on X = 290,
-    extending to X -112.5..692.5 as on the stock stand.
+    The two donor 4080 x 1210 uprights stand on the floor 80 mm behind the
+    wheel uprights' rear face: they occupy Y 960..1040 (wheel uprights
+    Y 800..880), leaving an 80 mm gap, and the whole head unit moves back with
+    them.  In the X lanes of the existing wheel uprights and in the same
+    orientation (40 mm across X, 80 mm along Y).  The intact
+    stock triple-monitor head unit (4080 x 805 crossbar, two 160 x 130 x 6
+    clamp plates with 8 corner brackets, two 4080 x 580 side arms and three
+    220 x 220 x 4 VESA plates) is mounted behind the monitor uprights instead
+    of spanning between them: the crossbar front face sits at the uprights'
+    rear face (Y = 1040), centered on X = 290, extending to X -112.5..692.5 as
+    on the stock stand.
     """
 
     upright_profile: str = "4080"
     upright_length_mm: float = 1210.0
     upright_x_min_mm: tuple[float, float] = (-40.0, 580.0)
-    upright_y_min_mm: float = 880.0  # directly behind wheel uprights (Y 800..880)
+    upright_y_min_mm: float = 960.0  # 80 mm behind the wheel uprights (rear face 880)
     crossbar_profile: str = "4080"
     crossbar_length_mm: float = 805.0
     arm_profile: str = "4080"
@@ -248,6 +261,29 @@ class MonitorStandParams:
 
 
 MONITOR_STAND = MonitorStandParams()
+
+
+@dataclass(frozen=True)
+class PlexiPanelParams:
+    """Clear 3 mm plexiglass side panels closing the cable channel.
+
+    A panel spans the vertical gap between each base 40120 rail and the upper
+    40120 beam directly above it, overlapping each beam by ``overlap_each_rail_mm``
+    and bolting into the first open side-face T-slot (centred 20 mm in from each
+    beam edge).  Two panels per side (outer + inner face of the 40 mm wide beam
+    stack) enclose the 40 mm x 120 mm cavity as a hidden cable chase.
+    """
+
+    thickness_mm: float = 3.0
+    length_mm: float = 160.0
+    overlap_each_rail_mm: float = 40.0
+    hole_diameter_mm: float = 6.5  # M6 clearance
+    hole_end_inset_mm: float = 20.0  # hole centres from each panel end (along Y)
+    hole_rail_inset_mm: float = 20.0  # first side-face slot centre from beam edge
+    center_y_mm: float = 700.0  # panel centre along the beams; Y span 620..780
+
+
+PLEXI_PANEL = PlexiPanelParams()
 
 
 @dataclass(frozen=True)
@@ -287,6 +323,7 @@ class RigParams:
     front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1450.0)
     second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
     monitor_stand: MonitorStandParams = MonitorStandParams()
+    plexi_panel: PlexiPanelParams = PlexiPanelParams()
 
 
 VARIANTS: dict[str, RigParams] = {

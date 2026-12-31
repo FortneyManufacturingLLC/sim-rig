@@ -15,8 +15,8 @@
       1530.0,
       1210.0
     ],
-    "solid_count": 43,
-    "volume_mm3": 31601004.8
+    "solid_count": 47,
+    "volume_mm3": 31983412.0126
   },
   "parts": {
     "bracket-monitor-clamp": {
@@ -284,6 +284,25 @@
       ],
       "solid_count": 1,
       "volume_mm3": 262434.0353
+    },
+    "plexi-panel-200x160x3": {
+      "max_mm": [
+        160.0,
+        200.0,
+        3.0
+      ],
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_mm": [
+        160.0,
+        200.0,
+        3.0
+      ],
+      "solid_count": 1,
+      "volume_mm3": 95601.8031
     }
   }
 }

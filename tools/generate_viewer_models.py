@@ -12,9 +12,10 @@ Run from the repository root::
 One GLB is written with world-placed nodes for the baseline chassis and the
 superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
 ``uprights_existing``, ``wheel_mount``, ``upper_beams``,
-``upper_front_crossmember``, ``front_uprights``, ``second_deck`` and
-``monitor_setup``.  The Fortney additions are coloured orange/gold and the donor
-monitor stand blue so they stand out from the carried-over parts.
+``upper_front_crossmember``, ``front_uprights``, ``second_deck``,
+``monitor_setup`` and ``plexi_panels``.  The Fortney additions are coloured
+orange/gold, the donor monitor stand blue and the plexiglass panels cyan so they
+stand out from the carried-over parts.
 """
 from __future__ import annotations
 
@@ -57,6 +58,7 @@ NODE_ORDER = (
     "front_uprights",
     "second_deck",
     "monitor_setup",
+    "plexi_panels",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -106,6 +108,12 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
         "monitor-clamp-bracket-7",
         "monitor-clamp-bracket-8",
     ),
+    "plexi_panels": (
+        "plexi-panel-left-outer",
+        "plexi-panel-left-inner",
+        "plexi-panel-right-inner",
+        "plexi-panel-right-outer",
+    ),
 }
 
 # node -> (material name, linear RGB, metallic, roughness)
@@ -120,6 +128,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "front_uprights": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "second_deck": ("second_deck_gold", (0.78, 0.48, 0.10), 0.58, 0.40),
     "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
+    "plexi_panels": ("plexi_cyan", (0.10, 0.58, 0.66), 0.10, 0.18),
 }
 
 
