@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+Fortney Sim Rig
+Copyright (c) 2026 Fortney Manufacturing LLC
+
+This repository contains Fortney Manufacturing LLC's modifications to, and
+working copy of, the open-source TK Racing Pro reference reconstruction published
+in https://github.com/FortneyManufacturingLLC/tk-racing-pro (v0.1.0). It is an
+unofficial reconstruction and is not affiliated with, sponsored by, or endorsed
+by TK Racing.
+
+Original work in this repository (parametric build123d model, profile sections,
+plate models, STEP exports, renders, modifications and documentation) is
+Copyright (c) 2026 Fortney Manufacturing LLC and is licensed as described in
+README.md and the files in LICENSES/. The baseline reconstruction is derived
+from the tk-racing-pro reference repository (CERN-OHL-S-2.0). The underlying
+TK Racing Pro product design is not owned by Fortney Manufacturing LLC. No
+alternative commercial license is currently offered (see
+COMMERCIAL_LICENSING.md).
+
+First-party material (owned or controlled by Fortney Manufacturing LLC):
+  - CAD reconstruction, Fortney modifications and outputs - exports/ (STEP,
+    metrics, BOM), the 1:1 verification capture (reference/fusion-v1.0/),
+    rendered views (docs/images/) and the geometry source (src/sim_rig/model.py,
+    params.py, profiles.py, profile_sections.py, plates.py):
+        CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
+  - Python software - src/sim_rig/export.py and other scripts, tests/ and
+    workflows:
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Documentation - README.md, MODIFICATIONS.md, this file and the other policy
+    documents:
+        CC-BY-SA-4.0    (LICENSES/CC-BY-SA-4.0.txt)
+  - Names, logos and brand assets:
+        All rights reserved (TRADEMARKS.md)
+
+Trademarks: TK Racing, TK Racing Pro and related marks belong to their
+respective owner. No trademark rights are granted by this repository.
+
+Third-party tools and dependencies (fortney-cad, build123d, OCP/OpenCascade,
+pytest and others) are consumed as tools and are not bundled or relicensed here.
+See THIRD_PARTY_NOTICES.md.
