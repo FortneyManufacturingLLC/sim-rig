@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Assembly-level checks for the Fortney Sim Rig."""
+"""Assembly-level checks for the TK Racing Pro."""
 from __future__ import annotations
 
 from collections import Counter
@@ -51,7 +51,7 @@ def test_assembly_envelope_and_volume() -> None:
     assert bb.max.Y == pytest.approx(1450.0, abs=1e-3)
     assert bb.max.Z == pytest.approx(170.0, abs=1e-3)
 
-    # Sum of the twelve individual bodies equals the Fusion assembly volume to
-    # better than 0.0001 % (see tests/test_reference.py for the body-by-body match).
+    # Sum of the twelve individual bodies.  Baseline volume with the corrected
+    # true 40 x 40 mm 4040 crossbars (see tests/test_reference.py).
     total = sum(solid.volume for solid in solids)
-    assert total == pytest.approx(11481678.47, rel=1e-6)
+    assert total == pytest.approx(11537513.50, rel=1e-6)
