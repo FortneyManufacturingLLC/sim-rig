@@ -19,8 +19,8 @@ racing simulator cockpit, written in Python with
 [`fortney-cad`](https://github.com/FortneyManufacturingLLC/fortney-cad) toolkit.
 
 The baseline is the open-source reference reconstruction in
-[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro) v0.1.1
-(reference git commit `cf07c40`), carried in this repository as the starting geometry.
+[`tk-racing-pro`](https://github.com/FortneyManufacturingLLC/tk-racing-pro) v0.4.0
+(reference git commit `63032bf`), carried in this repository as the starting geometry.
 Fortney's own modifications are layered on top and listed in
 [`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifications).
 
@@ -32,10 +32,11 @@ Fortney's own modifications are layered on top and listed in
 ## Modifications
 
 **Status: baseline only - no Fortney modifications have been applied yet.** The geometry
-in this repository currently matches the `tk-racing-pro` v0.1.1 reference: twelve aluminium
-bodies, 11,537,513.50 mm³ total, seven 40-series T-slot extrusions and five plates in three
+in this repository currently matches the `tk-racing-pro` v0.4.0 reference: ten aluminium
+bodies, 11,309,381.96 mm³ total, seven 40-series T-slot extrusions and three plates in two
 designs, no fasteners. The baseline includes the 4040 scale correction (true 40 x 40 mm deck
-crossbars; the Fusion capture had them at 96.731 % scale).
+crossbars) and removal of the two early-draft transducer mounting plates. Superstructure,
+monitor stand and accessories live in the reference repository.
 
 Every future change (extra profile members, new or revised plates, repositioned deck or
 mount plates, hardware, accessories) gets a row in [`MODIFICATIONS.md`](MODIFICATIONS.md)
@@ -49,7 +50,6 @@ stays available in the reference repository.
 | `extrusion-40120-1450` | 2 | 40 x 120 x 1450 | 2,694,659.11 | Left and right base-frame side rails |
 | `extrusion-40120-500` | 3 | 40 x 120 x 500 | 929,192.80 | Front, middle and rear frame crossmembers |
 | `extrusion-4040-580` | 2 | 40 x 40 x 580 | 386,299.18 | Crossbars under the wheel deck (Y = 1110, 1430), fill Z = 120..160 |
-| `plate-mount` | 2 | 118.9 x 154.3 x 6.35 | 114,065.77 | One horizontal inside the deck, one vertical on the left rail |
 | `plate-side` | 2 | 360 x 160 x 10 | 217,661.19 | Left and right wheel-deck side plates |
 | `plate-top` | 1 | 600 x 360 x 10 | 1,924,564.60 | Wheel-deck top plate |
 
@@ -59,12 +59,10 @@ stays available in the reference repository.
   Z = 0..160; one 10 mm `plate-top` (600 x 360 mm) at Z = 160..170; two `4040` crossbars
   under it at Y = 1110 and 1430, Z = 120..160, filling the gap between frame top and top
   plate. Left and right side plates are the same part.
-- **Mount plates** - one `plate-mount` horizontal inside the deck
-  (X = 230.55..349.45, Y = 1195.7..1350, Z = 143.65..150) and one vertical on the inner
-  face of the left rail (X = 40..46.35, Y = 53.67..172.57, Z = -34.3..120).
-- No fasteners, brackets or T-nuts are modelled in the baseline.
+- No fasteners, brackets or T-nuts are modelled in the baseline. The early Fusion draft's
+  two transducer mounting plates (under the deck and in the back-left corner) are removed.
 
-Ten of the twelve baseline bodies match the Fusion capture 1:1 (worst per-body volume
+Eight of the ten baseline bodies match the Fusion capture 1:1 (worst per-body volume
 deviation 2.1e-7 relative, worst bounding-box deviation 0.0001 mm). The two 4040 deck
 crossbars intentionally use the corrected true 40 x 40 mm section instead of the capture's
 96.731 % scaled 38.6926 mm section; see the reference repository's fidelity table.
