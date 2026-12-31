@@ -5,10 +5,14 @@
   (approximate reference reconstruction, 580 x 160 x 4 mm, Ø110 bore)
 * :func:`build_wheel_mount_bracket` - one of the two approximate side brackets
   that tie the wheel mount plate to the existing uprights
+* :func:`build_vesa_plate` - 220 x 220 x 4 mm VESA 100/200 monitor plate with
+  concave side scallops (from the donor triple monitor stand)
+* :func:`build_monitor_clamp_plate` / :func:`build_monitor_clamp_bracket` -
+  slide clamps and corner brackets for the monitor crossbar
 
-The existing and new uprights, the new second-level 40120 side beams and the new
-front crossmember are plain profile extrusions built by :mod:`sim_rig.profiles`
-and placed by :mod:`sim_rig.model`.
+The existing and new uprights, the upper 40120 side beams, the monitor crossbar
+and arms are plain profile extrusions built by :mod:`sim_rig.profiles` and
+placed by :mod:`sim_rig.model`.
 """
 from __future__ import annotations
 
@@ -18,16 +22,18 @@ from build123d import (
     Box,
     BuildPart,
     BuildSketch,
+    Circle,
     Cylinder,
     Locations,
     Mode,
     Part,
     Plane,
     Polygon,
+    RectangleRounded,
     extrude,
 )
 
-from .params import WHEEL_MOUNT, WheelMountParams
+from .params import MONITOR_STAND, WHEEL_MOUNT, MonitorStandParams, WheelMountParams
 
 
 def build_wheel_mount_plate(params: WheelMountParams = WHEEL_MOUNT) -> Part:
@@ -110,4 +116,60 @@ def build_wheel_mount_bracket(params: WheelMountParams = WHEEL_MOUNT) -> Part:
     return Box(w, d, h)
 
 
-__all__ = ["build_wheel_mount_bracket", "build_wheel_mount_plate"]
+def build_vesa_plate(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Donor 220 x 220 x 4 mm VESA 100/200 monitor plate, local XY centred.
+
+    Traced from the product photos: rounded corners, a concave radius-55 scallop
+    centred on each side (80 mm wide, 18 mm deep), 100 x 100 and 200 x 200 VESA
+    hole squares, and perimeter holes flanking the scallops.  Thickness is
+    centred on local Z like the reference model.
+    """
+    size_mm = params.plate_size_mm
+    vesa_mm = params.vesa_inner_mm
+    vesa_outer_mm = params.vesa_outer_mm
+    thickness_mm = params.plate_thickness_mm
+    half = size_mm / 2.0
+    scallop_r = 55.0
+    scallop_off = half + 37.0  # chord 80 mm, sagitta 18 mm
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XY):
+            RectangleRounded(size_mm, size_mm, 10.0)
+            for sx, sy in ((0.0, 1.0), (0.0, -1.0), (1.0, 0.0), (-1.0, 0.0)):
+                with Locations((sx * scallop_off, sy * scallop_off)):
+                    Circle(scallop_r, mode=Mode.SUBTRACT)
+        extrude(amount=thickness_mm)
+        # VESA 200 and 100 hole squares
+        for sq, dia in ((vesa_outer_mm, 7.0), (vesa_mm, 8.5)):
+            for sx in (-1.0, 1.0):
+                for sy in (-1.0, 1.0):
+                    with Locations((sx * sq / 2.0, sy * sq / 2.0, thickness_mm / 2.0)):
+                        Cylinder(radius=dia / 2.0, height=thickness_mm * 3.0, mode=Mode.SUBTRACT)
+        # extra perimeter holes flanking the scallops (as on the product plates)
+        for hx, hy in (
+            (32.0, 84.0), (-32.0, 84.0), (32.0, -84.0), (-32.0, -84.0),
+            (84.0, 32.0), (84.0, -32.0), (-84.0, 32.0), (-84.0, -32.0),
+        ):
+            with Locations((hx, hy, thickness_mm / 2.0)):
+                Cylinder(radius=3.25, height=thickness_mm * 3.0, mode=Mode.SUBTRACT)
+    return bp.part.translate((0.0, 0.0, -thickness_mm / 2.0))
+
+
+def build_monitor_clamp_plate(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Slide-clamp plate for the monitor crossbar, local origin at its centre."""
+    w, d, t = params.clamp_plate_size_mm
+    return Box(w, d, t)
+
+
+def build_monitor_clamp_bracket(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Corner bracket cube clamping a monitor clamp plate, centred locally."""
+    size = params.bracket_size_mm
+    return Box(size, size, size)
+
+
+__all__ = [
+    "build_monitor_clamp_bracket",
+    "build_monitor_clamp_plate",
+    "build_vesa_plate",
+    "build_wheel_mount_bracket",
+    "build_wheel_mount_plate",
+]

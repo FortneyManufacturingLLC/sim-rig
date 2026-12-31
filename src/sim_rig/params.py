@@ -214,6 +214,43 @@ class SecondPedalDeckParams:
 
 
 @dataclass(frozen=True)
+class MonitorStandParams:
+    """Donor TK Racing triple monitor stand re-mounted on the rig (Fortney mod).
+
+    The two donor 4080 x 1210 uprights stand on the floor immediately behind the
+    existing wheel uprights, aligned with them in X and in the same orientation
+    (40 mm across X, 80 mm along Y).  The intact stock triple-monitor head unit
+    (4080 x 805 crossbar, two 160 x 130 x 6 clamp plates with 8 corner brackets,
+    two 4080 x 580 side arms and three 220 x 220 x 4 VESA plates) is mounted
+    behind the monitor uprights instead of spanning between them: the crossbar
+    front face sits at the uprights' rear face (Y = 960), centered on X = 290,
+    extending to X -112.5..692.5 as on the stock stand.
+    """
+
+    upright_profile: str = "4080"
+    upright_length_mm: float = 1210.0
+    upright_x_min_mm: tuple[float, float] = (-40.0, 580.0)
+    upright_y_min_mm: float = 880.0  # directly behind wheel uprights (Y 800..880)
+    crossbar_profile: str = "4080"
+    crossbar_length_mm: float = 805.0
+    arm_profile: str = "4080"
+    arm_length_mm: float = 580.0
+    arm_z_mm: float = 1060.0  # crossbar / arms span Z 1020..1100
+    side_arm_angle_deg: float = 20.0
+    plate_size_mm: float = 220.0
+    plate_thickness_mm: float = 4.0
+    vesa_inner_mm: float = 100.0
+    vesa_outer_mm: float = 200.0
+    clamp_plate_size_mm: tuple[float, float, float] = (160.0, 130.0, 6.0)
+    bracket_size_mm: float = 26.0
+    center_x_mm: float = 290.0
+    behind_gap_mm: float = 0.0  # gap between upright rear face and crossbar front face
+
+
+MONITOR_STAND = MonitorStandParams()
+
+
+@dataclass(frozen=True)
 class RigParams:
     """Dimensions and placement of the complete sim rig."""
 
@@ -249,6 +286,7 @@ class RigParams:
     # front uprights sit in front of the chassis (Y 1450..1530), clear of the pedal deck
     front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1450.0)
     second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
+    monitor_stand: MonitorStandParams = MonitorStandParams()
 
 
 VARIANTS: dict[str, RigParams] = {

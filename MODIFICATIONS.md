@@ -17,9 +17,11 @@ First rebuild pass built: base frame below Z = 120, floor pedal deck and seat se
 existing Pro Rig uprights + wheel mount plate carried over; shifter side arm removed;
 new upper 40120 frame (top Z = 360) and donor 4080 front uprights added just in front of
 the chassis; donor second pedal deck mounted above the top beams, flipped 180 degrees and
-tilted 15 degrees with the seat-facing edge raised for inverted pedals. Rear corner
-supports are still TBD. Model: 25 solids, 8 unique parts, envelope 660 x 1530 x 760 mm,
-volume 25,152,417.62 mm3.
+tilted 15 degrees with the seat-facing edge raised for inverted pedals; donor triple
+monitor stand uprights added directly behind the wheel uprights and the rest of the stock
+triple head mounted behind those uprights (no feet). Rear corner supports are still TBD.
+Model: 43 solids, 14 unique parts, envelope 1409.84 x 1530 x 1210 mm, volume
+31,601,004.80 mm3.
 
 ## Change register
 
@@ -35,6 +37,7 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-004 | 2026-12-31 | upper 40120 frame | Add two donor 40120 x 1450 upper side beams directly above the base rails (X 0..40 and 540..580, Y 0..1450, Z 240..360, top at Z = 360) + one donor 40120 x 500 front crossmember (X 40..540, Y 1410..1450, Z 240..360). Donor middle/rear crossmembers omitted (would interfere with the seat) | Second layer supported by six vertical supports (see M-006); top height chosen at a round 360 mm, about old shifter-arm height | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-005 | 2026-12-31 | donor front uprights | Add donor 4080 x 760 uprights just in front of the chassis: X -40..0 and 580..620, Y 1450..1530, Z 0..760 | Donor chassis wheel uprights in the front corners, moved fully in front of the pedal deck so they do not interfere with it | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-008 | 2026-12-31 | second pedal deck | Re-use donor's pedal deck as a second overhead pedal deck: 2 side plates + top plate + 2 x 4040 x 580, flipped 180 degrees about Z, tilted 15 degrees about X with the seat-facing edge raised; lowest point at Z = 360, spans Y ~1057..1444 and Z 360..542 | Mount pedals inverted under the deck; flipped and tilted so pedals hang angled up toward the driver | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights directly behind wheel uprights in same orientation (X -40..0 / 580..620, Y 880..960, Z 0..1210) + stock head unit mounted behind them: 4080 x 805 crossbar (X -112.5..692.5, Y 960..1000, Z 1020..1100), 2 x 160 x 130 x 6 clamp plates + 8 x 26 mm brackets, 2 x 4080 x 580 side arms pivoting at X = 290 +/- 402.5 and 20 deg outward, 3 x 220 x 220 x 4 VESA 100/200 plates (stock 1410 mm overall width) | Mount the monitor triple setup on the rig using donor parts, with the head mounted behind the uprights instead of between them | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-006 | 2026-12-31 | rear corner supports | Add two outside rear-corner supports to carry the back of the upper 40120 beams (six supports total: front donor pair + existing middle pair + rear TBD pair) | Rear of upper frame needs support that clears the outside; extrusion type/length not chosen yet | pending design discussion | planned |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
@@ -49,3 +52,8 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   lifted only until its lowest point touches the Z = 360 beam top (0 mm clearance).
   Actual tilt angle, fore/aft position, pivot/brackets and pedal hardware are still to be
   refined once the layout is agreed.
+- **Monitor stand mounting** - the monitor uprights are assumed aligned with the wheel
+  uprights (X -40..0 / 580..620, Y 880..960, floor-standing 1210 mm donor length), with the
+  stock head unit shifted behind them (front face of the 805 mm crossbar at Y = 960) and no
+  feet. Brackets tying the monitor uprights to the rig and the head unit to the uprights
+  are not detailed yet.

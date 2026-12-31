@@ -1,6 +1,11 @@
 [
   {
     "material": "Aluminium 6061-T6 bracket (approximate reference)",
+    "part": "bracket-monitor-clamp",
+    "quantity": 8
+  },
+  {
+    "material": "Aluminium 6061-T6 bracket (approximate reference)",
     "part": "bracket-wheel-mount",
     "quantity": 2
   },
@@ -21,8 +26,28 @@
   },
   {
     "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
+    "part": "extrusion-4080-1210",
+    "quantity": 2
+  },
+  {
+    "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
+    "part": "extrusion-4080-580",
+    "quantity": 2
+  },
+  {
+    "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
     "part": "extrusion-4080-760",
     "quantity": 4
+  },
+  {
+    "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
+    "part": "extrusion-4080-805",
+    "quantity": 1
+  },
+  {
+    "material": "Aluminium 6061-T6, 6 mm plate (approximate reference)",
+    "part": "plate-monitor-clamp",
+    "quantity": 2
   },
   {
     "material": "Aluminium 6061-T6, 10 mm plate",
@@ -33,6 +58,11 @@
     "material": "Aluminium 6061-T6, 10 mm plate",
     "part": "plate-top",
     "quantity": 2
+  },
+  {
+    "material": "Aluminium 6061-T6, 4 mm VESA plate (approximate reference)",
+    "part": "plate-vesa-220",
+    "quantity": 3
   },
   {
     "material": "Aluminium 6061-T6, 4 mm plate (approximate reference)",

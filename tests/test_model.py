@@ -10,28 +10,34 @@ from sim_rig.model import bom, build_assembly, build_instances, build_parts
 from sim_rig.params import VARIANTS
 
 EXPECTED_QUANTITIES = {
+    "bracket-monitor-clamp": 8,
+    "bracket-wheel-mount": 2,
     "extrusion-40120-1450": 4,
     "extrusion-40120-500": 4,
     "extrusion-4040-580": 4,
+    "extrusion-4080-1210": 2,
+    "extrusion-4080-580": 2,
     "extrusion-4080-760": 4,
+    "extrusion-4080-805": 1,
+    "plate-monitor-clamp": 2,
     "plate-side": 4,
     "plate-top": 2,
+    "plate-vesa-220": 3,
     "plate-wheel-mount": 1,
-    "bracket-wheel-mount": 2,
 }
 
 
 def test_bom_quantities() -> None:
     rows = bom(VARIANTS["standard"])
     assert {row["part"]: row["quantity"] for row in rows} == EXPECTED_QUANTITIES
-    assert sum(row["quantity"] for row in rows) == 25
+    assert sum(row["quantity"] for row in rows) == 43
 
 
 def test_instances_cover_every_body_once() -> None:
     instances = build_instances(VARIANTS["standard"])
-    assert len(instances) == 25
+    assert len(instances) == 43
     assert Counter(inst.part_key for inst in instances) == EXPECTED_QUANTITIES
-    assert len({inst.name for inst in instances}) == 25
+    assert len({inst.name for inst in instances}) == 43
     assert all(len(inst.body.solids()) == 1 for inst in instances)
 
 
@@ -44,17 +50,17 @@ def test_unique_parts() -> None:
 def test_assembly_envelope_and_volume() -> None:
     assembly = build_assembly(VARIANTS["standard"])
     solids = assembly.solids()
-    assert len(solids) == 25
+    assert len(solids) == 43
     bb = assembly.bounding_box()
-    assert bb.min.X == pytest.approx(-40.0, abs=1e-3)
+    assert bb.min.X == pytest.approx(-414.9219, abs=1e-3)
     assert bb.min.Y == pytest.approx(0.0, abs=1e-3)
     assert bb.min.Z == pytest.approx(0.0, abs=1e-3)
-    assert bb.max.X == pytest.approx(620.0, abs=1e-3)
+    assert bb.max.X == pytest.approx(994.9219, abs=1e-3)
     assert bb.max.Y == pytest.approx(1530.0, abs=1e-3)
-    assert bb.max.Z == pytest.approx(760.0, abs=1e-3)
+    assert bb.max.Z == pytest.approx(1210.0, abs=1e-3)
     assert (bb.size.X, bb.size.Y, bb.size.Z) == pytest.approx(
-        (660.0, 1530.0, 760.0), abs=1e-3
+        (1409.8438, 1530.0, 1210.0), abs=1e-2
     )
 
     total = sum(solid.volume for solid in solids)
-    assert total == pytest.approx(25152417.6246, rel=1e-6)
+    assert total == pytest.approx(31601004.80, rel=1e-6)

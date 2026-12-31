@@ -20,6 +20,7 @@ EXPECTED_NODES = {
     "upper_front_crossmember",
     "front_uprights",
     "second_deck",
+    "monitor_setup",
 }
 
 

@@ -12,8 +12,9 @@ Run from the repository root::
 One GLB is written with world-placed nodes for the baseline chassis and the
 superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
 ``uprights_existing``, ``wheel_mount``, ``upper_beams``,
-``upper_front_crossmember``, ``front_uprights`` and ``second_deck``.  The Fortney
-additions are coloured orange/gold so they stand out from the carried-over parts.
+``upper_front_crossmember``, ``front_uprights``, ``second_deck`` and
+``monitor_setup``.  The Fortney additions are coloured orange/gold and the donor
+monitor stand blue so they stand out from the carried-over parts.
 """
 from __future__ import annotations
 
@@ -55,6 +56,7 @@ NODE_ORDER = (
     "upper_front_crossmember",
     "front_uprights",
     "second_deck",
+    "monitor_setup",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -84,6 +86,26 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
         "inverted-deck-side-right",
         "inverted-deck-top-plate",
     ),
+    "monitor_setup": (
+        "monitor-upright-left",
+        "monitor-upright-right",
+        "monitor-crossbar",
+        "monitor-arm-left",
+        "monitor-arm-right",
+        "monitor-vesa-centre",
+        "monitor-vesa-left",
+        "monitor-vesa-right",
+        "monitor-clamp-plate-top-left",
+        "monitor-clamp-plate-bottom-right",
+        "monitor-clamp-bracket-1",
+        "monitor-clamp-bracket-2",
+        "monitor-clamp-bracket-3",
+        "monitor-clamp-bracket-4",
+        "monitor-clamp-bracket-5",
+        "monitor-clamp-bracket-6",
+        "monitor-clamp-bracket-7",
+        "monitor-clamp-bracket-8",
+    ),
 }
 
 # node -> (material name, linear RGB, metallic, roughness)
@@ -97,6 +119,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "upper_front_crossmember": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "front_uprights": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "second_deck": ("second_deck_gold", (0.78, 0.48, 0.10), 0.58, 0.40),
+    "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
 }
 
 

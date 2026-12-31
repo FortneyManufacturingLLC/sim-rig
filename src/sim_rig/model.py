@@ -29,11 +29,13 @@ chassis body corresponds to is in brackets):
  17   upper 40120 front crossmember        (Fortney mod, Y 1410..1450)
  18   donor 4080 front upright, left       (Fortney mod, Y 1450..1530)
  19   donor 4080 front upright, right      (Fortney mod, Y 1450..1530)
- 20   second pedal deck, 4040 crossbar 1    (Fortney mod, inverted pedals, tilted)
- 21   second pedal deck, 4040 crossbar 2    (Fortney mod, inverted pedals, tilted)
- 22   second pedal deck, side plate left    (Fortney mod, inverted pedals, tilted)
- 23   second pedal deck, side plate right   (Fortney mod, inverted pedals, tilted)
- 24   second pedal deck, top plate          (Fortney mod, inverted pedals, tilted)
+ 20..24 second pedal deck (2 x 4040 crossbars, 2 side plates, top plate)
+ 25, 26 donor monitor stand uprights, left/right (4080 x 1210, Y 880..960)
+ 27    donor monitor stand crossbar, behind uprights (4080 x 805, Y 960..1000)
+ 28, 29 donor monitor side arms, left/right (4080 x 580, 20 deg outward)
+ 30..32 donor monitor VESA plates (centre + 2 side, 220 x 220 x 4)
+ 33, 34 donor monitor clamp plates (top-left + bottom-right, 160 x 130 x 6)
+ 35..42 donor monitor clamp corner brackets (8 x 26 mm cubes)
 ====  ===========================================================
 """
 from __future__ import annotations
@@ -49,13 +51,20 @@ from .params import (
     PROFILES,
     VARIANTS,
     CrossmemberParams,
+    MonitorStandParams,
     RigParams,
     SecondPedalDeckParams,
     UprightPairParams,
 )
 from .plates import build_side_plate, build_top_plate
 from .profiles import extrude_profile
-from .superstructure import build_wheel_mount_bracket, build_wheel_mount_plate
+from .superstructure import (
+    build_monitor_clamp_bracket,
+    build_monitor_clamp_plate,
+    build_vesa_plate,
+    build_wheel_mount_bracket,
+    build_wheel_mount_plate,
+)
 
 DEFAULT_VARIANT = "standard"
 
@@ -100,6 +109,10 @@ def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
     add(params.upper_layer.profile, params.upper_layer.front_crossmember_length_mm)
     for pair in (params.existing_uprights, params.front_uprights):
         add(pair.profile, pair.length_mm)
+    monitor = params.monitor_stand
+    add(monitor.upright_profile, monitor.upright_length_mm)
+    add(monitor.crossbar_profile, monitor.crossbar_length_mm)
+    add(monitor.arm_profile, monitor.arm_length_mm)
     return lengths
 
 
@@ -111,6 +124,9 @@ def build_parts(params: RigParams | None = None) -> dict[str, Part]:
         "plate-top": build_top_plate(),
         "plate-wheel-mount": build_wheel_mount_plate(params.wheel_mount),
         "bracket-wheel-mount": build_wheel_mount_bracket(params.wheel_mount),
+        "plate-vesa-220": build_vesa_plate(params.monitor_stand),
+        "plate-monitor-clamp": build_monitor_clamp_plate(params.monitor_stand),
+        "bracket-monitor-clamp": build_monitor_clamp_bracket(params.monitor_stand),
     }
     for profile, lengths in _extrusion_lengths(params).items():
         for length in sorted(lengths):
@@ -221,6 +237,142 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
         RigInstance(name, part_key, _placed(body, origin, ex, ey, ez))
         for name, part_key, body in canonical
     ]
+
+
+def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
+    """Mount the donor triple monitor stand uprights and head unit on the rig.
+
+    Uprights stand immediately behind the wheel uprights, same X lanes and
+    orientation.  The stock head unit (crossbar, clamps, side arms, VESA plates)
+    is shifted behind the monitor uprights rather than spanning between them.
+    """
+    mon: MonitorStandParams = params.monitor_stand
+    instances: list[RigInstance] = []
+
+    # 1) two donor monitor uprights: same orientation as the wheel uprights
+    instances.extend(
+        _upright_instances(
+            UprightPairParams(
+                profile=mon.upright_profile,
+                length_mm=mon.upright_length_mm,
+                x_min_mm=mon.upright_x_min_mm,
+                y_min_mm=mon.upright_y_min_mm,
+            ),
+            "monitor-upright",
+        )
+    )
+
+    # 2) crossbar behind the monitor uprights (front face at upright rear face)
+    upright_depth = PROFILES[mon.upright_profile].width_mm
+    beam_front_y = mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
+    beam_depth = PROFILES[mon.crossbar_profile].height_mm
+    beam_center_y = beam_front_y + beam_depth / 2.0
+    half_sp = mon.crossbar_length_mm / 2.0
+    cross_half = PROFILES[mon.crossbar_profile].width_mm / 2.0
+    # 4080 along X: local x(80) -> +Z, local y(40) -> +Y, local z(length) -> -X
+    cross_frame = ((0.0, 0.0, 1.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0))
+    instances.append(
+        RigInstance(
+            "monitor-crossbar",
+            _part_key(mon.crossbar_profile, mon.crossbar_length_mm),
+            _placed(
+                extrude_profile(mon.crossbar_profile, mon.crossbar_length_mm),
+                (mon.center_x_mm + half_sp, beam_front_y, mon.arm_z_mm - cross_half),
+                *cross_frame,
+            ),
+        )
+    )
+
+    # 3) centre VESA plate on the front face of the crossbar
+    instances.append(
+        RigInstance(
+            "monitor-vesa-centre",
+            "plate-vesa-220",
+            _placed(
+                build_vesa_plate(mon),
+                (mon.center_x_mm, beam_front_y - mon.plate_thickness_mm / 2.0, mon.arm_z_mm),
+                (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0),
+            ),
+        )
+    )
+
+    # 4) two clamp plates (top-left and bottom-right) with four corner brackets each
+    plate_w, plate_d, plate_t = mon.clamp_plate_size_mm
+    bracket_index = 0
+    for sx, z_plate, name in (
+        (-1.0, mon.arm_z_mm + 40.0, "monitor-clamp-plate-top-left"),
+        (1.0, mon.arm_z_mm - 46.0, "monitor-clamp-plate-bottom-right"),
+    ):
+        px = mon.center_x_mm + sx * half_sp
+        py = beam_center_y
+        instances.append(
+            RigInstance(
+                name,
+                "plate-monitor-clamp",
+                _placed(
+                    build_monitor_clamp_plate(mon),
+                    (px, py, z_plate + plate_t / 2.0),
+                    (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0),
+                ),
+            )
+        )
+        z_br = mon.arm_z_mm + 40.0 if sx < 0 else mon.arm_z_mm - 40.0
+        for bx in (-1.0, 1.0):
+            for by in (-1.0, 1.0):
+                bracket_index += 1
+                instances.append(
+                    RigInstance(
+                        f"monitor-clamp-bracket-{bracket_index}",
+                        "bracket-monitor-clamp",
+                        _placed(
+                            build_monitor_clamp_bracket(mon),
+                            (
+                                px + bx * (plate_w / 2.0 - 18.0),
+                                py + by * (plate_d / 2.0 - 18.0),
+                                z_br,
+                            ),
+                            (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0),
+                        ),
+                    )
+                )
+
+    # 5) two side arms + outer VESA plates, pivoting on the clamp plates
+    s = math.sin(math.radians(mon.side_arm_angle_deg))
+    c = math.cos(math.radians(mon.side_arm_angle_deg))
+    arm_half = PROFILES[mon.arm_profile].width_mm / 2.0
+    for side, sx in (("left", -1.0), ("right", 1.0)):
+        dx, dy = sx * s, -c
+        px = mon.center_x_mm + sx * half_sp
+        py = beam_center_y
+        ey = (dy, -dx, 0.0)
+        ox = px - ey[0] * 20.0
+        oy = py - ey[1] * 20.0
+        instances.append(
+            RigInstance(
+                f"monitor-arm-{side}",
+                _part_key(mon.arm_profile, mon.arm_length_mm),
+                _placed(
+                    extrude_profile(mon.arm_profile, mon.arm_length_mm),
+                    (ox, oy, mon.arm_z_mm - arm_half),
+                    (0.0, 0.0, 1.0), ey, (dx, dy, 0.0),
+                ),
+            )
+        )
+        end_x = px + dx * mon.arm_length_mm
+        end_y = py + dy * mon.arm_length_mm
+        instances.append(
+            RigInstance(
+                f"monitor-vesa-{side}",
+                "plate-vesa-220",
+                _placed(
+                    build_vesa_plate(mon),
+                    (end_x, end_y, mon.arm_z_mm),
+                    (0.0, 0.0, 1.0), ey, (dx, dy, 0.0),
+                ),
+            )
+        )
+
+    return instances
 
 
 def build_instances(params: RigParams | None = None) -> list[RigInstance]:
@@ -412,11 +564,14 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     # 20..24 - second (donor) pedal deck, inverted-pedal overhead deck
     instances.extend(_second_deck_instances(params))
 
+    # 25..42 - donor triple monitor stand uprights + head unit mounted behind them
+    instances.extend(_monitor_stand_instances(params))
+
     return instances
 
 
 def build_assembly(params: RigParams | None = None) -> Compound:
-    """Build the complete rig as one Compound of 25 located solids."""
+    """Build the complete rig as one Compound of 43 located solids."""
     instances = build_instances(params)
     children = [inst.body for inst in instances]
     for child, inst in zip(children, instances):
@@ -435,6 +590,9 @@ def bom(params: RigParams | None = None) -> list[dict]:
         "plate-top": "Aluminium 6061-T6, 10 mm plate",
         "plate-wheel-mount": "Aluminium 6061-T6, 4 mm plate (approximate reference)",
         "bracket-wheel-mount": "Aluminium 6061-T6 bracket (approximate reference)",
+        "plate-vesa-220": "Aluminium 6061-T6, 4 mm VESA plate (approximate reference)",
+        "plate-monitor-clamp": "Aluminium 6061-T6, 6 mm plate (approximate reference)",
+        "bracket-monitor-clamp": "Aluminium 6061-T6 bracket (approximate reference)",
     }
     rows = []
     for key in sorted(counts):
