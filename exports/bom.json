@@ -31,6 +31,11 @@
   },
   {
     "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
+    "part": "extrusion-4080-360",
+    "quantity": 2
+  },
+  {
+    "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
     "part": "extrusion-4080-580",
     "quantity": 2
   },
@@ -72,6 +77,26 @@
   {
     "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
     "part": "plexi-panel-200x160x3",
-    "quantity": 4
+    "quantity": 20
+  },
+  {
+    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
+    "part": "plexi-panel-200x50x3",
+    "quantity": 2
+  },
+  {
+    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
+    "part": "plexi-panel-200x80x3",
+    "quantity": 2
+  },
+  {
+    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
+    "part": "plexi-vertical-400x160x3",
+    "quantity": 2
+  },
+  {
+    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
+    "part": "plexi-vertical-760x160x3",
+    "quantity": 2
   }
 ]

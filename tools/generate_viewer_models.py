@@ -59,6 +59,7 @@ NODE_ORDER = (
     "second_deck",
     "monitor_setup",
     "plexi_panels",
+    "upright_rear",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -108,12 +109,8 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
         "monitor-clamp-bracket-7",
         "monitor-clamp-bracket-8",
     ),
-    "plexi_panels": (
-        "plexi-panel-left-outer",
-        "plexi-panel-left-inner",
-        "plexi-panel-right-inner",
-        "plexi-panel-right-outer",
-    ),
+    "plexi_panels": (),  # every instance whose name starts with \"plexi-\"
+    "upright_rear": ("upright-rear-left", "upright-rear-right"),
 }
 
 # node -> (material name, linear RGB, metallic, roughness)
@@ -129,6 +126,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "second_deck": ("second_deck_gold", (0.78, 0.48, 0.10), 0.58, 0.40),
     "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
     "plexi_panels": ("plexi_cyan", (0.10, 0.58, 0.66), 0.10, 0.18),
+    "upright_rear": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
 }
 
 
@@ -138,6 +136,9 @@ def _node_shapes():
     by_name = {inst.name: inst.body for inst in instances}
     out = {}
     for node, names in NODE_MEMBERS.items():
+        if node == "plexi_panels":
+            out[node] = [inst.body for inst in instances if inst.name.startswith("plexi-")]
+            continue
         missing = [name for name in names if name not in by_name]
         if missing:
             raise KeyError(f"viewer node {node!r} references missing instances {missing}")

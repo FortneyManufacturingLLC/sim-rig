@@ -19,7 +19,7 @@ from .params import (
     UprightPairParams,
     WheelMountParams,
 )
-from .plates import build_plexi_panel, build_side_plate, build_top_plate
+from .plates import build_plexi_panel, build_plexi_sheet, build_side_plate, build_top_plate
 from .profiles import (
     extrude_profile,
     profile_4040,
@@ -54,6 +54,7 @@ __all__ = [
     "build_monitor_clamp_bracket",
     "build_monitor_clamp_plate",
     "build_plexi_panel",
+    "build_plexi_sheet",
     "build_side_plate",
     "build_top_plate",
     "build_vesa_plate",

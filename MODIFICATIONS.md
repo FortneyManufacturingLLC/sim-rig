@@ -20,9 +20,11 @@ the chassis; donor second pedal deck mounted above the top beams, flipped 180 de
 tilted 15 degrees with the seat-facing edge raised for inverted pedals; donor triple
 monitor stand uprights added 80 mm behind the wheel uprights and the rest of the stock
 triple head mounted behind those uprights (no feet); four 3 mm plexiglass cable-channel
-panels enclosing the 40 mm cavity between the stacked 40120 beams. Rear corner supports
-are still TBD. Model: 47 solids, 15 unique parts, envelope 1409.84 x 1530 x 1210 mm,
-volume 31,983,412.01 mm3.
+panels extended into a full tiled cable-run enclosure (28 sheets) reaching from the rear
+uprights to the wheel uprights outside and on to the floor pedal deck inside, plus
+vertical sheets between the wheel and monitor uprights; rear corner 4080 uprights added
+(Z 0..360). Floor pedal-deck position adjustment still TBD. Model: 73 solids, 20 unique
+parts, envelope 1409.84 x 1530 x 1210 mm, volume 35,687,091.42 mm3.
 
 ## Change register
 
@@ -40,16 +42,19 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-008 | 2026-12-31 | second pedal deck | Re-use donor's pedal deck as a second overhead pedal deck: 2 side plates + top plate + 2 x 4040 x 580, flipped 180 degrees about Z, tilted 15 degrees about X with the seat-facing edge raised; lower arc centre of the lowest side-plate bolt slot (canonical U=40, V=80, the 30 mm vertical slot) aligned to the upper beams' top side-face T-slot centreline at Z = 340; deck lowered 32.5 mm from old Z=360 contact, spans Y ~1057..1444 and Z 327.5..509.8, crossbars clear beam top by ~9 mm | Mount pedals inverted under the deck; side-panel bolt slot now bolts into the top beam slot instead of floating above the beam | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights in same X lanes/orientation as wheel uprights, 80 mm behind their rear face (X -40..0 / 580..620, Y 960..1040, Z 0..1210) + stock head unit mounted behind them: 4080 x 805 crossbar (X -112.5..692.5, Y 1040..1080, Z 1020..1100), 2 x 160 x 130 x 6 clamp plates + 8 x 26 mm brackets, 2 x 4080 x 580 side arms pivoting at X = 290 +/- 402.5 and 20 deg outward, 3 x 220 x 220 x 4 VESA 100/200 plates (stock 1410 mm overall width) | Mount the monitor triple setup on the rig using donor parts, with the head behind the uprights; uprights moved back 80 mm from the wheel uprights | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-010 | 2026-12-31 | plexiglass cable-channel panels | Add four 3 mm clear plexiglass panels enclosing the vertical gap between the stacked 40120 beams on each side: outer + inner sheet per side (X -3..0, 40..43, 537..540, 580..583; Y 620..780; Z 80..280). Panel 200 mm tall (120 mm gap + 40 mm overlap each beam) x 160 mm long, four Ø6.5 mm holes at overlap centroids (Y 640/760; Z 100 lower rail first slot / Z 260 upper beam first slot) | Hide cables in the 40 mm wide channel between outer and inner sheets, bolted into the first side-face T-slot of each beam | `plates.py`, `params.py`, `model.py`, tests, viewer, exports | done |
-| M-006 | 2026-12-31 | rear corner supports | Add two outside rear-corner supports to carry the back of the upper 40120 beams (six supports total: front donor pair + existing middle pair + rear TBD pair) | Rear of upper frame needs support that clears the outside; extrusion type/length not chosen yet | pending design discussion | planned |
+| M-011 | 2026-12-31 | cable-run enclosure | Extend plexi into a tiled cable-run enclosure (28 sheets, 3 mm): outer beam-gap runs from rear upright to wheel upright (Y 80..800: 4 x 160 + 1 x 80 per side), inner beam-gap runs from rear upright to floor pedal-deck front edge (Y 80..1090: 6 x 160 + 1 x 50 per side), all Z 80..280 with holes at first side-face slots Z 100 / 260; vertical between-upright sheets between wheel (Y 800..880) and monitor (Y 960..1040) uprights at Y 840..1000 (overlap 40 each): outer sheets X -43..-40 / 620..623, Z 0..760 (5 x 2 holes); inner sheets X 0..3 / 577..580, Z 360..760 (3 x 2 holes) | Enclose the 40 mm cable runs along the beams and up between the wheel and monitor uprights; provide inside/outside surfaces for electronics mounting | `plates.py`, `params.py`, `model.py`, tests, viewer, exports | done |
+| M-006 | 2026-12-31 | rear corner supports | Model two 4080 x 360 rear corner uprights in the same outside X lanes and orientation as the wheel uprights: X -40..0 / 580..620, Y 0..80, Z 0..360 (top flush with the upper 40120 top); completes six supports under the upper 40120 beams | Provide the planned rear supports at upper-beam height for now | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes
 
-- **M-006 rear supports** - two vertical supports in the rear outer corners, outside the
-  frame like the existing/front uprights; extrusion type and length to be chosen in the
-  next design discussion. Currently 4 of 6 supports are modelled.
 - **M-007 floor pedal deck** - minor position change only; deck geometry and base below
   Z = 120 stay unchanged.
+- **Cable-run enclosure** - plexi layout is modelled as full tiled runs (beam outer
+  80..800, inner 80..1090; vertical outer floor..760, inner 360..760). Bolt holes are
+  Ø6.5 clearance holes at the geometry notes above; no bolts/T-nuts/fasteners modelled yet.
+  Electronics mounting holes/standoffs are not modelled yet; the inside and outside faces
+  of the vertical sheets and the outer beam-panel faces are available for that.
 - **Second-deck mounting** - the lower arc centre of the lowest side-plate bolt slot (the
   30 mm vertical slot at canonical U=40, V=80) now sits on the upper beams' topmost
   side-face T-slot centreline at Z = 340, so the deck overlaps each upper beam between
@@ -60,6 +65,8 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   (80 mm behind the wheel uprights' rear face at Y = 880). The stock head unit is shifted
   back with them (crossbar front face at Y = 1040) with no feet. Brackets tying the
   monitor uprights to the rig and the head unit to the uprights are not detailed yet.
-- **Plexiglass cable-channel panels** - four identical 200 x 160 x 3 mm panels with four
-  Ø6.5 mm holes at Y 640/760 and Z 100/260 (world), centred along the beams at Y = 700
-  for now; repeat/shift along Y as the cable run is planned. No bolts/T-nuts modelled.
+- **Plexiglass cable-run enclosure** - 28 identical-format 3 mm sheets: 20 x 200x160,
+  2 x 200x80, 2 x 200x50 beam-gap panels plus 2 x 760x160 outer and 2 x 400x160 inner
+  vertical sheets. Tiling uses 160 mm nominal panels plus clipped fillers against the
+  wheel uprights (80 mm), floor pedal deck (50 mm), and no fillers are needed vertically.
+  Bolt diameters Ø6.5; no bolts/T-nuts modelled.

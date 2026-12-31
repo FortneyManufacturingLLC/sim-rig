@@ -193,47 +193,114 @@ def test_monitor_head_unit_mounted_behind_uprights(by_name) -> None:
     assert max(b.max.X for b in boxes) == pytest.approx(994.9219, abs=1e-2)
 
 
-def test_plexi_panels_enclose_40mm_cable_channel(by_name) -> None:
-    expected = {
-        "plexi-panel-left-outer": (-3.0, 0.0, 620.0, 780.0, 80.0, 280.0),
-        "plexi-panel-left-inner": (40.0, 43.0, 620.0, 780.0, 80.0, 280.0),
-        "plexi-panel-right-inner": (537.0, 540.0, 620.0, 780.0, 80.0, 280.0),
-        "plexi-panel-right-outer": (580.0, 583.0, 620.0, 780.0, 80.0, 280.0),
-    }
-    panels = sorted(name for name in by_name if name.startswith("plexi-panel-"))
-    assert panels == sorted(expected)
-    for name, bbox in expected.items():
-        assert _bbox(by_name, name) == pytest.approx(bbox, abs=1e-3)
-        body = by_name[name].body
-        assert body.volume == pytest.approx(95601.8031, rel=1e-5)
-        assert len(body.faces()) == 10  # 6 box faces + 4 bolt-hole cylinders
-    # 120 mm beam gap + 40 mm overlap onto each beam = 200 mm tall (80 taller
-    # than the gap), 160 mm front-to-back, 3 mm sheet.
-    gap = _bbox(by_name, "upper-beam-left")[4] - _bbox(by_name, "rail-left-40120")[5]
-    assert gap == pytest.approx(120.0, abs=1e-3)
-    panel = by_name["plexi-panel-left-outer"].body.bounding_box()
-    assert panel.size.Y == pytest.approx(160.0, abs=1e-3)
-    assert panel.size.Z == pytest.approx(gap + 80.0, abs=1e-3)
-    assert panel.size.X == pytest.approx(3.0, abs=1e-3)
-    # 40 mm clear channel between each outer and inner sheet, open gap Z 120..240.
-    left_outer = _bbox(by_name, "plexi-panel-left-outer")
-    left_inner = _bbox(by_name, "plexi-panel-left-inner")
-    assert left_inner[0] - left_outer[1] == pytest.approx(40.0, abs=1e-3)
-    right_outer = _bbox(by_name, "plexi-panel-right-outer")
-    right_inner = _bbox(by_name, "plexi-panel-right-inner")
-    assert right_outer[0] - right_inner[1] == pytest.approx(40.0, abs=1e-3)
+def test_rear_4080_uprights_reach_top_of_upper_40120(by_name) -> None:
+    for name, expected in (
+        ("upright-rear-left", (-40.0, 0.0, 0.0, 80.0, 0.0, 360.0)),
+        ("upright-rear-right", (580.0, 620.0, 0.0, 80.0, 0.0, 360.0)),
+    ):
+        assert _bbox(by_name, name) == pytest.approx(expected, abs=1e-3)
+    assert _bbox(by_name, "upper-beam-left")[5] == pytest.approx(360.0, abs=1e-3)
+    assert _bbox(by_name, "upright-rear-left")[5] == pytest.approx(360.0, abs=1e-3)
 
 
-def test_six_supports_plan_four_modelled_so_far(by_name) -> None:
-    uprights = [n for n in by_name if n.startswith("upright-")]
-    assert sorted(uprights) == [
+def test_six_supports_carry_the_upper_40120_beams(by_name) -> None:
+    uprights = sorted(n for n in by_name if n.startswith("upright-"))
+    assert uprights == [
         "upright-existing-left",
         "upright-existing-right",
         "upright-front-left",
         "upright-front-right",
+        "upright-rear-left",
+        "upright-rear-right",
     ]
-    # Remaining rear pair is still TBD (no rear support geometry yet).
-    assert not any("rear" in name for name in by_name)
+    # together with the monitor stand pair (8 4080 uprights total)
+    assert len([n for n in by_name if n.startswith("monitor-upright-")]) == 2
     assert PROFILES["4080"].width_mm == 80.0
     assert PROFILES["4080"].height_mm == 40.0
     assert PROFILES["40120"].width_mm == 120.0
+
+
+def test_beam_plexi_runs_tile_from_rear_upright_to_wheel_and_pedal_deck(by_name) -> None:
+    beam_panels = {
+        n: by_name[n]
+        for n in by_name
+        if n.startswith("plexi-") and "-vertical-" not in n
+    }
+    assert len(beam_panels) == 24
+    # per side: 5 outer panels (4x160 + 80) and 7 inner panels (6x160 + 50)
+    for side, x_outer, x_inner in (
+        ("left", (-3.0, 0.0), (40.0, 43.0)),
+        ("right", (580.0, 583.0), (537.0, 540.0)),
+    ):
+        outer = [beam_panels[f"plexi-{side}-outer-{i:02d}"] for i in range(1, 6)]
+        inner = [beam_panels[f"plexi-{side}-inner-{i:02d}"] for i in range(1, 8)]
+        assert len(outer) == 5 and len(inner) == 7
+        for panel in outer:
+            bb = panel.body.bounding_box()
+            assert (bb.min.X, bb.max.X) == pytest.approx(x_outer, abs=1e-3)
+            assert (bb.min.Z, bb.max.Z) == pytest.approx((80.0, 280.0), abs=1e-3)
+        for panel in inner:
+            bb = panel.body.bounding_box()
+            assert (bb.min.X, bb.max.X) == pytest.approx(x_inner, abs=1e-3)
+            assert (bb.min.Z, bb.max.Z) == pytest.approx((80.0, 280.0), abs=1e-3)
+        # outer run: against rear upright (Y=80) to wheel upright (Y=800)
+        ys = sorted(p.body.bounding_box().min.Y for p in outer)
+        assert ys[0] == pytest.approx(80.0, abs=1e-3)
+        assert max(p.body.bounding_box().max.Y for p in outer) == pytest.approx(800.0, abs=1e-3)
+        edges = sorted(
+            (p.body.bounding_box().min.Y, p.body.bounding_box().max.Y) for p in outer
+        )
+        for (a0, a1), (b0, b1) in zip(edges, edges[1:]):
+            assert b0 == pytest.approx(a1, abs=1e-6)
+        # inner run: against rear upright (Y=80) to front edge of floor pedal deck (Y=1090)
+        edges = sorted(
+            (p.body.bounding_box().min.Y, p.body.bounding_box().max.Y) for p in inner
+        )
+        assert edges[0][0] == pytest.approx(80.0, abs=1e-3)
+        assert edges[-1][1] == pytest.approx(1090.0, abs=1e-3)
+        for (a0, a1), (b0, b1) in zip(edges, edges[1:]):
+            assert b0 == pytest.approx(a1, abs=1e-6)
+    # 160 panels (4+6 per side = 20), 80 fillers (2), 50 fillers (2)
+    assert sum(p.part_key == "plexi-panel-200x160x3" for p in beam_panels.values()) == 20
+    assert sum(p.part_key == "plexi-panel-200x80x3" for p in beam_panels.values()) == 2
+    assert sum(p.part_key == "plexi-panel-200x50x3" for p in beam_panels.values()) == 2
+    # 40 mm clear channel between outer and inner sheets on each side
+    assert _bbox(by_name, "plexi-left-inner-01")[0] - _bbox(by_name, "plexi-left-outer-01")[1] == pytest.approx(40.0, abs=1e-3)
+    assert _bbox(by_name, "plexi-right-outer-01")[0] - _bbox(by_name, "plexi-right-inner-01")[1] == pytest.approx(40.0, abs=1e-3)
+    # full panels: 6 box faces + 4 hole cylinders = 10 faces; 50 filler: 6 + 2 = 8
+    assert len(by_name["plexi-left-outer-01"].body.faces()) == 10
+    assert len(by_name["plexi-left-outer-05"].body.faces()) == 10
+    assert len(by_name["plexi-left-inner-07"].body.faces()) == 8
+
+
+def test_vertical_plexi_sheets_enclosed_between_wheel_and_monitor_uprights(by_name) -> None:
+    expected = {
+        "plexi-vertical-left-outer": (-43.0, -40.0, 840.0, 1000.0, 0.0, 760.0),
+        "plexi-vertical-right-outer": (620.0, 623.0, 840.0, 1000.0, 0.0, 760.0),
+        "plexi-vertical-left-inner": (0.0, 3.0, 840.0, 1000.0, 360.0, 760.0),
+        "plexi-vertical-right-inner": (577.0, 580.0, 840.0, 1000.0, 360.0, 760.0),
+    }
+    for name, bbox in expected.items():
+        assert _bbox(by_name, name) == pytest.approx(bbox, abs=1e-3)
+    # 160 mm wide = 80 mm wheel/monitor gap + 40 mm overlap onto each upright
+    for name in expected:
+        bb = _bbox(by_name, name)
+        assert bb[3] - bb[2] == pytest.approx(160.0, abs=1e-3)
+    # outer starts at floor; inner starts at top of upper 40120 (Z 360); both end at wheel upright top 760
+    assert _bbox(by_name, "plexi-vertical-left-outer")[4] == pytest.approx(0.0, abs=1e-3)
+    assert _bbox(by_name, "plexi-vertical-left-inner")[4] == pytest.approx(360.0, abs=1e-3)
+    assert _bbox(by_name, "upright-existing-left")[5] == pytest.approx(760.0, abs=1e-3)
+    # hole counts: outer 5 rows x 2 cols = 10 (16 faces), inner 3 rows x 2 cols = 6 (12 faces)
+    assert len(by_name["plexi-vertical-left-outer"].body.faces()) == 16
+    assert len(by_name["plexi-vertical-left-inner"].body.faces()) == 12
+    assert by_name["plexi-vertical-left-outer"].part_key == "plexi-vertical-760x160x3"
+    assert by_name["plexi-vertical-left-inner"].part_key == "plexi-vertical-400x160x3"
+    # 40 mm gaps/channels: left outer sheet at X -43..-40 outside uprights, inner at X 0..3
+    assert _bbox(by_name, "plexi-vertical-left-outer")[1] == pytest.approx(
+        _bbox(by_name, "upright-existing-left")[0], abs=1e-3
+    )
+    assert _bbox(by_name, "plexi-vertical-left-inner")[0] == pytest.approx(
+        _bbox(by_name, "upright-existing-left")[1], abs=1e-3
+    )
+    # total plexi sheets: 24 beam panels + 4 vertical sheets = 28
+    assert len([n for n in by_name if n.startswith("plexi-")]) == 28

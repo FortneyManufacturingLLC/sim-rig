@@ -147,31 +147,51 @@ def build_top_plate(params: TopPlateParams = TOP_PLATE) -> Part:
 
 
 def build_plexi_panel(
-    height_mm: float, params: PlexiPanelParams = PLEXI_PANEL
+    height_mm: float, params: PlexiPanelParams = PLEXI_PANEL, length_mm: float | None = None
 ) -> Part:
-    """Build the 3 mm plexiglass cable-channel panel in local coordinates.
+    """Build a 3 mm plexiglass cable-channel panel in local coordinates.
 
     Local XY = panel face with lower-left corner at the origin: X runs along the
-    panel length (160 mm), Y runs up the panel height (200 mm for a 120 mm gap
-    plus 40 mm overlap each rail), thickness extrudes along +Z from 0 to 3 mm.
-    Four Ø6.5 bolt holes sit at the centroid of each overlap, aligned with the
-    first side-face T-slot of the lower and upper 40120 beams.
+    panel length (160 mm nominal, clipped for the last panel of a run), Y runs up
+    the panel height (200 mm for a 120 mm gap plus 40 mm overlap each rail),
+    thickness extrudes along +Z from 0 to 3 mm.  Bolt holes sit at the centroid
+    of each overlap, aligned with the first side-face T-slot of the lower and
+    upper 40120 beams.  Short panels (< 2 x inset + 2 x hole diameter) get one
+    centred hole column instead of two.
     """
-    length = params.length_mm
+    length = params.length_mm if length_mm is None else length_mm
     thickness = params.thickness_mm
     overlap = params.overlap_each_rail_mm
-    hole_x = (params.hole_end_inset_mm, length - params.hole_end_inset_mm)
+    inset = params.hole_end_inset_mm
+    dia = params.hole_diameter_mm
+    if length >= 2.0 * inset + 2.0 * dia:
+        hole_x = (inset, length - inset)
+    else:
+        hole_x = (length / 2.0,)
     hole_y = (
         overlap - params.hole_rail_inset_mm,
         height_mm - overlap + params.hole_rail_inset_mm,
     )
+    holes = [(x, y) for x in hole_x for y in hole_y]
+    return build_plexi_sheet(length, height_mm, holes, thickness, dia)
+
+
+def build_plexi_sheet(
+    length_mm: float,
+    height_mm: float,
+    hole_positions_mm: list[tuple[float, float]],
+    thickness_mm: float,
+    hole_diameter_mm: float,
+) -> Part:
+    """Plexiglass sheet with explicit hole centres, local lower-left origin."""
     with BuildPart() as part:
         with BuildSketch():
-            Rectangle(length, height_mm, align=(Align.MIN, Align.MIN))
-            with Locations(*[(x, y) for x in hole_x for y in hole_y]):
-                Circle(params.hole_diameter_mm / 2.0, mode=Mode.SUBTRACT)
-        extrude(amount=thickness)
+            Rectangle(length_mm, height_mm, align=(Align.MIN, Align.MIN))
+            for hx, hy in hole_positions_mm:
+                with Locations((hx, hy)):
+                    Circle(hole_diameter_mm / 2.0, mode=Mode.SUBTRACT)
+        extrude(amount=thickness_mm)
     return part.part
 
 
-__all__ = ["build_plexi_panel", "build_side_plate", "build_top_plate"]
+__all__ = ["build_plexi_panel", "build_plexi_sheet", "build_side_plate", "build_top_plate"]

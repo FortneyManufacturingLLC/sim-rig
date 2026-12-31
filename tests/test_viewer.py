@@ -22,6 +22,7 @@ EXPECTED_NODES = {
     "second_deck",
     "monitor_setup",
     "plexi_panels",
+    "upright_rear",
 }
 
 

@@ -280,7 +280,10 @@ class PlexiPanelParams:
     hole_diameter_mm: float = 6.5  # M6 clearance
     hole_end_inset_mm: float = 20.0  # hole centres from each panel end (along Y)
     hole_rail_inset_mm: float = 20.0  # first side-face slot centre from beam edge
-    center_y_mm: float = 700.0  # panel centre along the beams; Y span 620..780
+    center_y_mm: float = 700.0  # legacy single-pair placement (unused by tiled runs)
+    # vertical sheets between the wheel uprights and monitor uprights
+    vertical_hole_pitch_mm: float = 160.0
+    vertical_hole_end_margin_mm: float = 40.0
 
 
 PLEXI_PANEL = PlexiPanelParams()
@@ -324,6 +327,8 @@ class RigParams:
     second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
     monitor_stand: MonitorStandParams = MonitorStandParams()
     plexi_panel: PlexiPanelParams = PlexiPanelParams()
+    # rear corner 4080 uprights, top at the upper 40120 top (Z = 360) for now
+    rear_uprights: UprightPairParams = UprightPairParams(length_mm=360.0, y_min_mm=0.0)
 
 
 VARIANTS: dict[str, RigParams] = {

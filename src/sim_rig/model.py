@@ -36,7 +36,8 @@ chassis body corresponds to is in brackets):
  30..32 donor monitor VESA plates (centre + 2 side, 220 x 220 x 4)
  33, 34 donor monitor clamp plates (top-left + bottom-right, 160 x 130 x 6)
  35..42 donor monitor clamp corner brackets (8 x 26 mm cubes)
- 43..46 3 mm plexiglass cable-channel panels (left/right, inner/outer, 200 x 160)
+ 43..70 3 mm plexiglass cable-run sheets: 24 tiled beam-gap panels + 4 vertical sheets
+ 71, 72 rear corner 4080 x 360 uprights, left/right (Fortney mod, Y 0..80, Z 0..360)
 ====  ===========================================================
 """
 from __future__ import annotations
@@ -58,7 +59,7 @@ from .params import (
     SecondPedalDeckParams,
     UprightPairParams,
 )
-from .plates import build_plexi_panel, build_side_plate, build_top_plate
+from .plates import build_plexi_panel, build_plexi_sheet, build_side_plate, build_top_plate
 from .profiles import extrude_profile
 from .superstructure import (
     build_monitor_clamp_bracket,
@@ -104,12 +105,99 @@ def _plexi_height_mm(params: RigParams) -> float:
     return gap + 2.0 * params.plexi_panel.overlap_each_rail_mm
 
 
-def _plexi_part_key(params: RigParams) -> str:
+def _plexi_beam_key(params: RigParams, length_mm: float) -> str:
     panel = params.plexi_panel
     return (
-        f"plexi-panel-{_plexi_height_mm(params):g}x{panel.length_mm:g}"
+        f"plexi-panel-{_plexi_height_mm(params):g}x{length_mm:g}"
         f"x{panel.thickness_mm:g}"
     )
+
+
+def _plexi_vertical_key(params: RigParams, height_mm: float, width_mm: float) -> str:
+    panel = params.plexi_panel
+    return f"plexi-vertical-{height_mm:g}x{width_mm:g}x{panel.thickness_mm:g}"
+
+
+def _tile_lengths(total_mm: float, nominal_mm: float) -> list[float]:
+    """Split a run into nominal panels plus a clipped remainder panel."""
+    if total_mm <= 1e-6:
+        return []
+    full = int(total_mm // nominal_mm)
+    rem = total_mm - full * nominal_mm
+    out = [nominal_mm] * full
+    if rem > 1e-6:
+        out.append(rem)
+    return out
+
+
+def _plexi_beam_runs(params: RigParams) -> dict[tuple[str, str], tuple[float, float]]:
+    """Y start/end of the beam-gap plexi runs for each side and face.
+
+    Outer face runs from the rear upright face to the wheel upright; inner face
+    runs from the rear upright face to the floor pedal deck's front edge.
+    """
+    rear_depth = PROFILES[params.rear_uprights.profile].width_mm
+    start = params.rear_uprights.y_min_mm + rear_depth
+    wheel_front = params.existing_uprights.y_min_mm
+    pedal_front = params.deck_y0_mm
+    return {
+        ("left", "outer"): (start, wheel_front),
+        ("left", "inner"): (start, pedal_front),
+        ("right", "outer"): (start, wheel_front),
+        ("right", "inner"): (start, pedal_front),
+    }
+
+
+def _plexi_vertical_holes(
+    params: RigParams, width_mm: float, height_mm: float
+) -> list[tuple[float, float]]:
+    """Local hole centres for a vertical between-upright plexi sheet."""
+    panel = params.plexi_panel
+    inset = panel.hole_end_inset_mm
+    dia = panel.hole_diameter_mm
+    if width_mm >= 2.0 * inset + 2.0 * dia:
+        cols = (inset, width_mm - inset)
+    else:
+        cols = (width_mm / 2.0,)
+    rows: list[float] = []
+    z = panel.vertical_hole_end_margin_mm
+    limit = height_mm - panel.vertical_hole_end_margin_mm
+    while z <= limit + 1e-9:
+        rows.append(z)
+        z += panel.vertical_hole_pitch_mm
+    return [(cx, cz) for cx in cols for cz in rows]
+
+
+def _plexi_vertical_sheets(
+    params: RigParams,
+) -> dict[str, tuple[float, float, float, float, float]]:
+    """name -> (x0, y0, z0, width_Y, height_Z) for vertical between-upright sheets.
+
+    Outer sheets run from the floor to the top of the wheel uprights (760 mm);
+    inner sheets start at the top of the upper 40120 beam (Z = 360) and run to
+    the same top.  Both span the wheel/monitor upright gap plus 40 mm overlap
+    onto each upright (Y 840..1000).
+    """
+    panel = params.plexi_panel
+    overlap = panel.overlap_each_rail_mm
+    t = panel.thickness_mm
+    up_profile = PROFILES[params.existing_uprights.profile]
+    upright_wx = up_profile.height_mm  # 40 mm across X
+    upright_dy = up_profile.width_mm  # 80 mm along Y
+    left_x, right_x = params.existing_uprights.x_min_mm
+    wheel_rear_y = params.existing_uprights.y_min_mm + upright_dy
+    monitor_front_y = params.monitor_stand.upright_y_min_mm
+    gap = monitor_front_y - wheel_rear_y
+    width = gap + 2.0 * overlap
+    y0 = wheel_rear_y - overlap
+    top_z = params.existing_uprights.length_mm  # top of wheel uprights (760)
+    inner_z0 = params.upper_layer.top_z_mm  # top of upper 40120 (360)
+    return {
+        "plexi-vertical-left-outer": (left_x - t, y0, 0.0, width, top_z),
+        "plexi-vertical-right-outer": (right_x + upright_wx, y0, 0.0, width, top_z),
+        "plexi-vertical-left-inner": (left_x + upright_wx, y0, inner_z0, width, top_z - inner_z0),
+        "plexi-vertical-right-inner": (right_x - t, y0, inner_z0, width, top_z - inner_z0),
+    }
 
 
 def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
@@ -126,7 +214,7 @@ def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
         add(params.deck_crossbar_profile, bar.length_mm)
     add(params.upper_layer.profile, params.upper_layer.side_length_mm)
     add(params.upper_layer.profile, params.upper_layer.front_crossmember_length_mm)
-    for pair in (params.existing_uprights, params.front_uprights):
+    for pair in (params.existing_uprights, params.front_uprights, params.rear_uprights):
         add(pair.profile, pair.length_mm)
     monitor = params.monitor_stand
     add(monitor.upright_profile, monitor.upright_length_mm)
@@ -146,8 +234,23 @@ def build_parts(params: RigParams | None = None) -> dict[str, Part]:
         "plate-vesa-220": build_vesa_plate(params.monitor_stand),
         "plate-monitor-clamp": build_monitor_clamp_plate(params.monitor_stand),
         "bracket-monitor-clamp": build_monitor_clamp_bracket(params.monitor_stand),
-        _plexi_part_key(params): build_plexi_panel(_plexi_height_mm(params), params.plexi_panel),
     }
+    panel = params.plexi_panel
+    height = _plexi_height_mm(params)
+    beam_lengths: set[float] = set()
+    for start, end in _plexi_beam_runs(params).values():
+        beam_lengths.update(_tile_lengths(end - start, panel.length_mm))
+    for length in sorted(beam_lengths):
+        parts[_plexi_beam_key(params, length)] = build_plexi_panel(
+            height, panel, length_mm=length
+        )
+    for _name, (_x0, _y0, _z0, width, h) in _plexi_vertical_sheets(params).items():
+        key = _plexi_vertical_key(params, h, width)
+        if key not in parts:
+            holes = _plexi_vertical_holes(params, width, h)
+            parts[key] = build_plexi_sheet(
+                width, h, holes, panel.thickness_mm, panel.hole_diameter_mm
+            )
     for profile, lengths in _extrusion_lengths(params).items():
         for length in sorted(lengths):
             parts[_part_key(profile, length)] = extrude_profile(profile, length)
@@ -403,38 +506,65 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
 
 
 def _plexi_panel_instances(params: RigParams) -> list[RigInstance]:
-    """Place the four 3 mm plexiglass panels enclosing the cable channel.
+    """Tile the 3 mm plexiglass cable-channel panels around the rig.
 
-    On each side the lower base 40120 rail and the upper 40120 beam are stacked
-    with a gap between them.  Two panels (outer face + inner face of the 40 mm
-    wide beam stack) bridge the gap and overlap each beam by 40 mm, so the
-    enclosed 40 mm wide space between the sheets becomes a hidden cable chase.
+    * Beam-gap runs: outer face from the rear upright to the wheel upright
+      (Y 80..800 -> 4 x 160 + 80); inner face from the rear upright to the
+      front edge of the floor pedal deck (Y 80..1090 -> 6 x 160 + 50), both
+      left and right.  Each 200 mm tall panel overlaps both 40120 beams by 40 mm.
+    * Vertical between-upright sheets: between the wheel uprights (end Y 880)
+      and monitor uprights (start Y 960), overlapping each upright by 40 mm
+      (Y 840..1000).  Outer sheets run floor to wheel-upright top (Z 0..760);
+      inner sheets run from the top of the upper 40120 (Z 360) to Z 760.
     """
     panel: PlexiPanelParams = params.plexi_panel
     height = _plexi_height_mm(params)
-    key = _plexi_part_key(params)
     overlap = panel.overlap_each_rail_mm
     z_bottom = params.rail_height_mm - overlap
-    y0 = panel.center_y_mm - panel.length_mm / 2.0
     t = panel.thickness_mm
     beam_w = PROFILES[params.rail_profile].height_mm  # 40 mm beam width (local y)
     frame_width = params.frame_width_mm
-    # local x(length) -> +Y, local y(height) -> +Z, local z(thickness) -> +X
+    # local x(length/width) -> +Y, local y(height) -> +Z, local z(thickness) -> +X
     frame = ((0.0, 1.0, 0.0), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0))
-    placements = (
-        ("plexi-panel-left-outer", -t),
-        ("plexi-panel-left-inner", beam_w),
-        ("plexi-panel-right-inner", frame_width - beam_w - t),
-        ("plexi-panel-right-outer", frame_width),
-    )
-    return [
-        RigInstance(
-            name,
-            key,
-            _placed(build_plexi_panel(height, panel), (x0, y0, z_bottom), *frame),
+    x_by_face = {
+        ("left", "outer"): -t,
+        ("left", "inner"): beam_w,
+        ("right", "inner"): frame_width - beam_w - t,
+        ("right", "outer"): frame_width,
+    }
+    instances: list[RigInstance] = []
+    for (side, face), (start, end) in _plexi_beam_runs(params).items():
+        x0 = x_by_face[(side, face)]
+        y = start
+        for index, length in enumerate(_tile_lengths(end - start, panel.length_mm), start=1):
+            instances.append(
+                RigInstance(
+                    f"plexi-{side}-{face}-{index:02d}",
+                    _plexi_beam_key(params, length),
+                    _placed(
+                        build_plexi_panel(height, panel, length_mm=length),
+                        (x0, y, z_bottom),
+                        *frame,
+                    ),
+                )
+            )
+            y += length
+    for name, (x0, y0, z0, width, h) in _plexi_vertical_sheets(params).items():
+        holes = _plexi_vertical_holes(params, width, h)
+        instances.append(
+            RigInstance(
+                name,
+                _plexi_vertical_key(params, h, width),
+                _placed(
+                    build_plexi_sheet(
+                        width, h, holes, panel.thickness_mm, panel.hole_diameter_mm
+                    ),
+                    (x0, y0, z0),
+                    *frame,
+                ),
+            )
         )
-        for name, x0 in placements
-    ]
+    return instances
 
 
 def build_instances(params: RigParams | None = None) -> list[RigInstance]:
@@ -630,13 +760,17 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     instances.extend(_monitor_stand_instances(params))
 
     # 43..46 - 3 mm plexiglass cable-channel panels between the stacked 40120 beams
+    #          extended into tiled runs + vertical between-upright sheets
     instances.extend(_plexi_panel_instances(params))
+
+    # rear corner 4080 uprights (top at the upper 40120 top, Z = 360)
+    instances.extend(_upright_instances(params.rear_uprights, "upright-rear"))
 
     return instances
 
 
 def build_assembly(params: RigParams | None = None) -> Compound:
-    """Build the complete rig as one Compound of 47 located solids."""
+    """Build the complete rig as one Compound of 73 located solids."""
     instances = build_instances(params)
     children = [inst.body for inst in instances]
     for child, inst in zip(children, instances):
@@ -658,8 +792,10 @@ def bom(params: RigParams | None = None) -> list[dict]:
         "plate-vesa-220": "Aluminium 6061-T6, 4 mm VESA plate (approximate reference)",
         "plate-monitor-clamp": "Aluminium 6061-T6, 6 mm plate (approximate reference)",
         "bracket-monitor-clamp": "Aluminium 6061-T6 bracket (approximate reference)",
-        _plexi_part_key(params): "Clear cast acrylic (plexiglass), 3 mm sheet",
     }
+    for key in counts:
+        if key.startswith("plexi-"):
+            material[key] = "Clear cast acrylic (plexiglass), 3 mm sheet"
     rows = []
     for key in sorted(counts):
         rows.append(
