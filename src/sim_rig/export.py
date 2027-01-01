@@ -38,6 +38,10 @@ def main() -> int:
     print(f"wrote exports/sim-rig.step ({len(assembly.solids())} solids)")
 
     parts = build_parts(params)
+    # Remove stale part STEPs from earlier builds so the folder matches the BOM.
+    for stale in PARTS.glob("*.step"):
+        if stale.stem not in parts:
+            stale.unlink()
     part_metrics: dict[str, dict] = {}
     for key in sorted(parts):
         part = parts[key]
