@@ -42,8 +42,14 @@ one toggle per part group, explode slider, presets and click-to-inspect.
 Orange nodes are the new Fortney / donor-chassis additions, gold is the donor second pedal
 deck, blue is the donor triple monitor stand, cyan is the 3 mm plexiglass cable-run
 enclosure, and dark nodes are the baseline chassis and carried-over Pro Rig superstructure.
+Underneath are two dark-anodised / dark-red eRacing-Lab **RS ULTIMATE Gen 2** nodes:
+**4 vertical actuators** (`rs_vertical_actuators`) and **RS ULTIMATE bottom assembly**
+(`rs_bottom_assembly`). The RS kit is viewer-only geometry (not included in the 91-solid CAD
+assembly, BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at
+`be5ce5f` into `src/rs_ultimate/` and placed in the rig frame by
+`rs_ultimate.attach.rs_nodes_in_tk_frame()` (offset `(290, 725, -220)`).
 Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand only**, **Second
-pedal deck only**, **Existing Pro Rig**, **Base only**.
+pedal deck only**, **Existing Pro Rig**, **Base only**, **Rebuild on RS ULTIMATE Gen 2**.
 
 Regenerate the viewer after geometry changes:
 
@@ -58,7 +64,11 @@ The rig is now **91 solids / 24 unique parts**, envelope **1829.35 x 1530 x 1210
 (X -624.67..1204.67, Y 0..1530, Z 0..1210), total volume **36,076,228.04 mm³**.
 The width is the monitor head's swung side arms (1829 mm across) and the 1210 height is the
 donor monitor stand uprights. The monitor head was refreshed from `tk-racing-pro` v0.4.5
-(plan-traced clamp plates, 1250 mm middle beam, pivots at the plate corners).
+(plan-traced clamp plates, 1250 mm middle beam, pivots at the plate corners); no newer
+monitor-mount changes exist upstream (verified against `tk-racing-pro` HEAD `c5e6fcd`).
+The eRacing-Lab RS ULTIMATE Gen 2 platform from `tk-racing-pro` is propagated here as
+viewer-only nodes (`rs_bottom_assembly` + `rs_vertical_actuators`) via vendored
+`src/rs_ultimate/` @ `be5ce5f`.
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -268,6 +278,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
 | `src/sim_rig/model.py` | Placement of all 91 bodies + BOM |
+| `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `be5ce5f`) used by the viewer generator |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |

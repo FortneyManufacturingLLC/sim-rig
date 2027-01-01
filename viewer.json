@@ -9,7 +9,7 @@
     ],
     "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
     "heading_html": "Fortney <span>Sim Rig</span>",
-    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360) completing the six supports for the upper beams. <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: donor triple monitor stand refreshed from tk-racing-pro v0.4.5 &mdash; uprights 80 mm behind the wheel uprights (Y 960..1040) and the accurate plan-traced head mounted behind them: 4080 x 1250 middle beam, tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners 20 degrees outboard of straight back, pivot bolts, and outer 220 mm VESA plates (1829 mm across the swung arms). <strong>Cyan</strong>: 3 mm plexiglass cable-run enclosure: 24 beam-gap panels tiled from the rear uprights to the wheel uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090), plus four vertical sheets between wheel and monitor uprights (Y 840..1000), outer floor to Z = 760 and inner from Z = 360 to Z = 760. The 40 mm cavities between outer and inner sheets form enclosed cable runs all around the sides.",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360) completing the six supports for the upper beams. <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: donor triple monitor stand refreshed from tk-racing-pro v0.4.5 &mdash; uprights 80 mm behind the wheel uprights (Y 960..1040) and the accurate plan-traced head mounted behind them: 4080 x 1250 middle beam, tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners 20 degrees outboard of straight back, pivot bolts, and outer 220 mm VESA plates (1829 mm across the swung arms). <strong>Cyan</strong>: 3 mm plexiglass cable-run enclosure: 24 beam-gap panels tiled from the rear uprights to the wheel uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090), plus four vertical sheets between wheel and monitor uprights (Y 840..1000), outer floor to Z = 760 and inner from Z = 360 to Z = 760. The 40 mm cavities between outer and inner sheets form enclosed cable runs all around the sides. Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> motion platform: the dark anodised extrusion platform and 3-DOF hardware (bottom assembly) and the four dark-red vertical actuators are separate toggleable nodes, using the vendored best-effort reference model from the standalone <code>rs-ultimate</code> repository.",
     "specs": [
       {
         "label": "Envelope",
@@ -26,6 +26,10 @@
       {
         "label": "Cable runs",
         "value": "28 plexi sheets, 3 mm"
+      },
+      {
+        "label": "RS platform",
+        "value": "RS ULTIMATE Gen 2 under rig"
       }
     ],
     "hints": [
@@ -122,6 +126,20 @@
       "type": "checkbox",
       "label": "NEW rear corner 4080 uprights x 2, Z 0..360 (orange)",
       "section": "Fortney rebuild additions",
+      "default": true
+    },
+    {
+      "id": "show_rs_vertical_actuators",
+      "type": "checkbox",
+      "label": "4 vertical actuators",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_bottom_assembly",
+      "type": "checkbox",
+      "label": "RS ULTIMATE bottom assembly",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
       "default": true
     }
   ],
@@ -233,6 +251,24 @@
         "show_upright_rear": true
       },
       "explode": 0.8
+    },
+    {
+      "id": "rs_bottom_assembly",
+      "glb": "models/sim-rig.glb",
+      "node": "rs_bottom_assembly",
+      "when": {
+        "show_rs_bottom_assembly": true
+      },
+      "explode": 0.35
+    },
+    {
+      "id": "rs_vertical_actuators",
+      "glb": "models/sim-rig.glb",
+      "node": "rs_vertical_actuators",
+      "when": {
+        "show_rs_vertical_actuators": true
+      },
+      "explode": 0.9
     }
   ],
   "presets": [
@@ -253,7 +289,9 @@
         "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
-        "show_upright_rear": true
+        "show_upright_rear": true,
+        "show_rs_vertical_actuators": true,
+        "show_rs_bottom_assembly": true
       }
     },
     {
@@ -273,7 +311,9 @@
         "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": true,
-        "show_upright_rear": false
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": false,
+        "show_rs_bottom_assembly": false
       }
     },
     {
@@ -293,7 +333,9 @@
         "show_second_deck": false,
         "show_monitor_setup": true,
         "show_plexi_panels": false,
-        "show_upright_rear": false
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": false,
+        "show_rs_bottom_assembly": false
       }
     },
     {
@@ -313,7 +355,9 @@
         "show_second_deck": true,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
-        "show_upright_rear": false
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": false,
+        "show_rs_bottom_assembly": false
       }
     },
     {
@@ -333,7 +377,9 @@
         "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
-        "show_upright_rear": false
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": true,
+        "show_rs_bottom_assembly": true
       }
     },
     {
@@ -353,7 +399,31 @@
         "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
-        "show_upright_rear": false
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": false,
+        "show_rs_bottom_assembly": false
+      }
+    },
+    {
+      "id": "rebuild-rs-ultimate",
+      "label": "Rebuild on RS ULTIMATE Gen 2",
+      "description": "Full Fortney Sim Rig rebuild mounted on the eRacing-Lab RS ULTIMATE Gen 2 motion platform underneath (bottom assembly + 4 vertical actuators).",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_rs_vertical_actuators": true,
+        "show_rs_bottom_assembly": true
       }
     }
   ],

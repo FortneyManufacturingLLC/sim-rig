@@ -13,9 +13,12 @@ One GLB is written with world-placed nodes for the baseline chassis and the
 superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
 ``uprights_existing``, ``wheel_mount``, ``upper_beams``,
 ``upper_front_crossmember``, ``front_uprights``, ``second_deck``,
-``monitor_setup`` and ``plexi_panels``.  The Fortney additions are coloured
-orange/gold, the donor monitor stand blue and the plexiglass panels cyan so they
-stand out from the carried-over parts.
+``monitor_setup``, ``plexi_panels``, ``upright_rear`` and the eRacing-Lab
+RS ULTIMATE Gen 2 motion kit underneath (``rs_bottom_assembly`` and
+``rs_vertical_actuators``).  The Fortney additions are coloured orange/gold, the
+donor monitor stand blue, the plexiglass panels cyan, the rear uprights orange
+and the RS kit dark anodised / dark red so they stand out from the carried-over
+parts.
 """
 from __future__ import annotations
 
@@ -43,6 +46,11 @@ from pygltflib import (
 
 from sim_rig.model import build_instances
 from sim_rig.params import VARIANTS
+from rs_ultimate.attach import (
+    RIG_BOTTOM_ASSEMBLY_NODE,
+    RIG_VERTICAL_ACTUATORS_NODE,
+    rs_nodes_in_tk_frame,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
@@ -60,6 +68,8 @@ NODE_ORDER = (
     "monitor_setup",
     "plexi_panels",
     "upright_rear",
+    "rs_bottom_assembly",
+    "rs_vertical_actuators",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -108,6 +118,8 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
     "plexi_panels": ("plexi_cyan", (0.10, 0.58, 0.66), 0.10, 0.18),
     "upright_rear": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
+    "rs_bottom_assembly": ("rs_ultimate_black", (0.050, 0.052, 0.058), 0.70, 0.42),
+    "rs_vertical_actuators": ("rs_ultimate_red", (0.30, 0.045, 0.040), 0.62, 0.40),
 }
 
 
@@ -127,6 +139,11 @@ def _node_shapes():
         if missing:
             raise KeyError(f"viewer node {node!r} references missing instances {missing}")
         out[node] = [by_name[name] for name in names]
+    # eRacing-Lab RS ULTIMATE Gen 2 mounted under the rig (vendored rs_ultimate
+    # attach helper returns both groups in the TK Racing Pro / sim-rig frame).
+    rs_nodes = rs_nodes_in_tk_frame()
+    out["rs_bottom_assembly"] = list(rs_nodes[RIG_BOTTOM_ASSEMBLY_NODE])
+    out["rs_vertical_actuators"] = list(rs_nodes[RIG_VERTICAL_ACTUATORS_NODE])
     return out
 
 

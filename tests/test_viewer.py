@@ -23,6 +23,8 @@ EXPECTED_NODES = {
     "monitor_setup",
     "plexi_panels",
     "upright_rear",
+    "rs_bottom_assembly",
+    "rs_vertical_actuators",
 }
 
 
@@ -62,6 +64,8 @@ def test_presets_are_valid_control_values() -> None:
     controls = {c["id"]: c for c in manifest["controls"]}
     assert len(manifest["presets"]) >= 2
     for preset in manifest["presets"]:
+        assert "show_rs_vertical_actuators" in preset["controls"]
+        assert "show_rs_bottom_assembly" in preset["controls"]
         for cid, value in preset["controls"].items():
             control = controls[cid]
             if control["type"] == "select":
