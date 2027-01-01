@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from rsl_10s_mkii import SPEC
-from sim_rig.params import VARIANTS
+from sim_rig.params import FLOOR_Z_MM, VARIANTS
 from sim_rig.subwoofer import subwoofer_parts
 
 
@@ -35,9 +35,11 @@ def test_subwoofer_front_right_of_motion_platform_flush_with_front(placed) -> No
     # front-most edge flush with the platform front edge Y=1420
     assert max(ys) == pytest.approx(sub.platform_front_y_mm, abs=1e-3)
     assert max(ys) == pytest.approx(1420.0, abs=1e-3)
-    # feet on same floor as the RS platform underside Z=-220; unit is 393.7 tall
-    assert min(zs) == pytest.approx(-220.0, abs=1e-3)
-    assert max(zs) == pytest.approx(-220.0 + 393.7, abs=1e-3)
+    # feet on the room floor = current RS platform underside Z=-300; unit is 393.7 tall
+    assert FLOOR_Z_MM == -300.0
+    assert sub.floor_z_mm == FLOOR_Z_MM
+    assert min(zs) == pytest.approx(-300.0, abs=1e-3)
+    assert max(zs) == pytest.approx(-300.0 + 393.7, abs=1e-3)
     # overall rotated footprint with driver surround (-24) and rear controls (+17.45)
     assert max(xs) == pytest.approx(1408.7443, abs=1e-2)
     assert min(ys) == pytest.approx(866.2557, abs=1e-2)

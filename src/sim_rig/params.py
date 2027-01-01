@@ -327,20 +327,25 @@ class MonitorArrayParams:
 MONITORS = MonitorArrayParams()
 
 
+#: Room floor in the rig frame = current RS ULTIMATE platform underside
+#: (rs-ultimate @ 2b93f1d mounts the rig base underside at RS Z 300).
+FLOOR_Z_MM: float = -300.0
+
+
 @dataclass(frozen=True)
 class SubwooferParams:
     """RSL Speedwoofer 10S MKII on the floor just right of the motion platform.
 
-    The cabinet sits at the same floor level as the RS ULTIMATE bottom assembly
-    (rig Z -220), just outboard of the platform's right edge (X 840) with a
-    small gap, and its front-most extent flush with the platform's front edge
-    (Y 1420).  The driver is aimed diagonally back toward the seat: 45 deg
+    The cabinet sits on the room floor (same level as the RS ULTIMATE platform
+    underside, rig Z -300), just outboard of the platform's right edge (X 840)
+    with a small gap, and its front-most extent flush with the platform's front
+    edge (Y 1420).  The driver is aimed diagonally back toward the seat: 45 deg
     between -X (inward) and -Y (back toward the driver).  Port/amp face
     outboard/forward into open room.  ``platform_side="left"`` mirrors the
     layout to the platform's left edge if needed.
     """
 
-    floor_z_mm: float = -220.0  # same floor as the RS ULTIMATE platform underside
+    floor_z_mm: float = FLOOR_Z_MM  # same floor as the RS ULTIMATE platform underside
     yaw_deg: float = 45.0  # driver normal 45 deg from ±X inward toward seat (-Y)
     platform_side: str = "right"  # "right" or "left" of the motion platform
     platform_left_x_mm: float = -260.0

@@ -10,20 +10,20 @@ Run from the repository root::
     uv run python tools/generate_viewer_models.py
 
 One GLB is written with world-placed nodes for the baseline chassis and the
-superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
-``uprights_existing``, ``wheel_mount``, ``upper_beams``,
-``upper_front_crossmember``, ``front_uprights``, ``second_deck``,
-``monitor_setup``, ``plexi_panels``, ``upright_rear``, the eRacing-Lab
-RS ULTIMATE Gen 2 motion kit underneath (``rs_bottom_assembly`` and
-``rs_vertical_actuators``), three LG 27GP83B-B monitors on the stand arms
-(``monitor_shells``, ``monitor_screens``, ``monitor_accents``), a fourth
-monitor stacked above the centre one and pitched at the lower-array convergence
-point (``top_monitor_shells``, ``top_monitor_screens``, ``top_monitor_accents``),
-and the RSL Speedwoofer 10S MKII on the floor (``subwoofer``).  The Fortney
-additions are coloured orange/gold, the donor monitor stand blue, the
-plexiglass panels cyan, the rear uprights orange, the RS kit dark anodised /
-dark red, the monitors black plastic / glass / red accents and the subwoofer
-black.
+superstructure/rebuild parts (``base_frame`` ... ``upright_rear``), the ported
+``tk-racing-pro`` seat hardware (``seat_rails``, ``seat_sliders``), three
+LG 27GP83B-B monitors on the stand arms plus the flipped fourth top monitor,
+the eRacing-Lab RS ULTIMATE Gen 2 motion kit split into motion-grouped nodes
+(``bottom_frame``, ``upper_frame``, per-corner slick tyres / pucks / vertical
+actuator bodies + rods, Omni Pod, pivot bridge, TL + surge actuator bodies and
+rods, upper/lower mounts), the RSL Speedwoofer 10S MKII on the floor
+(``subwoofer``), and the 7 Sim-Rig-Sidecar nodes (``sidecar_frame``,
+``rack_plate``, ``shelf_rails``, ``sidecar_plexi``, ``slide_rails``,
+``torrent_body``, ``torrent_glass``).  The Fortney additions are coloured
+orange/gold, the donor monitor stand blue, the plexiglass panels cyan, the
+rear uprights orange, the RS kit dark anodised / dark red, the monitors black
+plastic / glass / red accents, the subwoofer black and the sidecar raw silver
+with translucent clear plexi and a charcoal Torrent.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from build123d import export_stl
+from build123d import Location, export_stl
 from pygltflib import (
     GLTF2,
     Accessor,
@@ -51,19 +51,93 @@ from pygltflib import (
 
 from sim_rig.model import _placed, build_instances, monitor_array_layout, top_monitor_placement
 from sim_rig.params import VARIANTS
+from sim_rig.seat import build_seat_pull_handle, build_seat_rails, build_seat_sliders
+from sim_rig.sidecar import SIDECAR_NODES, sidecar_nodes
 from sim_rig.subwoofer import subwoofer_parts
-from rs_ultimate.attach import (
-    RIG_BOTTOM_ASSEMBLY_NODE,
-    RIG_VERTICAL_ACTUATORS_NODE,
-    rs_nodes_in_tk_frame,
-)
+from rs_ultimate.attach import TK_RACING_PRO_OFFSET_MM
+from rs_ultimate.model import build_instances as build_rs_instances
+from rs_ultimate.params import RS
 from lg_27gp83b import SPEC as MONITOR_SPEC
 from lg_27gp83b.body import build_head_instances as build_monitor_instances
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
 
-NODE_ORDER = (
+#: RS ULTIMATE corner suffix -> short viewer key.
+CORNER_KEYS: dict[str, str] = {
+    "front-left": "fl",
+    "front-right": "fr",
+    "rear-right": "rr",
+    "rear-left": "rl",
+}
+
+#: RS ULTIMATE sidebar categories -> GLB node names (mirrors rs-ultimate @ 2b93f1d).
+RS_LAYER_NODES: dict[str, tuple[str, ...]] = {
+    "bottom_frame": ("bottom_frame",),
+    "upper_frame": ("upper_frame",),
+    "corner_brackets": ("corner_brackets",),
+    "sliding_plates": ("sliding_plates",),
+    "slick_tires": tuple(f"slick_tire_{k}" for k in CORNER_KEYS.values()),
+    "suspension_pucks": tuple(f"suspension_puck_{k}" for k in CORNER_KEYS.values()),
+    "omni_pod": ("omni_pod",),
+    "pivot_bridge": ("pivot_bridge",),
+    "vertical_actuator_bodies": tuple(f"vertical_actuator_body_{k}" for k in CORNER_KEYS.values()),
+    "vertical_actuator_rods": tuple(f"vertical_actuator_rod_{k}" for k in CORNER_KEYS.values()),
+    "tl_actuator_rear_body": ("tl_actuator_rear_body",),
+    "tl_actuator_rear_rod": ("tl_actuator_rear_rod",),
+    "tl_actuator_front_body": ("tl_actuator_front_body",),
+    "tl_actuator_front_rod": ("tl_actuator_front_rod",),
+    "surge_actuator_body": ("surge_actuator_body",),
+    "surge_actuator_rod": ("surge_actuator_rod",),
+    "actuator_upper_mounts": ("actuator_upper_mounts",),
+    "actuator_lower_mounts": ("actuator_lower_mounts",),
+}
+RS_NODE_ORDER = tuple(n for nodes in RS_LAYER_NODES.values() for n in nodes)
+
+RS_PART_TO_NODE: dict[str, str] = {
+    "extrusion-40120-1100": "bottom_frame",
+    "extrusion-40160-500": "bottom_frame",
+    "extrusion-4080-830": "bottom_frame",
+    "extrusion-40160-930": "upper_frame",
+    "extrusion-4080-1220": "upper_frame",
+    "corner-bracket": "corner_brackets",
+    "sliding-plate": "sliding_plates",
+    "omni-pod": "omni_pod",
+    "pivot-bridge": "pivot_bridge",
+    "amc-controller": "electronics",
+    "servo-driver": "electronics",
+    "power-unit": "electronics",
+}
+
+
+def _rs_viewer_node(inst) -> str:
+    """GLB node for one RS assembly instance (same split as rs-ultimate)."""
+    name = inst.name
+    key = inst.part_key
+    if key == "slick-tire":
+        return f"slick_tire_{CORNER_KEYS[name.removeprefix('slick-tire-')]}"
+    if key == "suspension-puck":
+        return f"suspension_puck_{CORNER_KEYS[name.removeprefix('suspension-puck-')]}"
+    if name.startswith("vertical-actuator-"):
+        if name.endswith("-body"):
+            corner = name[len("vertical-actuator-"):-len("-body")]
+            return f"vertical_actuator_body_{CORNER_KEYS[corner]}"
+        corner = name[len("vertical-actuator-"):-len("-rod")]
+        return f"vertical_actuator_rod_{CORNER_KEYS[corner]}"
+    if name.startswith("tl-actuator-rear-"):
+        return "tl_actuator_rear_body" if name.endswith("-body") else "tl_actuator_rear_rod"
+    if name.startswith("tl-actuator-front-"):
+        return "tl_actuator_front_body" if name.endswith("-body") else "tl_actuator_front_rod"
+    if name.startswith("surge-actuator-"):
+        return "surge_actuator_body" if name.endswith("-body") else "surge_actuator_rod"
+    if key in ("tl-clevis", "surge-clevis"):
+        return "actuator_upper_mounts"
+    if key in ("tl-saddle", "surge-riser"):
+        return "actuator_lower_mounts"
+    return RS_PART_TO_NODE[key]
+
+
+RIG_NODE_ORDER = (
     "base_frame",
     "deck_crossbars",
     "deck_plates",
@@ -76,18 +150,27 @@ NODE_ORDER = (
     "monitor_setup",
     "plexi_panels",
     "upright_rear",
-    "rs_bottom_assembly",
-    "rs_vertical_actuators",
+    "seat_rails",
+    "seat_sliders",
+)
+MONITOR_NODE_ORDER = (
     "monitor_shells",
     "monitor_screens",
     "monitor_accents",
     "top_monitor_shells",
     "top_monitor_screens",
     "top_monitor_accents",
-    "subwoofer",
+)
+SIDECAR_NODE_ORDER = tuple(SIDECAR_NODES)
+NODE_ORDER = (
+    RIG_NODE_ORDER
+    + MONITOR_NODE_ORDER
+    + RS_NODE_ORDER
+    + ("subwoofer",)
+    + SIDECAR_NODE_ORDER
 )
 
-#: Instance names grouped into viewer nodes.
+#: Instance names grouped into the rig CAD viewer nodes.
 NODE_MEMBERS: dict[str, tuple[str, ...]] = {
     "base_frame": (
         "rail-left-40120",
@@ -115,7 +198,7 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
         "inverted-deck-top-plate",
     ),
     "monitor_setup": (),  # every instance whose name starts with "monitor-"
-    "plexi_panels": (),  # every instance whose name starts with \"plexi-\"
+    "plexi_panels": (),  # every instance whose name starts with "plexi-"
     "upright_rear": ("upright-rear-left", "upright-rear-right"),
 }
 
@@ -133,8 +216,8 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
     "plexi_panels": ("plexi_cyan", (0.10, 0.58, 0.66), 0.10, 0.18),
     "upright_rear": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
-    "rs_bottom_assembly": ("rs_ultimate_black", (0.050, 0.052, 0.058), 0.70, 0.42),
-    "rs_vertical_actuators": ("rs_ultimate_red", (0.30, 0.045, 0.040), 0.62, 0.40),
+    "seat_rails": ("seat_rails_black", (0.060, 0.063, 0.068), 0.70, 0.42),
+    "seat_sliders": ("seat_slider_black_steel", (0.040, 0.042, 0.046), 0.60, 0.45),
     "monitor_shells": ("lg27gp83b_shell_black_plastic", (0.040, 0.042, 0.048), 0.10, 0.52),
     "monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
     "monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
@@ -142,14 +225,52 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "top_monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
     "top_monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
     "subwoofer": ("rsl_10s_mkii_black", (0.040, 0.040, 0.044), 0.08, 0.55),
+    "sidecar_frame": ("aluminium_1530_raw_silver", (0.720, 0.740, 0.770), 0.88, 0.32),
+    "rack_plate": ("aluminium_plate_raw_silver", (0.700, 0.720, 0.750), 0.88, 0.34),
+    "shelf_rails": ("shelf_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36),
+    "sidecar_plexi": ("plexiglass_clear_3mm", (0.540, 0.780, 0.860), 0.0, 0.08),
+    "slide_rails": ("aluminium_angle_raw_silver", (0.640, 0.660, 0.690), 0.88, 0.36),
+    "torrent_body": ("torrent_charcoal", (0.050, 0.055, 0.065), 0.45, 0.50),
+    "torrent_glass": ("torrent_tempered_glass", (0.030, 0.045, 0.065), 0.0, 0.06),
+}
+
+# RS ULTIMATE finish: red on black (mirrors rs-ultimate @ 2b93f1d).
+_RS_MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
+    "bottom_frame": ("frame_black_anodized", (0.040, 0.042, 0.047), 0.78, 0.42),
+    "upper_frame": ("upper_black_anodized", (0.048, 0.050, 0.056), 0.78, 0.42),
+    "corner_brackets": ("bracket_red_anodized", (0.72, 0.075, 0.055), 0.72, 0.38),
+    "sliding_plates": ("plate_silver_anodized", (0.62, 0.64, 0.67), 0.80, 0.34),
+    "slick_tires": ("slick_tire_polymer", (0.018, 0.018, 0.020), 0.05, 0.72),
+    "suspension_pucks": ("puck_red_anodized", (0.68, 0.075, 0.060), 0.70, 0.36),
+    "omni_pod": ("omni_pod_red", (0.42, 0.060, 0.050), 0.62, 0.40),
+    "pivot_bridge": ("bridge_black", (0.040, 0.042, 0.047), 0.75, 0.42),
+    "vertical_actuator_bodies": ("actuator_red_black", (0.26, 0.045, 0.040), 0.62, 0.40),
+    "vertical_actuator_rods": ("actuator_rod_steel", (0.58, 0.60, 0.64), 0.86, 0.28),
+    "tl_actuator_rear_body": ("actuator_red_black", (0.26, 0.045, 0.040), 0.62, 0.40),
+    "tl_actuator_rear_rod": ("actuator_rod_steel", (0.58, 0.60, 0.64), 0.86, 0.28),
+    "tl_actuator_front_body": ("actuator_red_black", (0.26, 0.045, 0.040), 0.62, 0.40),
+    "tl_actuator_front_rod": ("actuator_rod_steel", (0.58, 0.60, 0.64), 0.86, 0.28),
+    "surge_actuator_body": ("actuator_red_black", (0.26, 0.045, 0.040), 0.62, 0.40),
+    "surge_actuator_rod": ("actuator_rod_steel", (0.58, 0.60, 0.64), 0.86, 0.28),
+    "actuator_upper_mounts": ("mounts_black", (0.045, 0.047, 0.052), 0.70, 0.42),
+    "actuator_lower_mounts": ("mounts_black", (0.045, 0.047, 0.052), 0.70, 0.42),
+}
+for _layer, _nodes in RS_LAYER_NODES.items():
+    for _node in _nodes:
+        MATERIALS[_node] = _RS_MATERIALS[_layer]
+
+#: Nodes whose materials use alpha blending.
+MATERIAL_ALPHA: dict[str, float] = {
+    "sidecar_plexi": 0.32,
+    "torrent_glass": 0.38,
 }
 
 
 def _node_shapes():
     """World-placed shapes for every viewer node (X across, Y to pedal end, Z up)."""
+    out: dict[str, list] = {}
     instances = build_instances(VARIANTS["standard"])
     by_name = {inst.name: inst.body for inst in instances}
-    out = {}
     for node, names in NODE_MEMBERS.items():
         if node == "plexi_panels":
             out[node] = [inst.body for inst in instances if inst.name.startswith("plexi-")]
@@ -161,11 +282,11 @@ def _node_shapes():
         if missing:
             raise KeyError(f"viewer node {node!r} references missing instances {missing}")
         out[node] = [by_name[name] for name in names]
-    # eRacing-Lab RS ULTIMATE Gen 2 mounted under the rig (vendored rs_ultimate
-    # attach helper returns both groups in the TK Racing Pro / sim-rig frame).
-    rs_nodes = rs_nodes_in_tk_frame()
-    out["rs_bottom_assembly"] = list(rs_nodes[RIG_BOTTOM_ASSEMBLY_NODE])
-    out["rs_vertical_actuators"] = list(rs_nodes[RIG_VERTICAL_ACTUATORS_NODE])
+
+    # Seat-area hardware ported from tk-racing-pro @ 03fd3ae (viewer-only, rides with rig).
+    out["seat_rails"] = [build_seat_rails(include_handle=False)]
+    out["seat_sliders"] = [build_seat_sliders(), build_seat_pull_handle()]
+
     # Three LG 27GP83B-B monitors mounted on the VESA plates via the solved
     # 45-degree touch layout (2 in undrawn mount gap + 10 mm cable spacer).
     layout = monitor_array_layout(VARIANTS["standard"])
@@ -180,9 +301,9 @@ def _node_shapes():
             else:
                 monitor_nodes["monitor_accents"].append(body)
     out.update(monitor_nodes)
-    # Fourth LG 27GP83B-B stacked 10 mm above the centre monitor, pitched down
-    # 25.7 deg so its screen normal passes through the lower array's convergence
-    # point. Viewer-only; no mount/bracket is modeled yet.
+
+    # Fourth LG 27GP83B-B flipped upside down, bottom edge anchored to the centre
+    # monitor's top front edge and pitched 27.6 deg down at the convergence point.
     top_place = top_monitor_placement(VARIANTS["standard"])
     top_nodes: dict[str, list] = {
         "top_monitor_shells": [],
@@ -198,8 +319,25 @@ def _node_shapes():
         else:
             top_nodes["top_monitor_accents"].append(body)
     out.update(top_nodes)
+
+    # eRacing-Lab RS ULTIMATE Gen 2 mounted under the rig (vendored rs_ultimate @
+    # 2b93f1d, offset (290, 725, -300)), split exactly like the rs-ultimate viewer.
+    for node in RS_NODE_ORDER:
+        out[node] = []
+    rs_offset = Location(tuple(float(v) for v in TK_RACING_PRO_OFFSET_MM))
+    for inst in build_rs_instances(RS, include_electronics=False, validate=True):
+        node = _rs_viewer_node(inst)
+        if node == "electronics" or node not in out:
+            raise KeyError(f"unexpected RS viewer node {node!r} for {inst.name!r}")
+        out[node].append(inst.body.moved(rs_offset))
+
     # RSL Speedwoofer 10S MKII on the floor front-right of the motion platform.
     out["subwoofer"] = subwoofer_parts(VARIANTS["standard"])
+
+    # Sim-Rig-Sidecar on the floor to the left, 10 mm clear of the swept rig envelope.
+    sidecar = sidecar_nodes()
+    for node in SIDECAR_NODES:
+        out[node] = sidecar[node]
     return out
 
 
@@ -258,7 +396,9 @@ def write_glb(path: Path, linear_mm: float, angular: float) -> None:
     material_cache: dict[str, int] = {}
     for node_name in NODE_ORDER:
         mat_name, rgb, metallic, roughness = MATERIALS[node_name]
-        pos, nrm = _tessellate(node_shapes[node_name], linear_mm, angular)
+        tol = 0.9 if node_name in SIDECAR_NODES else linear_mm
+        ang = 0.7 if node_name in SIDECAR_NODES else angular
+        pos, nrm = _tessellate(node_shapes[node_name], tol, ang)
         tri_total += len(pos) // 3
         pv = add_view(pos.tobytes(), 34962)
         nv = add_view(nrm.tobytes(), 34962)
@@ -276,17 +416,19 @@ def write_glb(path: Path, linear_mm: float, angular: float) -> None:
             Accessor(bufferView=nv, componentType=5126, count=len(nrm), type="VEC3")
         )
         if mat_name not in material_cache:
-            g.materials.append(
-                Material(
-                    name=mat_name,
-                    pbrMetallicRoughness=PbrMetallicRoughness(
-                        baseColorFactor=[rgb[0], rgb[1], rgb[2], 1.0],
-                        metallicFactor=metallic,
-                        roughnessFactor=roughness,
-                    ),
-                    doubleSided=True,
-                )
+            alpha = MATERIAL_ALPHA.get(node_name)
+            material = Material(
+                name=mat_name,
+                pbrMetallicRoughness=PbrMetallicRoughness(
+                    baseColorFactor=[rgb[0], rgb[1], rgb[2], 1.0 if alpha is None else alpha],
+                    metallicFactor=metallic,
+                    roughnessFactor=roughness,
+                ),
+                doubleSided=True,
             )
+            if alpha is not None:
+                material.alphaMode = "BLEND"
+            g.materials.append(material)
             material_cache[mat_name] = len(g.materials) - 1
         g.meshes.append(
             Mesh(
@@ -334,7 +476,7 @@ def write_glb(path: Path, linear_mm: float, angular: float) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--linear", type=float, default=0.6, help="linear tessellation tolerance (mm)")
-    parser.add_argument("--angular", type=float, default=0.55, help="angular tolerance (rad)")
+    parser.add_argument("--angular", type=float, default=0.55, help="angular tessellation tolerance (rad)")
     args = parser.parse_args()
     write_glb(MODELS / "sim-rig.glb", args.linear, args.angular)
     return 0

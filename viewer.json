@@ -9,15 +9,19 @@
     ],
     "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
     "heading_html": "Fortney <span>Sim Rig</span>",
-    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The shifter side arm is removed. The old separate wheel and monitor upright pairs are merged into one <strong>shared pair of 4080 x 1210 uprights</strong> at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount plate and the triple-monitor head. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360). <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: monitor head refreshed from tk-racing-pro v0.4.5, now mounted on the <strong>front face</strong> of the shared uprights above the wheel mount: 4080 x 1250 beam (Y 760..800, Z 1020..1100), tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners at 45 degrees, pivot bolts and outer 220 mm VESA plates. <strong>Cyan</strong>: 3 mm plexiglass cable-run panels: 24 beam-gap panels tiled from the rear uprights to the shared uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090). Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> motion platform: extrusion platform + 3-DOF hardware (bottom assembly) and four dark-red vertical actuators as separate nodes. Three <strong>LG 27GP83B-B</strong> monitors are mounted on the VESA plates: each plate sits 2 in (50.8 mm) off the aluminium extrusion (undrawn mount stack = empty space), a 10 mm spacer separates the monitor back from the plate face for cables, and the side monitors sit at 45 degrees with their front inner corners just touching the centre monitor. With the head moved to the shared uprights' front face the monitors are now in line with the wheel plate (centre monitor Y 643.5..695.2 vs wheel plate Y 670..750). A black <strong>RSL Speedwoofer 10S MKII</strong> subwoofer (381 x 441 x 394 mm, grille off) sits on the floor just right of the motion platform, front flush with the platform front edge (Y = 1420), 15 mm clear of its right edge (min X = 855), driver aimed 45 degrees diagonally back toward the seat (driver normal -X/-Y); the rear slot port/amp faces outboard/forward into open room. A fourth <strong>LG 27GP83B-B</strong> is flipped <strong>upside down</strong> in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), and pitched <strong>27.6 deg down</strong> with its bottom edge moved back to sit exactly on the centre monitor's <strong>top front edge</strong> at (290, 643.5, 1242.4) mm. Its screen-centre normal passes through the three lower monitors' convergence point at (290, -97.9, 1060) mm (the driver's head ideal). Only its placement is modeled; no mount or bracket is drawn yet.",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The shifter side arm is removed. The old separate wheel and monitor upright pairs are merged into one <strong>shared pair of 4080 x 1210 uprights</strong> at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount plate and the triple-monitor head. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360). <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: monitor head refreshed from tk-racing-pro v0.4.5, now mounted on the <strong>front face</strong> of the shared uprights above the wheel mount: 4080 x 1250 beam (Y 760..800, Z 1020..1100), tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners at 45 degrees, pivot bolts and outer 220 mm VESA plates. <strong>Cyan</strong>: 3 mm plexiglass cable-run panels: 24 beam-gap panels tiled from the rear uprights to the shared uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090). Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> 6-DOF motion platform, split into 30 motion-grouped viewer nodes (bottom + upper frames, corner brackets, sliding plates, slick tyres, suspension pucks, Omni Pod, pivot bridge, 7 two-piece actuators and mounts). Drag the <strong>6-DOF pose</strong> and <strong>vertical-actuator spacing</strong> sliders to move the whole rig, seats, monitors and RS hardware while the sidecar and subwoofer stay on the floor. Three <strong>LG 27GP83B-B</strong> monitors are mounted on the VESA plates: each plate sits 2 in (50.8 mm) off the aluminium extrusion (undrawn mount stack = empty space), a 10 mm spacer separates the monitor back from the plate face for cables, and the side monitors sit at 45 degrees with their front inner corners just touching the centre monitor. With the head moved to the shared uprights' front face the monitors are now in line with the wheel plate (centre monitor Y 643.5..695.2 vs wheel plate Y 670..750). A black <strong>RSL Speedwoofer 10S MKII</strong> subwoofer (381 x 441 x 394 mm, grille off) sits on the floor just right of the motion platform, front flush with the platform front edge (Y = 1420), 15 mm clear of its right edge (min X = 855), driver aimed 45 degrees diagonally back toward the seat (driver normal -X/-Y); the rear slot port/amp faces outboard/forward into open room. A fourth <strong>LG 27GP83B-B</strong> is flipped <strong>upside down</strong> in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), and pitched <strong>27.6 deg down</strong> with its bottom edge moved back to sit exactly on the centre monitor's <strong>top front edge</strong> at (290, 643.5, 1242.4) mm. Its screen-centre normal passes through the three lower monitors' convergence point at (290, -97.9, 1060) mm (the driver's head ideal). Only its placement is modeled; no mount or bracket is drawn yet. The seat area adds ported tk-racing-pro 4040 <strong>seat rails</strong> with 12 corner brackets, a forward U pull handle, and <strong>seat sliders</strong> linked by a V-shaped front release bar (viewer-only, riding with the rig). Left of the rig sits the static <strong>Sim-Rig-Sidecar</strong> (24 in raw-silver 1530 frame, 12U two-strip rack plate, shelf + PC slide rails, clear plexi and a footless Torrent TG inside at the top), 10 mm clear of the rig's swept motion envelope at the default 752 x 1020 mm actuator spacing.",
     "specs": [
       {
         "label": "Scene envelope",
-        "value": "1989.5 x 1530 x 1805.0 mm"
+        "value": "2362.3 x 1533 x 1885.0 mm"
       },
       {
         "label": "Bodies",
-        "value": "85 solids / 22 unique parts"
+        "value": "85 solids / 22 unique parts (rig CAD)"
+      },
+      {
+        "label": "Viewer nodes",
+        "value": "58 nodes: rig + seats + 4 monitors + 30 RS + sidecar + sub"
       },
       {
         "label": "Monitor head",
@@ -29,29 +33,38 @@
       },
       {
         "label": "RS platform",
-        "value": "RS ULTIMATE Gen 2 under rig"
+        "value": "RS ULTIMATE Gen 2 under rig - 6-DOF + spacing sliders"
       },
       {
         "label": "Monitors",
-        "value": "4 x LG 27GP83B-B (3 array + top)"
-      },
-      {
-        "label": "Subwoofer",
-        "value": "RSL 10S MKII, front-right floor"
+        "value": "4 x LG 27GP83B-B (3 array + flipped top)"
       },
       {
         "label": "Top monitor",
         "value": "upside down, bottom edge on centre top front edge, 27.6 deg down"
+      },
+      {
+        "label": "Subwoofer",
+        "value": "RSL 10S MKII, front-right floor (Z -300)"
+      },
+      {
+        "label": "Seat area",
+        "value": "2 x 4040 rails, sliders, pull handle"
+      },
+      {
+        "label": "Sidecar",
+        "value": "24 in 1530 frame, rack plate, Torrent TG - left, 10 mm swept clearance (default spacing)"
       }
     ],
     "hints": [
       "Drag to orbit",
       "Scroll to zoom",
-      "Toggle parts in the sidebar",
-      "Slide Explode for a lifted view"
+      "Drag the motion sliders to move the rig",
+      "Adjust actuator spacing below them",
+      "Toggle parts in the sidebar"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim Rig",
-    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the monitor head and VESA plates are refreshed from <code>tk-racing-pro</code> v0.4.5 (plan-traced stand); other reference blockouts and the plexiglass bolt pattern are approximate design geometry. Orange: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1450..1530, Z 0..760), two 4080 x 360 rear uprights (X -40..0 and 580..620, Y 0..80, Z 0..360), and the shared 4080 x 1210 wheel/monitor uprights (X -40..0 and 580..620, Y 800..880, Z 0..1210). Gold: donor second pedal deck, flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; lowest side-plate bolt-slot arc centre aligned to the upper beam top side-face T-slot at Z = 340; spans Y ~1057..1444, Z 327.5..509.8. Blue: v0.4.5 monitor head on the shared uprights' front face: 4080 x 1250 beam (X -335..915, Y 760..800, Z 1020..1100), centre 220 mm VESA plate 2 in ahead (Y 705.2..709.2, Z 950..1170), tapered clamp plates on top-left (Z 1100..1106) and bottom-right (Z 1008..1014) with 8 corner brackets + 8 clamp bolts, two 580 mm arms pivoting at X = 290 +/- 513.64, Y 630 with O12 pivot bolts, outer 220 mm VESA plates at (-279.30, 471.39) / (859.30, 471.39), Z 950..1170. Cyan: 24 beam-gap plexiglass panels only (the four vertical between-upright sheets are deleted because the upright pairs are merged): 200 mm tall (Z 80..280) in 160/80/50 mm lengths; outer tiled Y 80..800 (4 x 160 + 1 x 80 per side), inner tiled Y 80..1090 (6 x 160 + 1 x 50 per side), X -3..0, 40..43, 537..540, 580..583. Monitors: three LG 27GP83B-B panel heads (614.2 x 364.8 x 51.7 mm, VESA 100x100) vendored from <code>lg-27gp83b</code> @ e5a15c3, viewer-only (not part of the 85-solid CAD assembly, BOM or STEP exports). A fourth LG 27GP83B-B is flipped upside down in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), centred on X 290. Its bottom edge is anchored to the centre monitor's top front edge at (290, 643.5, 1242.4): the screen-plane centre therefore moves back with the tilt to (290, 558.87, 1403.98), and the panel is pitched 27.64 deg down so its screen-centre normal passes through the three-monitor convergence point (290, -97.9, 1060). Viewer-only nodes <code>top_monitor_shells</code>, <code>top_monitor_screens</code> and <code>top_monitor_accents</code>; bbox X -17.1..597.1, Y 474.25..686.56, Z 1242.4..1584.95. No mount, bracket or arm is modeled yet. Centre monitor Y 643.5..695.2 (screen plane at Y 643.5, back at 695.2), lining up with the wheel plate Y 670..750; all monitors stay ahead of the shared uprights at Y 800. Side monitors at 45 degrees touch the centre monitor's front corners at (-17.1, 643.5) and (597.1, 643.5). The shifter side arm is removed. Floor pedal-deck position adjustment is still upcoming. Subwoofer: vendored RSL Speedwoofer 10S MKII model (<code>rsl_10s_mkii</code> @ ca50469, 95 bodies, grille off) on the floor at Z = -220 (same floor plane as the RS platform underside), bbox X 855..1408.74, Y 866.26..1420, Z -220..173.7; front-most edge flush with the motion platform front Y = 1420, 15 mm right of platform edge X = 840, driver aimed 45 deg back toward the seat. Viewer-only geometry, not in CAD BOM/STEP exports.",
+    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the monitor head and VESA plates are refreshed from <code>tk-racing-pro</code> v0.4.5 (plan-traced stand); other reference blockouts and the plexiglass bolt pattern are approximate design geometry. Orange: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1450..1530, Z 0..760), two 4080 x 360 rear uprights (X -40..0 and 580..620, Y 0..80, Z 0..360), and the shared 4080 x 1210 wheel/monitor uprights (X -40..0 and 580..620, Y 800..880, Z 0..1210). Gold: donor second pedal deck, flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; lowest side-plate bolt-slot arc centre aligned to the upper beam top side-face T-slot at Z = 340; spans Y ~1057..1444, Z 327.5..509.8. Blue: v0.4.5 monitor head on the shared uprights' front face: 4080 x 1250 beam (X -335..915, Y 760..800, Z 1020..1100), centre 220 mm VESA plate 2 in ahead (Y 705.2..709.2, Z 950..1170), tapered clamp plates on top-left (Z 1100..1106) and bottom-right (Z 1008..1014) with 8 corner brackets + 8 clamp bolts, two 580 mm arms pivoting at X = 290 +/- 513.64, Y 630 with O12 pivot bolts, outer 220 mm VESA plates at (-279.30, 471.39) / (859.30, 471.39), Z 950..1170. Cyan: 24 beam-gap plexiglass panels only (the four vertical between-upright sheets are deleted because the upright pairs are merged): 200 mm tall (Z 80..280) in 160/80/50 mm lengths; outer tiled Y 80..800 (4 x 160 + 1 x 80 per side), inner tiled Y 80..1090 (6 x 160 + 1 x 50 per side), X -3..0, 40..43, 537..540, 580..583. Monitors: three LG 27GP83B-B panel heads (614.2 x 364.8 x 51.7 mm, VESA 100x100) vendored from <code>lg-27gp83b</code> @ e5a15c3, viewer-only (not part of the 85-solid CAD assembly, BOM or STEP exports). A fourth LG 27GP83B-B is flipped upside down in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), centred on X 290. Its bottom edge is anchored to the centre monitor's top front edge at (290, 643.5, 1242.4): the screen-plane centre therefore moves back with the tilt to (290, 558.87, 1403.98), and the panel is pitched 27.64 deg down so its screen-centre normal passes through the three-monitor convergence point (290, -97.9, 1060). Viewer-only nodes <code>top_monitor_shells</code>, <code>top_monitor_screens</code> and <code>top_monitor_accents</code>; bbox X -17.1..597.1, Y 474.25..686.56, Z 1242.4..1584.95. No mount, bracket or arm is modeled yet. Centre monitor Y 643.5..695.2 (screen plane at Y 643.5, back at 695.2), lining up with the wheel plate Y 670..750; all monitors stay ahead of the shared uprights at Y 800. Side monitors at 45 degrees touch the centre monitor's front corners at (-17.1, 643.5) and (597.1, 643.5). The shifter side arm is removed. Floor pedal-deck position adjustment is still upcoming. Subwoofer: vendored RSL Speedwoofer 10S MKII model (<code>rsl_10s_mkii</code> @ ca50469, 95 bodies, grille off) on the room floor at Z = -300 (same floor plane as the RS platform underside, updated for rs-ultimate @ 2b93f1d), bbox X 855..1408.74, Y 866.26..1420, Z -300..93.7; front-most edge flush with the motion platform front Y = 1420, 15 mm right of platform edge X = 840, driver aimed 45 deg back toward the seat. Viewer-only geometry, not in CAD BOM/STEP exports. Seat hardware (viewer-only): tk-racing-pro @ 03fd3ae 4040 seat rails + 12 corner brackets, forward U pull handle, and 2 seat sliders with a V-shaped front release bar (seat_rails + seat_sliders nodes; together X 6..574, Y 0..550, Z 120..220); rides with the rig in the motion sliders. RS ULTIMATE Gen 2: vendored rs-ultimate @ 2b93f1d (53 mechanical solids in 30 viewer nodes, electronics omitted), mounted with RS origin at (290, 725, -300) so the rig base underside is at RS Z 300 and the room floor is Z -300; <code>tools/motion.js</code> is adapted to the sim-rig frame. Sidecar: vendored sim-rig-sidecar @ 1d6396b + fractal-torrent @ 39f40fe (7 static nodes): 24.0 x 54.4 x 27.0 in raw-silver 1530 frame, 2 laser-cut rear rack plate strips, angle shelf + PC slide rails, 3 mm clear plexi, footless Torrent TG inside at the top; floor Z -300, top Z 385.8, overall bbox X -953.6..-338.0, Y 145.065..1533.0; right face X -338.0 leaves 10 mm to the swept rig envelope at default 752 x 1020 mm spacing (left reach -327.9, recomputed for the current mount; the original sidecar package constant was -325.5, so the viewer shifts the sidecar 2.5 mm left).",
     "count_noun": "parts visible",
     "stage_badge": "Fortney Sim Rig / rebuild concept"
   },
@@ -94,28 +107,28 @@
     {
       "id": "show_upper_beams",
       "type": "checkbox",
-      "label": "NEW upper 40120 side beams x 2 (orange)",
+      "label": "Upper 40120 side beams x 2 (orange)",
       "section": "Fortney rebuild additions",
       "default": true
     },
     {
       "id": "show_upper_front_crossmember",
       "type": "checkbox",
-      "label": "NEW upper 40120 front crossmember (orange)",
+      "label": "Upper 40120 front crossmember (orange)",
       "section": "Fortney rebuild additions",
       "default": true
     },
     {
       "id": "show_front_uprights",
       "type": "checkbox",
-      "label": "NEW donor 4080 front uprights x 2, in front (orange)",
+      "label": "Donor 4080 front uprights x 2 (orange)",
       "section": "Fortney rebuild additions",
       "default": true
     },
     {
       "id": "show_second_deck",
       "type": "checkbox",
-      "label": "NEW second pedal deck, inverted, 15 deg tilt (gold)",
+      "label": "Second pedal deck, inverted, 15 deg tilt (gold)",
       "section": "Fortney rebuild additions",
       "default": true
     },
@@ -129,64 +142,239 @@
     {
       "id": "show_plexi_panels",
       "type": "checkbox",
-      "label": "NEW 3 mm plexiglass cable-run sheets x 28 (cyan)",
+      "label": "3 mm plexiglass cable-run sheets x 24 (cyan)",
       "section": "Fortney rebuild additions",
       "default": true
     },
     {
       "id": "show_upright_rear",
       "type": "checkbox",
-      "label": "NEW rear corner 4080 uprights x 2, Z 0..360 (orange)",
+      "label": "Rear corner 4080 uprights x 2 (orange)",
       "section": "Fortney rebuild additions",
       "default": true
     },
     {
-      "id": "show_rs_vertical_actuators",
+      "id": "show_seat_rails",
       "type": "checkbox",
-      "label": "4 vertical actuators",
+      "label": "Seat rails x 2 (4040 x 500) + 12 corner brackets",
+      "section": "Seat area - ported tk-racing-pro @ 03fd3ae",
+      "default": true
+    },
+    {
+      "id": "show_seat_sliders",
+      "type": "checkbox",
+      "label": "Seat sliders x 2 + V release bar + forward U pull handle",
+      "section": "Seat area - ported tk-racing-pro @ 03fd3ae",
+      "default": true
+    },
+    {
+      "id": "show_rs_bottom_frame",
+      "type": "checkbox",
+      "label": "Bottom layer - A 40120 x 4, B 40160, C 4080 x 2",
       "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
       "default": true
     },
     {
-      "id": "show_rs_bottom_assembly",
+      "id": "show_rs_upper_frame",
       "type": "checkbox",
-      "label": "RS ULTIMATE bottom assembly",
+      "label": "Upper layer - D 40160 x 2, E 4080 x 2 (drilled); moves with surge/sway/yaw",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_corner_brackets",
+      "type": "checkbox",
+      "label": "Corner brackets - 8 modelled of 12 supplied",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_sliding_plates",
+      "type": "checkbox",
+      "label": "Slick Tire sliding plates - 4 (fixed to the bottom layer)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_slick_tires",
+      "type": "checkbox",
+      "label": "Slick Tire polymer rings - 4 (ride and slide with the upper layer; follow actuator spacing)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_suspension_pucks",
+      "type": "checkbox",
+      "label": "Suspension pucks x 4 (on the D beams; follow actuator spacing)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_omni_pod",
+      "type": "checkbox",
+      "label": "Slick Pod centre pivot + lateral slide on B (follows sway and yaw; stays put in surge)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_pivot_bridge",
+      "type": "checkbox",
+      "label": "Pivot bridge (follows sway and yaw; upper layer slides over it in surge)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_vertical_actuator_bodies",
+      "type": "checkbox",
+      "label": "Vertical actuators x 4 - cylinder assemblies + motors (rise with rig; follow spacing)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_vertical_actuator_rods",
+      "type": "checkbox",
+      "label": "Vertical actuators x 4 - piston rods + conical feet (stay in pucks, tilt with cylinder, extend)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_tl_actuator_rear_body",
+      "type": "checkbox",
+      "label": "Rear TL actuator - cylinder assembly (pivots on its trunnion)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_tl_actuator_rear_rod",
+      "type": "checkbox",
+      "label": "Rear TL actuator - piston rod + conical foot (follows upper clevis)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_tl_actuator_front_body",
+      "type": "checkbox",
+      "label": "Front TL actuator - cylinder assembly (pivots on its trunnion)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_tl_actuator_front_rod",
+      "type": "checkbox",
+      "label": "Front TL actuator - piston rod + conical foot (follows upper clevis)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_surge_actuator_body",
+      "type": "checkbox",
+      "label": "Surge actuator - cylinder assembly (pivots on its trunnion)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_surge_actuator_rod",
+      "type": "checkbox",
+      "label": "Surge actuator - piston rod + conical foot (follows front D-beam clevis)",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_actuator_upper_mounts",
+      "type": "checkbox",
+      "label": "Clevis forks capturing TL + surge conical feet (E rails / front D beam); move with upper layer",
+      "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_rs_actuator_lower_mounts",
+      "type": "checkbox",
+      "label": "TL motor-end saddles + surge motor-end riser; fixed to the bottom layer",
       "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
       "default": true
     },
     {
       "id": "show_monitor_shells",
       "type": "checkbox",
-      "label": "Monitor shells x 3 - front slab, rear disc, VESA",
+      "label": "Lower 3 monitor shells - front slab, rear disc, VESA",
       "section": "Monitors - LG 27GP83B-B x 4 (3 array + top)",
       "default": true
     },
     {
       "id": "show_monitor_screens",
       "type": "checkbox",
-      "label": "Monitor screens x 3 - active glass",
+      "label": "Lower 3 monitor screens - active glass",
       "section": "Monitors - LG 27GP83B-B x 4 (3 array + top)",
       "default": true
     },
     {
       "id": "show_monitor_accents",
       "type": "checkbox",
-      "label": "Monitor red accents x 3 - rings + emblems",
+      "label": "Lower 3 monitor red accents - rings + emblems",
       "section": "Monitors - LG 27GP83B-B x 4 (3 array + top)",
       "default": true
     },
     {
       "id": "show_top_monitor",
       "type": "checkbox",
-      "label": "4th monitor above centre - flipped upside down, bottom edge aligned to centre top front edge, 27.6 deg down at convergence point (no mount yet)",
+      "label": "4th monitor above centre - flipped upside down, bottom edge on centre top front edge, 27.6 deg down at convergence point (no mount yet)",
       "section": "Monitors - LG 27GP83B-B x 4 (3 array + top)",
       "default": true
     },
     {
       "id": "show_subwoofer",
       "type": "checkbox",
-      "label": "RSL Speedwoofer 10S MKII",
+      "label": "RSL Speedwoofer 10S MKII - floor front-right",
       "section": "Subwoofer - RSL Speedwoofer 10S MKII (front-right floor)",
+      "default": true
+    },
+    {
+      "id": "show_sidecar_frame",
+      "type": "checkbox",
+      "label": "1530 raw-silver frame - 24 in wide, 14 cuts (4 x 48.4 in + 8 x 24.0 in + 2 x 21.0 in)",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_rack_plate",
+      "type": "checkbox",
+      "label": "2 laser-cut rear rack plate strips, 3-1/8 x 27 in x 1/8 in aluminium, 36 EIA square holes each",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_shelf_rails",
+      "type": "checkbox",
+      "label": "2 x 2 x 1/8 in angle server shelf rails, 54.4 in long, bolted rear + mid + front",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_sidecar_plexi",
+      "type": "checkbox",
+      "label": "3 mm clear plexiglass - left/right side panels + lower front panel",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_slide_rails",
+      "type": "checkbox",
+      "label": "2 x 2 x 1/8 in angle PC slide rails, 28.7 in long, bolted to mid uprights + front verticals",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_torrent_body",
+      "type": "checkbox",
+      "label": "Torrent TG body inside at top, feet removed - case, fans and internals",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
+      "default": true
+    },
+    {
+      "id": "show_torrent_glass",
+      "type": "checkbox",
+      "label": "Torrent TG tempered glass side panels (left panel up)",
+      "section": "Sim-Rig-Sidecar - left of rig (static, floor Z -300)",
       "default": true
     }
   ],
@@ -198,7 +386,8 @@
       "when": {
         "show_base_frame": true
       },
-      "explode": 0.0
+      "explode": 0.0,
+      "motion": "rig"
     },
     {
       "id": "deck_crossbars",
@@ -207,7 +396,8 @@
       "when": {
         "show_deck_crossbars": true
       },
-      "explode": 0.3
+      "explode": 0.3,
+      "motion": "rig"
     },
     {
       "id": "deck_plates",
@@ -216,7 +406,8 @@
       "when": {
         "show_deck_plates": true
       },
-      "explode": 0.6
+      "explode": 0.6,
+      "motion": "rig"
     },
     {
       "id": "uprights_existing",
@@ -225,7 +416,8 @@
       "when": {
         "show_uprights_existing": true
       },
-      "explode": 0.8
+      "explode": 0.8,
+      "motion": "rig"
     },
     {
       "id": "wheel_mount",
@@ -234,7 +426,8 @@
       "when": {
         "show_wheel_mount": true
       },
-      "explode": 1.2
+      "explode": 1.2,
+      "motion": "rig"
     },
     {
       "id": "upper_beams",
@@ -243,7 +436,8 @@
       "when": {
         "show_upper_beams": true
       },
-      "explode": 1.6
+      "explode": 1.6,
+      "motion": "rig"
     },
     {
       "id": "upper_front_crossmember",
@@ -252,7 +446,8 @@
       "when": {
         "show_upper_front_crossmember": true
       },
-      "explode": 1.6
+      "explode": 1.6,
+      "motion": "rig"
     },
     {
       "id": "front_uprights",
@@ -261,7 +456,8 @@
       "when": {
         "show_front_uprights": true
       },
-      "explode": 1.0
+      "explode": 1.0,
+      "motion": "rig"
     },
     {
       "id": "second_deck",
@@ -270,7 +466,8 @@
       "when": {
         "show_second_deck": true
       },
-      "explode": 1.8
+      "explode": 1.8,
+      "motion": "rig"
     },
     {
       "id": "monitor_setup",
@@ -279,7 +476,8 @@
       "when": {
         "show_monitor_setup": true
       },
-      "explode": 2.0
+      "explode": 2.0,
+      "motion": "rig"
     },
     {
       "id": "plexi_panels",
@@ -288,7 +486,8 @@
       "when": {
         "show_plexi_panels": true
       },
-      "explode": 0.5
+      "explode": 0.5,
+      "motion": "rig"
     },
     {
       "id": "upright_rear",
@@ -297,25 +496,28 @@
       "when": {
         "show_upright_rear": true
       },
-      "explode": 0.8
+      "explode": 0.8,
+      "motion": "rig"
     },
     {
-      "id": "rs_bottom_assembly",
+      "id": "seat_rails",
       "glb": "models/sim-rig.glb",
-      "node": "rs_bottom_assembly",
+      "node": "seat_rails",
       "when": {
-        "show_rs_bottom_assembly": true
+        "show_seat_rails": true
       },
-      "explode": 0.35
+      "explode": 0.9,
+      "motion": "rig"
     },
     {
-      "id": "rs_vertical_actuators",
+      "id": "seat_sliders",
       "glb": "models/sim-rig.glb",
-      "node": "rs_vertical_actuators",
+      "node": "seat_sliders",
       "when": {
-        "show_rs_vertical_actuators": true
+        "show_seat_sliders": true
       },
-      "explode": 0.9
+      "explode": 1.0,
+      "motion": "rig"
     },
     {
       "id": "monitor_shells",
@@ -324,7 +526,8 @@
       "when": {
         "show_monitor_shells": true
       },
-      "explode": 1.4
+      "explode": 1.4,
+      "motion": "rig"
     },
     {
       "id": "monitor_screens",
@@ -333,7 +536,8 @@
       "when": {
         "show_monitor_screens": true
       },
-      "explode": 1.4
+      "explode": 1.4,
+      "motion": "rig"
     },
     {
       "id": "monitor_accents",
@@ -342,7 +546,8 @@
       "when": {
         "show_monitor_accents": true
       },
-      "explode": 1.4
+      "explode": 1.4,
+      "motion": "rig"
     },
     {
       "id": "top_monitor",
@@ -355,7 +560,304 @@
       "when": {
         "show_top_monitor": true
       },
-      "explode": 1.6
+      "explode": 1.6,
+      "motion": "rig"
+    },
+    {
+      "id": "bottom_frame",
+      "glb": "models/sim-rig.glb",
+      "node": "bottom_frame",
+      "when": {
+        "show_rs_bottom_frame": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "upper_frame",
+      "glb": "models/sim-rig.glb",
+      "node": "upper_frame",
+      "when": {
+        "show_rs_upper_frame": true
+      },
+      "explode": 0.35,
+      "motion": "upper"
+    },
+    {
+      "id": "corner_brackets",
+      "glb": "models/sim-rig.glb",
+      "node": "corner_brackets",
+      "when": {
+        "show_rs_corner_brackets": true
+      },
+      "explode": 0.1
+    },
+    {
+      "id": "sliding_plates",
+      "glb": "models/sim-rig.glb",
+      "node": "sliding_plates",
+      "when": {
+        "show_rs_sliding_plates": true
+      },
+      "explode": 0.2
+    },
+    {
+      "id": "slick_tire_fl",
+      "glb": "models/sim-rig.glb",
+      "node": "slick_tire_fl",
+      "when": {
+        "show_rs_slick_tires": true
+      },
+      "explode": 0.25,
+      "motion": "upper_corner_fl"
+    },
+    {
+      "id": "slick_tire_fr",
+      "glb": "models/sim-rig.glb",
+      "node": "slick_tire_fr",
+      "when": {
+        "show_rs_slick_tires": true
+      },
+      "explode": 0.25,
+      "motion": "upper_corner_fr"
+    },
+    {
+      "id": "slick_tire_rr",
+      "glb": "models/sim-rig.glb",
+      "node": "slick_tire_rr",
+      "when": {
+        "show_rs_slick_tires": true
+      },
+      "explode": 0.25,
+      "motion": "upper_corner_rr"
+    },
+    {
+      "id": "slick_tire_rl",
+      "glb": "models/sim-rig.glb",
+      "node": "slick_tire_rl",
+      "when": {
+        "show_rs_slick_tires": true
+      },
+      "explode": 0.25,
+      "motion": "upper_corner_rl"
+    },
+    {
+      "id": "suspension_puck_fl",
+      "glb": "models/sim-rig.glb",
+      "node": "suspension_puck_fl",
+      "when": {
+        "show_rs_suspension_pucks": true
+      },
+      "explode": 0.45,
+      "motion": "upper_corner_fl"
+    },
+    {
+      "id": "suspension_puck_fr",
+      "glb": "models/sim-rig.glb",
+      "node": "suspension_puck_fr",
+      "when": {
+        "show_rs_suspension_pucks": true
+      },
+      "explode": 0.45,
+      "motion": "upper_corner_fr"
+    },
+    {
+      "id": "suspension_puck_rr",
+      "glb": "models/sim-rig.glb",
+      "node": "suspension_puck_rr",
+      "when": {
+        "show_rs_suspension_pucks": true
+      },
+      "explode": 0.45,
+      "motion": "upper_corner_rr"
+    },
+    {
+      "id": "suspension_puck_rl",
+      "glb": "models/sim-rig.glb",
+      "node": "suspension_puck_rl",
+      "when": {
+        "show_rs_suspension_pucks": true
+      },
+      "explode": 0.45,
+      "motion": "upper_corner_rl"
+    },
+    {
+      "id": "omni_pod",
+      "glb": "models/sim-rig.glb",
+      "node": "omni_pod",
+      "when": {
+        "show_rs_omni_pod": true
+      },
+      "explode": 0.15,
+      "motion": "centre"
+    },
+    {
+      "id": "pivot_bridge",
+      "glb": "models/sim-rig.glb",
+      "node": "pivot_bridge",
+      "when": {
+        "show_rs_pivot_bridge": true
+      },
+      "explode": 0.3,
+      "motion": "centre"
+    },
+    {
+      "id": "vertical_actuator_body_fl",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_body_fl",
+      "when": {
+        "show_rs_vertical_actuator_bodies": true
+      },
+      "explode": 0.95,
+      "motion": "rig_corner_fl"
+    },
+    {
+      "id": "vertical_actuator_body_fr",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_body_fr",
+      "when": {
+        "show_rs_vertical_actuator_bodies": true
+      },
+      "explode": 0.95,
+      "motion": "rig_corner_fr"
+    },
+    {
+      "id": "vertical_actuator_body_rr",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_body_rr",
+      "when": {
+        "show_rs_vertical_actuator_bodies": true
+      },
+      "explode": 0.95,
+      "motion": "rig_corner_rr"
+    },
+    {
+      "id": "vertical_actuator_body_rl",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_body_rl",
+      "when": {
+        "show_rs_vertical_actuator_bodies": true
+      },
+      "explode": 0.95,
+      "motion": "rig_corner_rl"
+    },
+    {
+      "id": "vertical_actuator_rod_fl",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_rod_fl",
+      "when": {
+        "show_rs_vertical_actuator_rods": true
+      },
+      "explode": 0.95,
+      "motion": "rod_fl"
+    },
+    {
+      "id": "vertical_actuator_rod_fr",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_rod_fr",
+      "when": {
+        "show_rs_vertical_actuator_rods": true
+      },
+      "explode": 0.95,
+      "motion": "rod_fr"
+    },
+    {
+      "id": "vertical_actuator_rod_rr",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_rod_rr",
+      "when": {
+        "show_rs_vertical_actuator_rods": true
+      },
+      "explode": 0.95,
+      "motion": "rod_rr"
+    },
+    {
+      "id": "vertical_actuator_rod_rl",
+      "glb": "models/sim-rig.glb",
+      "node": "vertical_actuator_rod_rl",
+      "when": {
+        "show_rs_vertical_actuator_rods": true
+      },
+      "explode": 0.95,
+      "motion": "rod_rl"
+    },
+    {
+      "id": "tl_actuator_rear_body",
+      "glb": "models/sim-rig.glb",
+      "node": "tl_actuator_rear_body",
+      "when": {
+        "show_rs_tl_actuator_rear_body": true
+      },
+      "explode": 0.55,
+      "motion": "tl_rear_body"
+    },
+    {
+      "id": "tl_actuator_rear_rod",
+      "glb": "models/sim-rig.glb",
+      "node": "tl_actuator_rear_rod",
+      "when": {
+        "show_rs_tl_actuator_rear_rod": true
+      },
+      "explode": 0.55,
+      "motion": "tl_rear_rod"
+    },
+    {
+      "id": "tl_actuator_front_body",
+      "glb": "models/sim-rig.glb",
+      "node": "tl_actuator_front_body",
+      "when": {
+        "show_rs_tl_actuator_front_body": true
+      },
+      "explode": 0.55,
+      "motion": "tl_front_body"
+    },
+    {
+      "id": "tl_actuator_front_rod",
+      "glb": "models/sim-rig.glb",
+      "node": "tl_actuator_front_rod",
+      "when": {
+        "show_rs_tl_actuator_front_rod": true
+      },
+      "explode": 0.55,
+      "motion": "tl_front_rod"
+    },
+    {
+      "id": "surge_actuator_body",
+      "glb": "models/sim-rig.glb",
+      "node": "surge_actuator_body",
+      "when": {
+        "show_rs_surge_actuator_body": true
+      },
+      "explode": 0.55,
+      "motion": "surge_body"
+    },
+    {
+      "id": "surge_actuator_rod",
+      "glb": "models/sim-rig.glb",
+      "node": "surge_actuator_rod",
+      "when": {
+        "show_rs_surge_actuator_rod": true
+      },
+      "explode": 0.55,
+      "motion": "surge_rod"
+    },
+    {
+      "id": "actuator_upper_mounts",
+      "glb": "models/sim-rig.glb",
+      "node": "actuator_upper_mounts",
+      "when": {
+        "show_rs_actuator_upper_mounts": true
+      },
+      "explode": 0.5,
+      "motion": "upper"
+    },
+    {
+      "id": "actuator_lower_mounts",
+      "glb": "models/sim-rig.glb",
+      "node": "actuator_lower_mounts",
+      "when": {
+        "show_rs_actuator_lower_mounts": true
+      },
+      "explode": 0.5
     },
     {
       "id": "subwoofer",
@@ -365,13 +867,76 @@
         "show_subwoofer": true
       },
       "explode": 0.8
+    },
+    {
+      "id": "sidecar_frame",
+      "glb": "models/sim-rig.glb",
+      "node": "sidecar_frame",
+      "when": {
+        "show_sidecar_frame": true
+      },
+      "explode": 0.0
+    },
+    {
+      "id": "rack_plate",
+      "glb": "models/sim-rig.glb",
+      "node": "rack_plate",
+      "when": {
+        "show_rack_plate": true
+      },
+      "explode": 0.25
+    },
+    {
+      "id": "shelf_rails",
+      "glb": "models/sim-rig.glb",
+      "node": "shelf_rails",
+      "when": {
+        "show_shelf_rails": true
+      },
+      "explode": 0.2
+    },
+    {
+      "id": "sidecar_plexi",
+      "glb": "models/sim-rig.glb",
+      "node": "sidecar_plexi",
+      "when": {
+        "show_sidecar_plexi": true
+      },
+      "explode": 0.35
+    },
+    {
+      "id": "slide_rails",
+      "glb": "models/sim-rig.glb",
+      "node": "slide_rails",
+      "when": {
+        "show_slide_rails": true
+      },
+      "explode": 0.15
+    },
+    {
+      "id": "torrent_body",
+      "glb": "models/sim-rig.glb",
+      "node": "torrent_body",
+      "when": {
+        "show_torrent_body": true
+      },
+      "explode": 0.45
+    },
+    {
+      "id": "torrent_glass",
+      "glb": "models/sim-rig.glb",
+      "node": "torrent_glass",
+      "when": {
+        "show_torrent_glass": true
+      },
+      "explode": 0.6
     }
   ],
   "presets": [
     {
       "id": "rebuild-concept",
-      "label": "Rebuild concept",
-      "description": "Baseline chassis, existing uprights and wheel mount, new upper beams/front uprights/rear uprights, gold inverted second pedal deck, blue donor monitor stand, three-monitor 45 deg array plus the flipped top monitor with its bottom edge on the centre screen's top front edge, cyan plexiglass cable-run enclosure, and the front-right subwoofer.",
+      "label": "Rebuild concept - rig + seat area + sidecar + motion",
+      "description": "Everything: the Fortney rebuild on the RS ULTIMATE Gen 2 motion platform, ported seat rails/sliders and pull handle, the three-monitor 45 deg array plus flipped top monitor, the front-right RSL subwoofer, and the static 24 in Sim-Rig-Sidecar with rack plate, rails, plexi and footless Torrent TG to the left.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -386,19 +951,96 @@
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
-        "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
         "show_monitor_shells": true,
         "show_monitor_screens": true,
         "show_monitor_accents": true,
+        "show_top_monitor": true,
         "show_subwoofer": true,
-        "show_top_monitor": true
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      }
+    },
+    {
+      "id": "sidecar-motion",
+      "label": "Sidecar + rig + motion platform",
+      "description": "Full rig on the RS ULTIMATE platform with seats, monitors and sidecar, without the subwoofer: drag the motion sliders to see the rig move inside the sidecar's swept envelope (10 mm clear at the default 752 x 1020 mm actuator spacing).",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
       }
     },
     {
       "id": "cable-runs-only",
       "label": "Cable-run plexi only",
-      "description": "Only the cyan 3 mm plexiglass cable-run enclosure: 24 beam panels + 4 vertical sheets.",
+      "description": "Only the cyan 3 mm plexiglass cable-run enclosure: 24 beam-gap panels.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -413,19 +1055,44 @@
         "show_monitor_setup": false,
         "show_plexi_panels": true,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": false,
+        "show_rs_upper_frame": false,
+        "show_rs_corner_brackets": false,
+        "show_rs_sliding_plates": false,
+        "show_rs_slick_tires": false,
+        "show_rs_suspension_pucks": false,
+        "show_rs_omni_pod": false,
+        "show_rs_pivot_bridge": false,
+        "show_rs_vertical_actuator_bodies": false,
+        "show_rs_vertical_actuator_rods": false,
+        "show_rs_tl_actuator_rear_body": false,
+        "show_rs_tl_actuator_rear_rod": false,
+        "show_rs_tl_actuator_front_body": false,
+        "show_rs_tl_actuator_front_rod": false,
+        "show_rs_surge_actuator_body": false,
+        "show_rs_surge_actuator_rod": false,
+        "show_rs_actuator_upper_mounts": false,
+        "show_rs_actuator_lower_mounts": false,
         "show_monitor_shells": false,
         "show_monitor_screens": false,
         "show_monitor_accents": false,
+        "show_top_monitor": false,
         "show_subwoofer": false,
-        "show_top_monitor": false
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
       "id": "monitor-only",
-      "label": "Monitor stand + monitors",
-      "description": "Only the blue donor triple monitor stand: uprights behind the wheel-upright plane, stock head unit mounted behind them.",
+      "label": "Monitor stand + lower monitors",
+      "description": "Only the blue monitor head/stand and the lower three LG 27GP83B-B monitors on their 45 deg VESA mounts.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -440,13 +1107,38 @@
         "show_monitor_setup": true,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": false,
+        "show_rs_upper_frame": false,
+        "show_rs_corner_brackets": false,
+        "show_rs_sliding_plates": false,
+        "show_rs_slick_tires": false,
+        "show_rs_suspension_pucks": false,
+        "show_rs_omni_pod": false,
+        "show_rs_pivot_bridge": false,
+        "show_rs_vertical_actuator_bodies": false,
+        "show_rs_vertical_actuator_rods": false,
+        "show_rs_tl_actuator_rear_body": false,
+        "show_rs_tl_actuator_rear_rod": false,
+        "show_rs_tl_actuator_front_body": false,
+        "show_rs_tl_actuator_front_rod": false,
+        "show_rs_surge_actuator_body": false,
+        "show_rs_surge_actuator_rod": false,
+        "show_rs_actuator_upper_mounts": false,
+        "show_rs_actuator_lower_mounts": false,
         "show_monitor_shells": true,
         "show_monitor_screens": true,
         "show_monitor_accents": true,
+        "show_top_monitor": false,
         "show_subwoofer": false,
-        "show_top_monitor": false
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
@@ -467,19 +1159,44 @@
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": false,
+        "show_rs_upper_frame": false,
+        "show_rs_corner_brackets": false,
+        "show_rs_sliding_plates": false,
+        "show_rs_slick_tires": false,
+        "show_rs_suspension_pucks": false,
+        "show_rs_omni_pod": false,
+        "show_rs_pivot_bridge": false,
+        "show_rs_vertical_actuator_bodies": false,
+        "show_rs_vertical_actuator_rods": false,
+        "show_rs_tl_actuator_rear_body": false,
+        "show_rs_tl_actuator_rear_rod": false,
+        "show_rs_tl_actuator_front_body": false,
+        "show_rs_tl_actuator_front_rod": false,
+        "show_rs_surge_actuator_body": false,
+        "show_rs_surge_actuator_rod": false,
+        "show_rs_actuator_upper_mounts": false,
+        "show_rs_actuator_lower_mounts": false,
         "show_monitor_shells": false,
         "show_monitor_screens": false,
         "show_monitor_accents": false,
+        "show_top_monitor": false,
         "show_subwoofer": false,
-        "show_top_monitor": false
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
       "id": "existing-rig",
-      "label": "Existing Pro Rig",
-      "description": "Baseline chassis plus the carried-over uprights and wheel mount, without the Fortney additions.",
+      "label": "Existing Pro Rig + seat area + RS motion",
+      "description": "Baseline chassis plus the carried-over uprights and wheel mount, ported seat rails/sliders, monitors, subwoofer and the RS ULTIMATE platform, without the Fortney upper rebuild or sidecar.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -494,13 +1211,38 @@
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
         "show_monitor_shells": true,
         "show_monitor_screens": true,
         "show_monitor_accents": true,
+        "show_top_monitor": true,
         "show_subwoofer": true,
-        "show_top_monitor": true
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
@@ -521,19 +1263,44 @@
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": false,
+        "show_rs_upper_frame": false,
+        "show_rs_corner_brackets": false,
+        "show_rs_sliding_plates": false,
+        "show_rs_slick_tires": false,
+        "show_rs_suspension_pucks": false,
+        "show_rs_omni_pod": false,
+        "show_rs_pivot_bridge": false,
+        "show_rs_vertical_actuator_bodies": false,
+        "show_rs_vertical_actuator_rods": false,
+        "show_rs_tl_actuator_rear_body": false,
+        "show_rs_tl_actuator_rear_rod": false,
+        "show_rs_tl_actuator_front_body": false,
+        "show_rs_tl_actuator_front_rod": false,
+        "show_rs_surge_actuator_body": false,
+        "show_rs_surge_actuator_rod": false,
+        "show_rs_actuator_upper_mounts": false,
+        "show_rs_actuator_lower_mounts": false,
         "show_monitor_shells": false,
         "show_monitor_screens": false,
         "show_monitor_accents": false,
+        "show_top_monitor": false,
         "show_subwoofer": false,
-        "show_top_monitor": false
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
       "id": "rebuild-rs-ultimate",
       "label": "Rebuild on RS ULTIMATE Gen 2",
-      "description": "Full Fortney Sim Rig rebuild mounted on the eRacing-Lab RS ULTIMATE Gen 2 motion platform underneath (bottom assembly + 4 vertical actuators).",
+      "description": "Full rig rebuild on the eRacing-Lab RS ULTIMATE Gen 2 motion platform with all 30 RS motion nodes, seat hardware, four monitors and front-right subwoofer, without the sidecar.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -548,13 +1315,38 @@
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
-        "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
         "show_monitor_shells": true,
         "show_monitor_screens": true,
         "show_monitor_accents": true,
+        "show_top_monitor": true,
         "show_subwoofer": true,
-        "show_top_monitor": true
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
@@ -575,13 +1367,38 @@
         "show_monitor_setup": true,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": false,
+        "show_rs_upper_frame": false,
+        "show_rs_corner_brackets": false,
+        "show_rs_sliding_plates": false,
+        "show_rs_slick_tires": false,
+        "show_rs_suspension_pucks": false,
+        "show_rs_omni_pod": false,
+        "show_rs_pivot_bridge": false,
+        "show_rs_vertical_actuator_bodies": false,
+        "show_rs_vertical_actuator_rods": false,
+        "show_rs_tl_actuator_rear_body": false,
+        "show_rs_tl_actuator_rear_rod": false,
+        "show_rs_tl_actuator_front_body": false,
+        "show_rs_tl_actuator_front_rod": false,
+        "show_rs_surge_actuator_body": false,
+        "show_rs_surge_actuator_rod": false,
+        "show_rs_actuator_upper_mounts": false,
+        "show_rs_actuator_lower_mounts": false,
         "show_monitor_shells": true,
         "show_monitor_screens": true,
         "show_monitor_accents": true,
+        "show_top_monitor": true,
         "show_subwoofer": false,
-        "show_top_monitor": true
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
       }
     },
     {
@@ -602,13 +1419,316 @@
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
-        "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true,
+        "show_seat_rails": false,
+        "show_seat_sliders": false,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
         "show_monitor_shells": false,
         "show_monitor_screens": false,
         "show_monitor_accents": false,
+        "show_top_monitor": false,
         "show_subwoofer": true,
-        "show_top_monitor": false
+        "show_sidecar_frame": false,
+        "show_rack_plate": false,
+        "show_shelf_rails": false,
+        "show_sidecar_plexi": false,
+        "show_slide_rails": false,
+        "show_torrent_body": false,
+        "show_torrent_glass": false
+      }
+    },
+    {
+      "id": "motion-lean-back",
+      "label": "Pose: full lean back (8.4 deg)",
+      "description": "Full lean back at the default spacing: rear actuators at -75 mm, front at +75 mm; the whole rig, seats and monitors tilt while the sidecar and subwoofer stay static on the floor.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      },
+      "motion": {
+        "pitch": 8.4,
+        "roll": 0.0
+      }
+    },
+    {
+      "id": "motion-heave-up",
+      "label": "Pose: heave up (+75 mm)",
+      "description": "Full +75 mm heave with pitch and roll centred; shows the rig, monitors and seat hardware rising 75 mm relative to the sidecar and subwoofer.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      },
+      "motion": {
+        "heave": 75.0
+      }
+    },
+    {
+      "id": "motion-yaw-right",
+      "label": "Pose: yaw right (10 deg)",
+      "description": "Full +10 deg yaw (20 deg total); sway is pulled left by the TL actuator stroke.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      },
+      "motion": {
+        "yaw": 10.0
+      }
+    },
+    {
+      "id": "spacing-wide",
+      "label": "Spacing: 826 x 1100 mm (max)",
+      "description": "Widest realisable vertical-actuator spacing (pucks just fit on the D beams). Pitch travel drops to +/-7.8 deg and roll to +/-10.4 deg.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      },
+      "motion": {
+        "spanX": 826.0,
+        "spanY": 1100.0
+      }
+    },
+    {
+      "id": "spacing-narrow",
+      "label": "Spacing: 684 x 1020 mm (min)",
+      "description": "Narrowest vertical-actuator spacing (pucks clear the E rails). Roll travel grows to +/-12.55 deg.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
+        "show_uprights_existing": true,
+        "show_wheel_mount": true,
+        "show_upper_beams": true,
+        "show_upper_front_crossmember": true,
+        "show_front_uprights": true,
+        "show_second_deck": true,
+        "show_monitor_setup": true,
+        "show_plexi_panels": true,
+        "show_upright_rear": true,
+        "show_seat_rails": true,
+        "show_seat_sliders": true,
+        "show_rs_bottom_frame": true,
+        "show_rs_upper_frame": true,
+        "show_rs_corner_brackets": true,
+        "show_rs_sliding_plates": true,
+        "show_rs_slick_tires": true,
+        "show_rs_suspension_pucks": true,
+        "show_rs_omni_pod": true,
+        "show_rs_pivot_bridge": true,
+        "show_rs_vertical_actuator_bodies": true,
+        "show_rs_vertical_actuator_rods": true,
+        "show_rs_tl_actuator_rear_body": true,
+        "show_rs_tl_actuator_rear_rod": true,
+        "show_rs_tl_actuator_front_body": true,
+        "show_rs_tl_actuator_front_rod": true,
+        "show_rs_surge_actuator_body": true,
+        "show_rs_surge_actuator_rod": true,
+        "show_rs_actuator_upper_mounts": true,
+        "show_rs_actuator_lower_mounts": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true,
+        "show_top_monitor": true,
+        "show_subwoofer": false,
+        "show_sidecar_frame": true,
+        "show_rack_plate": true,
+        "show_shelf_rails": true,
+        "show_sidecar_plexi": true,
+        "show_slide_rails": true,
+        "show_torrent_body": true,
+        "show_torrent_glass": true
+      },
+      "motion": {
+        "spanX": 684.0,
+        "spanY": 1020.0
       }
     }
   ],
@@ -628,12 +1748,130 @@
     ],
     "auto_fit_controls": true,
     "zoom_min_m": 0.04,
-    "zoom_max_m": 6.0
+    "zoom_max_m": 9.0
   },
   "build": {
     "outputs": [
       "docs/index.html",
       "exports/sim-rig-viewer.html"
+    ]
+  },
+  "motion": {
+    "section": "6-DOF motion & actuator spacing",
+    "help": "Pose sliders are centred on neutral; drag one and the others are pulled back toward centre when an actuator reaches its stroke. The whole rig (chassis, seat hardware, monitors and RS hardware) moves through the RS kinematics; the sidecar and subwoofer stay static on the floor. The two spacing sliders move the four vertical actuators, pucks and slick rings over the D beams (684-826 mm left-right x 1020-1100 mm front-rear); pitch/roll travel follow the spacing. The sidecar's 10 mm swept clearance applies at the default 752 x 1020 mm actuator spacing; widening spanX moves the left actuators outward toward the sidecar. Double-click a slider to reset just that slider.",
+    "center_label": "Reset pose + default spacing",
+    "script": "tools/motion.js",
+    "sliders": [
+      {
+        "id": "heave",
+        "label": "Heave (up / down)",
+        "unit": "mm",
+        "min": -75.0,
+        "max": 75.0,
+        "step": 1.0,
+        "default": 0.0,
+        "precision": 1,
+        "neg_label": "down 75",
+        "pos_label": "up 75",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "pitch",
+        "label": "Pitch (lean back / nose down)",
+        "unit": "°",
+        "min": -8.4,
+        "max": 8.4,
+        "step": 0.05,
+        "default": 0.0,
+        "precision": 2,
+        "neg_label": "nose down",
+        "pos_label": "lean back",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "roll",
+        "label": "Roll (right down / left down)",
+        "unit": "°",
+        "min": -12.55,
+        "max": 12.55,
+        "step": 0.05,
+        "default": 0.0,
+        "precision": 2,
+        "neg_label": "left down",
+        "pos_label": "right down",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "surge",
+        "label": "Surge (fore / aft)",
+        "unit": "mm",
+        "min": -50.0,
+        "max": 50.0,
+        "step": 1.0,
+        "default": 0.0,
+        "precision": 1,
+        "neg_label": "forward 50",
+        "pos_label": "rear 50",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "sway",
+        "label": "Sway (left / right)",
+        "unit": "mm",
+        "min": -50.0,
+        "max": 50.0,
+        "step": 1.0,
+        "default": 0.0,
+        "precision": 1,
+        "neg_label": "left 50",
+        "pos_label": "right 50",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "yaw",
+        "label": "Yaw (traction loss)",
+        "unit": "°",
+        "min": -10.0,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 0.0,
+        "precision": 1,
+        "neg_label": "left 10",
+        "pos_label": "right 10",
+        "group": "6-DOF pose"
+      },
+      {
+        "id": "spanX",
+        "label": "Actuator spacing, left-right",
+        "unit": "mm",
+        "min": 684.0,
+        "max": 826.0,
+        "step": 1.0,
+        "default": 752.0,
+        "precision": 0,
+        "show_sign": false,
+        "neg_label": "684",
+        "zero_label": "752 (default)",
+        "pos_label": "826",
+        "keep": true,
+        "group": "Vertical-actuator spacing (chassis fit)"
+      },
+      {
+        "id": "spanY",
+        "label": "Actuator spacing, front-rear",
+        "unit": "mm",
+        "min": 1020.0,
+        "max": 1100.0,
+        "step": 1.0,
+        "default": 1020.0,
+        "precision": 0,
+        "show_sign": false,
+        "neg_label": "1020 (default)",
+        "zero_label": "",
+        "pos_label": "1100",
+        "keep": true,
+        "group": "Vertical-actuator spacing (chassis fit)"
+      }
     ]
   }
 }

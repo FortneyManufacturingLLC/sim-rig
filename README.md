@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="Bodies: 85 solids" src="https://img.shields.io/badge/bodies-91%20solids-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Bodies: 85 solids" src="https://img.shields.io/badge/bodies-85%20solids-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="https://fortneymanufacturingllc.github.io/sim-rig/"><img alt="Live 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
@@ -37,17 +37,40 @@ and listed in [`MODIFICATIONS.md`](MODIFICATIONS.md) and [Modifications](#modifi
 Open [`docs/index.html`](docs/index.html) in a browser (works offline from disk; same file
 is written to `exports/sim-rig-viewer.html`). It is the self-contained FortneyMFG
 [`hardware-viewer`](https://github.com/FortneyManufacturingLLC/hardware-viewer) page with
-one toggle per part group, explode slider, presets and click-to-inspect.
+one toggle per part group, explode slider, motion sliders, presets and click-to-inspect.
 
 Orange nodes are the new Fortney / donor-chassis additions, gold is the donor second pedal
 deck, blue is the donor triple monitor stand, cyan is the 3 mm plexiglass cable-run
 enclosure, and dark nodes are the baseline chassis and carried-over Pro Rig superstructure.
-Underneath are two dark-anodised / dark-red eRacing-Lab **RS ULTIMATE Gen 2** nodes:
-**4 vertical actuators** (`rs_vertical_actuators`) and **RS ULTIMATE bottom assembly**
-(`rs_bottom_assembly`). The RS kit is viewer-only geometry (not included in the 85-solid CAD
-assembly, BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at
-`be5ce5f` into `src/rs_ultimate/` and placed in the rig frame by
-`rs_ultimate.attach.rs_nodes_in_tk_frame()` (offset `(290, 725, -220)`).
+Underneath is the eRacing-Lab **RS ULTIMATE Gen 2** 6-DOF motion kit, split into **30
+motion-grouped viewer nodes**: bottom and upper extrusion frames, corner brackets, sliding
+plates, four slick tyres, four suspension pucks, Omni Pod, pivot bridge, seven two-piece
+actuators (4 vertical bodies + rods, 2 TL bodies + rods, 1 surge body + rod) and the
+upper/lower mounts. It is viewer-only geometry (not included in the 85-solid CAD assembly,
+BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at `2b93f1d` into
+`src/rs_ultimate/` and placed at RS origin `(290, 725, -300)` (rig base underside at RS
+Z 300, room floor at rig Z **-300**). The viewer's **6-DOF motion & actuator spacing**
+panel drives `tools/motion.js` (adapted from `rs-ultimate` to the sim-rig frame): drag
+heave, pitch, roll, surge, sway, yaw and the two vertical-actuator spacing sliders to move
+the rig and watch its clearance to the sidecar. Every rig, seat and monitor node rides
+with the rig; the sidecar and subwoofer stay fixed on the floor.
+
+The rig also carries the ported `tk-racing-pro` **seat area** (viewer-only, riding with the
+rig): two 4040 x 500 **seat rails** with 12 corner brackets (`seat_rails`), the forward
+U **pull handle**, and two **seat sliders** linked by a V-shaped front release bar
+(`seat_sliders`; together X 6..574, Y 0..550, Z 120..220).
+
+A static **Sim-Rig-Sidecar** sits on the floor to the left (`sidecar_frame`, `rack_plate`,
+`shelf_rails`, `sidecar_plexi`, `slide_rails`, `torrent_body`, `torrent_glass`): a 24.0"
+wide raw-silver 1530 frame (54.4" long x 27.0" tall), two laser-cut rear rack plate
+strips, angle server shelf rails, 3 mm clear plexi, 28.7" PC slide rails and the footless
+Fractal Design Torrent TG at the top. It spans X -953.6..-338.0, Y 145.1..1533.0,
+Z -300..385.8; its right face X -338.0 is **10 mm clear** of the rig's swept left reach
+(X -328.0; recomputed -327.82 for the current mount, 0.2 mm margin) over the full 6-DOF
+motion range at the default 752 x 1020 mm actuator spacing. The sidecar package's old
+-325.5 constant was measured for the earlier -220 mount; the viewer shifts the sidecar
+2.5 mm further left. Widening `spanX` beyond 752 mm moves the left actuators outward
+toward the sidecar, so the 10 mm clearance applies at default spacing.
 The old wheel and monitor upright pairs are merged into one **shared pair of 4080 x 1210
 uprights** at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount
 and the monitor head. The head is mounted on the uprights' **front face** above the wheel
@@ -70,15 +93,22 @@ normal still passes through the lower array's convergence point at
 Z 1242.4..1584.95; the bottom edge is aligned in both Y and Z with the top front edge of
 the centre monitor.
 
-A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the floor
+A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the room floor
 just right of the motion platform, front flush with the platform front edge (Y = 1420) and
-15 mm clear of its right edge (min X = 855), feet on the same floor plane (Z = -220). Its
-driver is aimed 45 deg diagonally back toward the seat (-X/-Y); the rear port/amp faces
-outboard/forward into open room. It is viewer-only geometry vendored from the sibling
+15 mm clear of its right edge (min X = 855), feet on the same floor plane as the RS
+platform underside (Z = **-300**, body Z -300..93.7). Its driver is aimed 45 deg
+diagonally back toward the seat (-X/-Y); the rear port/amp faces outboard/forward into
+open room. It is viewer-only geometry vendored from the sibling
 `../rsl-speedwoofer-10s-mkii` repo at `ca50469` into `src/rsl_10s_mkii/`.
-Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand + monitors**,
-**Monitors on stand (45 deg) + top monitor**, **Second pedal deck only**, **Existing Pro Rig**,
-**Base only**, **Rebuild on RS ULTIMATE Gen 2**, **Subwoofer + motion platform**.
+The full viewer scene is **2362.3 x 1533 x 1885.0 mm** (X -953.6..1408.74, Y 0..1533,
+Z -300..1584.95).
+Presets: **Rebuild concept - rig + seat area + sidecar + motion**, **Sidecar + rig + motion
+platform**, **Cable-run plexi only**, **Monitor stand + lower monitors**, **Second pedal
+deck only**, **Existing Pro Rig + seat area + RS motion**, **Base only**, **Rebuild on RS
+ULTIMATE Gen 2**, **Monitors on stand (45 deg) + top monitor**, **Subwoofer + motion
+platform**, and motion jumps **Pose: full lean back (8.4 deg)**, **Pose: heave up (+75 mm)**,
+**Pose: yaw right (10 deg)**, **Spacing: 826 x 1100 mm (max)** and **Spacing: 684 x 1020 mm
+(min)**.
 
 Regenerate the viewer after geometry changes:
 
@@ -92,19 +122,23 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 The rig is now **85 solids / 22 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
 (X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **33,047,170.98 mm cubed**
 (viewer with the three-monitor lower array reaches Z 1242.4 mm, the flipped fourth top
-monitor reaches Z 1584.95 mm, and the subwoofer reaches down to Z -220 mm; the full viewer
-scene envelope is 1989.5 x 1530 x 1805.0 mm). The shared uprights replace the
-old 4080 x 760 wheel uprights and the separate 4080 x 1210 monitor uprights; the four
-vertical plexi sheets that used to fill the gap between them are no longer needed.
-The width is set by the side arm outboard ends after the arm/pivot repositioning for the
-45 deg monitor array. The monitor head was refreshed from `tk-racing-pro` v0.4.5 (plan-traced
-clamp plates, 1250 mm middle beam); no newer monitor-mount changes exist upstream (verified
-against `tk-racing-pro` HEAD `c5e6fcd`). The eRacing-Lab RS ULTIMATE Gen 2 platform from
-`tk-racing-pro` is propagated here as viewer-only nodes (`rs_bottom_assembly` +
-`rs_vertical_actuators`) via vendored `src/rs_ultimate/` @ `be5ce5f`. Three LG 27GP83B-B
-monitors plus the fourth top monitor are modeled in the viewer via vendored
-`src/lg_27gp83b/` @ `e5a15c3`; the top monitor placement is solved but its mount is not
-modeled yet.
+monitor reaches Z 1584.95 mm, the RS platform / sidecar / subwoofer reach down to
+Z -300 mm; the full viewer scene envelope is **2362.3 x 1533 x 1885.0 mm**, X
+-953.6..1408.74, Y 0..1533). The shared uprights replace the old 4080 x 760 wheel uprights
+and the separate 4080 x 1210 monitor uprights; the four vertical plexi sheets that used to
+fill the gap between them are no longer needed. The width is set by the side arm outboard
+ends after the arm/pivot repositioning for the 45 deg monitor array. The monitor head was
+refreshed from `tk-racing-pro` v0.4.5 (plan-traced clamp plates, 1250 mm middle beam);
+newer upstream work since `c5e6fcd` is the seat area (M-018), now ported. The eRacing-Lab
+RS ULTIMATE Gen 2 platform is propagated as 30 motion-grouped viewer nodes via vendored
+`src/rs_ultimate/` @ `2b93f1d` (mounted at RS Z 300, floor Z -300) and driven by the
+6-DOF + spacing sliders (M-019). Three LG 27GP83B-B monitors plus the flipped fourth top
+monitor are modeled in the viewer via vendored `src/lg_27gp83b/` @ `e5a15c3`; the top
+monitor placement is solved but its mount is not modeled yet. The seat hardware is
+viewer-only (ported from `tk-racing-pro` @ `03fd3ae`, M-018), and the Sim-Rig-Sidecar is
+included as seven static viewer nodes via vendored `sim-rig-sidecar` @ `1d6396b` +
+`fractal-torrent` @ `39f40fe` (M-020). The rig CAD model / BOM / STEP exports remain 85
+solids / 22 unique parts; viewer-only additions do not change them.
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -222,6 +256,35 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   deep in Y like the other uprights). Together with the existing and front pairs they
   carry the upper 40120 beams at six points. Rear supports are still planned to be
   extended/modified only if the design needs it.
+- **Seat area (viewer-only, ported from `tk-racing-pro` @ `03fd3ae`)** - two 4040 x 500
+  seat rails at X 40..80 / 500..540, Y 0..500, Z 120..160 with 12 corner brackets
+  (`seat_rails`, 14 solids, overall X 6..574, Y 0..519, Z 120..160); a forward-sticking
+  12 mm U pull handle on two pivot blocks (crossbar at Y 544, Z 204; overall X 76..504,
+  Y 412..550, Z 184..220); and two telescoping seat sliders with a V-shaped front release
+  bar (`seat_sliders` = 10 slider solids + 17 handle solids; overall X 38..542,
+  Y 65..476.5, Z 159.5..182 for the sliders, X 38..542, Y 65..550, Z 159.5..220 with the
+  handle). Both nodes ride with the rig in the motion sliders. Not in the CAD BOM/STEP yet.
+- **RS ULTIMATE Gen 2 motion platform (viewer-only)** - vendored `../rs-ultimate` @
+  `2b93f1d`; 53 mechanical solids (electronics omitted) split into 30 nodes: bottom_frame,
+  upper_frame, corner_brackets, sliding_plates, slick_tire_fl/fr/rr/rl, suspension_puck_fl/fr/rr/rl,
+  omni_pod, pivot_bridge, vertical_actuator_body_fl/fr/rr/rl, vertical_actuator_rod_fl/fr/rr/rl,
+  tl_actuator_rear_body/rod, tl_actuator_front_body/rod, surge_actuator_body/rod,
+  actuator_upper_mounts, actuator_lower_mounts. RS origin is at (290, 725, -300): the rig
+  base underside sits at RS Z 300 and the platform underside = room floor at rig Z -300.
+  Static RS parts are bottom frame, corner brackets, sliding plates and lower mounts; the
+  rest move via `tools/motion.js` (heave ±75, pitch ±8.4, roll ±11.4 at default spacing,
+  surge/sway ±50, yaw ±10, spacing 684-826 x 1020-1100 mm). Rig, seat and monitor nodes use
+  the "rig" group; sidecar and subwoofer stay static.
+- **Sim-Rig-Sidecar (viewer-only, static)** - vendored `../sim-rig-sidecar` @ `1d6396b`
+  and `../fractal-torrent` @ `39f40fe`; 7 nodes: `sidecar_frame` (14 extrusions, 24.0 x
+  54.4 x 27.0 in), `rack_plate` (2 strips), `shelf_rails`, `sidecar_plexi` (3 panels),
+  `slide_rails` (2), `torrent_body` (116 solids), `torrent_glass` (2). World origin
+  (-950.6, 148.24, -300); overall bbox X -953.6..-338.0, Y 145.065..1533.0, Z -300..385.8.
+  Right face X -338.0 leaves 10 mm to the recomputed swept left reach X -327.9
+  (`sim_rig.sidecar.SIDECAR_SWEPT_LEFT_X_MM = -328.0`) at the default 752 x 1020 mm
+  actuator spacing. The sidecar package's -325.5 constant was for the old -220 mount;
+  the viewer shifts the sidecar 2.5 mm left. Widening `spanX` moves the left actuators
+  outward toward the sidecar, so the 10 mm clearance applies at default spacing.
 - Fasteners, brackets and T-nuts are not modelled. Seat setup stays as on the real rig
   (not part of the baseline chassis model).
 
@@ -296,7 +359,7 @@ fails if the committed STEP or JSON files are stale.
 ```python
 from sim_rig import build_assembly, build_instances, profile_4080
 
-rig = build_assembly()             # 91-solid Compound in the assembly frame
+rig = build_assembly()             # 85-solid Compound in the assembly frame
 bodies = build_instances()         # placed bodies with names and part keys
 member = profile_4080(750)         # any length, local frame
 ```
@@ -308,8 +371,8 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 
 | File | What it is |
 |---|---|
-| `exports/sim-rig.step` | Complete 91-solid rig assembly |
-| `exports/parts/<part-key>.step` | One STEP per unique part (24 files) |
+| `exports/sim-rig.step` | Complete 85-solid rig assembly |
+| `exports/parts/<part-key>.step` | One STEP per unique part (22 files) |
 | `exports/metrics.json` | Volume, area, bounding box and solid count for the assembly and each part |
 | `exports/bom.json` | Bill of materials with quantities and materials |
 | `docs/index.html` | Self-contained interactive 3D viewer (GitHub Pages artifact) |
@@ -326,11 +389,17 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
 | `src/sim_rig/model.py` | Placement of all 85 bodies + BOM |
-| `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `be5ce5f`) used by the viewer generator |
+| `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `2b93f1d`) used by the viewer generator for the 30 motion-grouped platform nodes |
 | `src/lg_27gp83b/` | Vendored first-party LG UltraGear 27GP83B-B panel-head reference CAD package (`../lg-27gp83b` @ `e5a15c3`) used by the viewer generator for the three-monitor array and fourth top monitor |
+| `src/rsl_10s_mkii/` | Vendored first-party RSL Speedwoofer 10S MKII reference CAD package (`../rsl-speedwoofer-10s-mkii` @ `ca50469`) used for the front-right floor subwoofer |
+| `src/sim_rig_sidecar/` | Vendored first-party Sim-Rig-Sidecar package (`../sim-rig-sidecar` @ `1d6396b`) used for the 7 static sidecar nodes |
+| `src/fractal_torrent/` | Vendored first-party Fractal Design Torrent package (`../fractal-torrent` @ `39f40fe`) used by the sidecar's footless Torrent TG |
+| `src/sim_rig/seat.py` | Seat rails, corner brackets, forward U pull handle and seat sliders ported from `tk-racing-pro` @ `03fd3ae` |
+| `src/sim_rig/sidecar.py` | World placement of the sidecar on the Z -300 room floor |
+| `tools/motion.js` | 6-DOF + actuator-spacing motion driver adapted from `rs-ultimate` @ `2b93f1d` to the sim-rig frame |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
-| `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |
+| `viewer.json` | Shared hardware-viewer manifest (44 controls, 56 layers, 15 presets, 8 motion sliders, explode) |
 | `models/sim-rig.glb` | GLB asset for the viewer |
 | `tests/` | Profile, plate, superstructure, assembly, reference and viewer tests |
 | `reference/fusion-v1.0/Sim Rig.step` | Untouched Fusion 360 capture of the baseline (verification fixture only) |
