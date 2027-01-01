@@ -7,7 +7,13 @@ import math
 import pytest
 
 from lg_27gp83b import SPEC
-from sim_rig.model import monitor_array_layout
+from lg_27gp83b.body import build_head_instances as build_monitor_instances
+from sim_rig.model import (
+    _placed,
+    monitor_array_layout,
+    monitor_convergence_point,
+    top_monitor_placement,
+)
 from sim_rig.params import VARIANTS
 
 
@@ -134,3 +140,66 @@ def test_arm_and_clamp_plate_solution() -> None:
     # symmetry about the rig centreline X=290
     assert layout.side_pivots["left"][0] + layout.side_pivots["right"][0] == pytest.approx(580.0)
     assert layout.placements["left"].plate_center[0] + layout.placements["right"].plate_center[0] == pytest.approx(580.0)
+
+
+def test_lower_monitor_normals_converge_at_driver_head_point() -> None:
+    params = VARIANTS["standard"]
+    layout = monitor_array_layout(params)
+    conv = monitor_convergence_point(params)
+    # The 45 deg side monitors' screen-centre normals meet the centre normal
+    # 741.4 mm ahead of the centre screen plane at the centre height.
+    assert conv == pytest.approx((290.0, -97.904985, 1060.0), abs=1e-5)
+    for name in ("centre", "left", "right"):
+        place = layout.placements[name]
+        n = (place.normal[0], place.normal[1], 0.0)
+        t = _dot(tuple(conv[i] - place.monitor_origin[i] for i in range(3)), n)
+        assert t > 0.0
+        hit = _add(place.monitor_origin, n, t)
+        assert hit == pytest.approx(conv, abs=1e-6)
+
+
+def test_fourth_monitor_stacked_above_centre_and_pitched_at_convergence() -> None:
+    params = VARIANTS["standard"]
+    layout = monitor_array_layout(params)
+    conv = monitor_convergence_point(params)
+    top = top_monitor_placement(params)
+    arr = params.monitors
+    half_h = arr.monitor_height_mm / 2.0
+
+    # Vertically stacked over the centre monitor with a 10 mm gap at its lowest edge.
+    centre = layout.placements["centre"]
+    assert top.origin[0] == pytest.approx(centre.monitor_origin[0])
+    assert top.origin[1] == pytest.approx(centre.monitor_origin[1])
+    bottom_edge_centre = _add(top.origin, top.frame[1], -half_h)
+    centre_top_z = layout.z_mid_mm + half_h
+    assert bottom_edge_centre[2] == pytest.approx(centre_top_z + arr.top_monitor_gap_mm, abs=1e-6)
+    assert centre_top_z == pytest.approx(1242.4)
+    assert bottom_edge_centre[2] == pytest.approx(1252.4)
+    assert top.convergence_point == pytest.approx(conv)
+    assert top.pitch_down_deg == pytest.approx(25.69667, abs=1e-4)
+    assert top.normal == pytest.approx((0.0, -0.9011022, -0.4336067), abs=1e-6)
+
+    # Screen-centre normal ray passes through the lower array's convergence point.
+    t = (conv[1] - top.origin[1]) / top.normal[1]
+    assert t > 0.0
+    assert _add(top.origin, top.normal, t) == pytest.approx(conv, abs=1e-6)
+
+    # Frame is right-handed orthonormal and local Z (back) is opposite the screen normal.
+    ex, ey, ez = top.frame
+    for vec in (ex, ey, ez):
+        assert _dot(vec, vec) == pytest.approx(1.0)
+    assert _dot(ex, ey) == pytest.approx(0.0)
+    assert _dot(ex, ez) == pytest.approx(0.0)
+    assert _dot(ey, ez) == pytest.approx(0.0)
+    assert ez == pytest.approx(tuple(-v for v in top.normal))
+
+    # Placed LG 27GP83B-B bodies: above the centre monitor, lowest point at 1252.4,
+    # X still -17.1..597.1, overall Y 564.41..766.60 and Z up to 1598.91.
+    placed = [_placed(inst.body, top.origin, *top.frame) for inst in build_monitor_instances(SPEC)]
+    boxes = [body.bounding_box() for body in placed]
+    assert min(b.min.X for b in boxes) == pytest.approx(-17.1, abs=1e-3)
+    assert max(b.max.X for b in boxes) == pytest.approx(597.1, abs=1e-3)
+    assert min(b.min.Y for b in boxes) == pytest.approx(564.4101, abs=1e-3)
+    assert max(b.max.Y for b in boxes) == pytest.approx(766.5996, abs=1e-3)
+    assert min(b.min.Z for b in boxes) == pytest.approx(1252.4, abs=1e-3)
+    assert max(b.max.Z for b in boxes) == pytest.approx(1598.9053, abs=1e-3)

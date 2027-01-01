@@ -456,6 +456,67 @@ def monitor_array_layout(params: RigParams) -> MonitorArrayLayout:
     )
 
 
+@dataclass(frozen=True)
+class TopMonitorPlacement:
+    """Fourth monitor stacked above the centre monitor, aimed at the convergence point."""
+
+    origin: tuple[float, float, float]  # front-plane centre (local z = 0)
+    frame: tuple[tuple[float, float, float], ...]
+    normal: tuple[float, float, float]  # screen normal (toward driver, pitched down)
+    pitch_down_deg: float
+    convergence_point: tuple[float, float, float]
+
+
+def monitor_convergence_point(params: RigParams) -> tuple[float, float, float]:
+    """Point where the centre and side monitor screen-centre normals meet."""
+    layout = monitor_array_layout(params)
+    centre = layout.placements["centre"]
+    left = layout.placements["left"]
+    nx, ny = left.normal
+    t = (centre.monitor_origin[0] - left.monitor_origin[0]) / nx
+    return (
+        centre.monitor_origin[0],
+        left.monitor_origin[1] + ny * t,
+        layout.z_mid_mm,
+    )
+
+
+def top_monitor_placement(params: RigParams) -> TopMonitorPlacement:
+    """Place the 4th LG 27GP83B-B above the centre monitor, aimed at the seat.
+
+    The top monitor keeps the centre monitor's X centring and front-plane Y
+    (vertical stack), with its screen plane's lowest edge
+    ``top_monitor_gap_mm`` above the centre monitor top.  It is pitched about
+    X so its screen-centre normal passes through the convergence point of the
+    three lower monitors (the driver's head, ideally).  Only the screen
+    placement is solved; no bracket or mount is modelled yet.
+    """
+    arr = params.monitors
+    layout = monitor_array_layout(params)
+    centre_origin = layout.placements["centre"].monitor_origin
+    conv = monitor_convergence_point(params)
+    bottom_target_z = layout.z_mid_mm + arr.monitor_height_mm / 2.0 + arr.top_monitor_gap_mm
+    py = centre_origin[1]
+    theta = math.radians(25.0)
+    pz = bottom_target_z
+    for _ in range(50):
+        pz = bottom_target_z + (arr.monitor_height_mm / 2.0) * math.cos(theta)
+        theta = math.atan2(pz - conv[2], py - conv[1])
+    origin = (centre_origin[0], py, pz)
+    c, s = math.cos(theta), math.sin(theta)
+    # Screen normal d = (0, -c, -s); local Z (back) = -d = (0, c, s);
+    # local X stays (-1, 0, 0); local Y = Z x X = (0, -s, c).
+    normal = (0.0, -c, -s)
+    frame = ((-1.0, 0.0, 0.0), (0.0, -s, c), (0.0, c, s))
+    return TopMonitorPlacement(
+        origin=origin,
+        frame=frame,
+        normal=normal,
+        pitch_down_deg=math.degrees(theta),
+        convergence_point=conv,
+    )
+
+
 def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
     """Mount donor monitor uprights, the v0.4.5 head and the monitor array layout."""
     mon: MonitorStandParams = params.monitor_stand

@@ -28,6 +28,9 @@ EXPECTED_NODES = {
     "monitor_shells",
     "monitor_screens",
     "monitor_accents",
+    "top_monitor_shells",
+    "top_monitor_screens",
+    "top_monitor_accents",
     "subwoofer",
 }
 
@@ -49,18 +52,33 @@ def test_manifest_covers_nodes() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     assert manifest["schema"] == "fortney.hardware-viewer/v1"
     controls = {c["id"]: c for c in manifest["controls"]}
-    for node in EXPECTED_NODES:
-        assert f"show_{node}" in controls
     layers = manifest["layers"]
-    assert len(layers) == len(EXPECTED_NODES)
     seen = set()
+    gates = set()
     for layer in layers:
-        node = layer["node"]
-        assert node in EXPECTED_NODES
+        nodes = layer.get("nodes") or [layer["node"]]
+        assert nodes
+        assert set(nodes) <= EXPECTED_NODES
         assert layer["glb"] == "models/sim-rig.glb"
-        assert layer["when"][f"show_{node}"] is True
-        seen.add(node)
+        true_gates = [cid for cid, expected in layer["when"].items() if expected is True]
+        assert len(true_gates) == 1, f"layer {layer['id']} must be gated by exactly one enabled control"
+        gate = true_gates[0]
+        assert gate in controls
+        assert gate not in gates, f"control {gate} gates more than one layer"
+        gates.add(gate)
+        assert not (set(nodes) & seen), f"layer {layer['id']} duplicates nodes"
+        seen.update(nodes)
     assert seen == EXPECTED_NODES
+    assert gates == set(controls)
+    # The fourth monitor is a single control-backed layer covering three material nodes.
+    assert controls["show_top_monitor"]["type"] == "checkbox"
+    top_layer = next(layer for layer in layers if layer["id"] == "top_monitor")
+    assert top_layer["nodes"] == [
+        "top_monitor_shells",
+        "top_monitor_screens",
+        "top_monitor_accents",
+    ]
+    assert top_layer["when"] == {"show_top_monitor": True}
 
 
 def test_presets_are_valid_control_values() -> None:
@@ -70,6 +88,8 @@ def test_presets_are_valid_control_values() -> None:
     for preset in manifest["presets"]:
         assert "show_rs_vertical_actuators" in preset["controls"]
         assert "show_rs_bottom_assembly" in preset["controls"]
+        assert "show_top_monitor" in preset["controls"]
+        assert set(preset["controls"]) == set(controls)
         for cid, value in preset["controls"].items():
             control = controls[cid]
             if control["type"] == "select":

@@ -298,7 +298,7 @@ PLEXI_PANEL = PlexiPanelParams()
 
 @dataclass(frozen=True)
 class MonitorArrayParams:
-    """Three LG 27GP83B-B monitors on the triple monitor stand (Fortney mod).
+    """LG 27GP83B-B monitors on the triple monitor stand plus an optional top screen.
 
     Between each VESA plate and the aluminium extrusion there is a 2 in
     (50.8 mm) mount stack which is not drawn - only the resulting space is
@@ -306,6 +306,9 @@ class MonitorArrayParams:
     from the driver-facing face of its VESA plate so the cables can come out.
     The side monitors yaw out from the centre monitor and are positioned so
     their front inner corners just meet the centre monitor's front corners.
+    A fourth monitor is stacked ``top_monitor_gap_mm`` above the centre one
+    and pitched down so its screen normal passes through the point where the
+    three lower monitors' normals converge (mounting not modeled yet).
     """
 
     monitor_width_mm: float = 614.2
@@ -315,6 +318,7 @@ class MonitorArrayParams:
     spacer_mm: float = 10.0  # spacer between VESA plate face and monitor back
     side_yaw_deg: float = 45.0  # side monitor angle from the centre monitor
     side_contact_gap_mm: float = 0.0  # extra gap between touching front edges
+    top_monitor_gap_mm: float = 10.0  # 4th monitor bottom edge above centre top edge
 
 
 MONITORS = MonitorArrayParams()

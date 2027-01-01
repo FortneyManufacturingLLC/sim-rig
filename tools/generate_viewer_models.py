@@ -15,11 +15,15 @@ superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates`
 ``upper_front_crossmember``, ``front_uprights``, ``second_deck``,
 ``monitor_setup``, ``plexi_panels``, ``upright_rear``, the eRacing-Lab
 RS ULTIMATE Gen 2 motion kit underneath (``rs_bottom_assembly`` and
-``rs_vertical_actuators``) and three LG 27GP83B-B monitors on the stand arms
-(``monitor_shells``, ``monitor_screens``, ``monitor_accents``).  The Fortney
+``rs_vertical_actuators``), three LG 27GP83B-B monitors on the stand arms
+(``monitor_shells``, ``monitor_screens``, ``monitor_accents``), a fourth
+monitor stacked above the centre one and pitched at the lower-array convergence
+point (``top_monitor_shells``, ``top_monitor_screens``, ``top_monitor_accents``),
+and the RSL Speedwoofer 10S MKII on the floor (``subwoofer``).  The Fortney
 additions are coloured orange/gold, the donor monitor stand blue, the
 plexiglass panels cyan, the rear uprights orange, the RS kit dark anodised /
-dark red and the monitors black plastic / glass / red accents.
+dark red, the monitors black plastic / glass / red accents and the subwoofer
+black.
 """
 from __future__ import annotations
 
@@ -45,7 +49,7 @@ from pygltflib import (
     Scene,
 )
 
-from sim_rig.model import _placed, build_instances, monitor_array_layout
+from sim_rig.model import _placed, build_instances, monitor_array_layout, top_monitor_placement
 from sim_rig.params import VARIANTS
 from sim_rig.subwoofer import subwoofer_parts
 from rs_ultimate.attach import (
@@ -77,6 +81,9 @@ NODE_ORDER = (
     "monitor_shells",
     "monitor_screens",
     "monitor_accents",
+    "top_monitor_shells",
+    "top_monitor_screens",
+    "top_monitor_accents",
     "subwoofer",
 )
 
@@ -131,6 +138,9 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "monitor_shells": ("lg27gp83b_shell_black_plastic", (0.040, 0.042, 0.048), 0.10, 0.52),
     "monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
     "monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
+    "top_monitor_shells": ("lg27gp83b_shell_black_plastic", (0.040, 0.042, 0.048), 0.10, 0.52),
+    "top_monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
+    "top_monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
     "subwoofer": ("rsl_10s_mkii_black", (0.040, 0.040, 0.044), 0.08, 0.55),
 }
 
@@ -170,7 +180,25 @@ def _node_shapes():
             else:
                 monitor_nodes["monitor_accents"].append(body)
     out.update(monitor_nodes)
-    # RSL Speedwoofer 10S MKII on the floor front-left of the motion platform.
+    # Fourth LG 27GP83B-B stacked 10 mm above the centre monitor, pitched down
+    # 25.7 deg so its screen normal passes through the lower array's convergence
+    # point. Viewer-only; no mount/bracket is modeled yet.
+    top_place = top_monitor_placement(VARIANTS["standard"])
+    top_nodes: dict[str, list] = {
+        "top_monitor_shells": [],
+        "top_monitor_screens": [],
+        "top_monitor_accents": [],
+    }
+    for inst in build_monitor_instances(MONITOR_SPEC):
+        body = _placed(inst.body, top_place.origin, *top_place.frame)
+        if inst.group == "shell":
+            top_nodes["top_monitor_shells"].append(body)
+        elif inst.group == "screen":
+            top_nodes["top_monitor_screens"].append(body)
+        else:
+            top_nodes["top_monitor_accents"].append(body)
+    out.update(top_nodes)
+    # RSL Speedwoofer 10S MKII on the floor front-right of the motion platform.
     out["subwoofer"] = subwoofer_parts(VARIANTS["standard"])
     return out
 

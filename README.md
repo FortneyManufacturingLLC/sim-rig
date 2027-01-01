@@ -44,7 +44,7 @@ deck, blue is the donor triple monitor stand, cyan is the 3 mm plexiglass cable-
 enclosure, and dark nodes are the baseline chassis and carried-over Pro Rig superstructure.
 Underneath are two dark-anodised / dark-red eRacing-Lab **RS ULTIMATE Gen 2** nodes:
 **4 vertical actuators** (`rs_vertical_actuators`) and **RS ULTIMATE bottom assembly**
-(`rs_bottom_assembly`). The RS kit is viewer-only geometry (not included in the 91-solid CAD
+(`rs_bottom_assembly`). The RS kit is viewer-only geometry (not included in the 85-solid CAD
 assembly, BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at
 `be5ce5f` into `src/rs_ultimate/` and placed in the rig frame by
 `rs_ultimate.attach.rs_nodes_in_tk_frame()` (offset `(290, 725, -220)`).
@@ -59,6 +59,12 @@ sits **10 mm** off the plate face on spacers for cables, and the side arms / cla
 VESA plates are repositioned to **45 deg** so the side monitors' front inner corners just
 touch the centre monitor. The monitor model is vendored from the sibling `../lg-27gp83b`
 repo at `e5a15c3` into `src/lg_27gp83b/`.
+A **fourth LG 27GP83B-B** (`top_monitor_shells`, `top_monitor_screens`,
+`top_monitor_accents`, viewer-only, no mount modeled yet) is stacked **10 mm** above the
+centre monitor and pitched **25.7 deg down** so its screen-centre normal passes through
+the lower array's convergence point at **(290, -97.9, 1060) mm**. Its screen plane spans
+X -17.1..597.1, Y 564.41..766.60, Z 1252.4..1598.91; its lowest point is 1252.4 mm, above
+the 1242.4 mm top of the lower three-monitor array.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the floor
 just right of the motion platform, front flush with the platform front edge (Y = 1420) and
@@ -67,7 +73,7 @@ driver is aimed 45 deg diagonally back toward the seat (-X/-Y); the rear port/am
 outboard/forward into open room. It is viewer-only geometry vendored from the sibling
 `../rsl-speedwoofer-10s-mkii` repo at `ca50469` into `src/rsl_10s_mkii/`.
 Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand + monitors**,
-**Monitors on stand (45 deg)**, **Second pedal deck only**, **Existing Pro Rig**,
+**Monitors on stand (45 deg) + top monitor**, **Second pedal deck only**, **Existing Pro Rig**,
 **Base only**, **Rebuild on RS ULTIMATE Gen 2**, **Subwoofer + motion platform**.
 
 Regenerate the viewer after geometry changes:
@@ -81,7 +87,9 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 The rig is now **85 solids / 22 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
 (X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **33,047,170.98 mm cubed**
-(viewer with the three monitors reaches Z 1242.4 mm). The shared uprights replace the
+(viewer with the three-monitor lower array reaches Z 1242.4 mm, the fourth top monitor
+reaches Z 1598.91 mm, and the subwoofer reaches down to Z -220 mm; the full viewer scene
+envelope is 1989.5 x 1530 x 1818.9 mm). The shared uprights replace the
 old 4080 x 760 wheel uprights and the separate 4080 x 1210 monitor uprights; the four
 vertical plexi sheets that used to fill the gap between them are no longer needed.
 The width is set by the side arm outboard ends after the arm/pivot repositioning for the
@@ -90,7 +98,9 @@ clamp plates, 1250 mm middle beam); no newer monitor-mount changes exist upstrea
 against `tk-racing-pro` HEAD `c5e6fcd`). The eRacing-Lab RS ULTIMATE Gen 2 platform from
 `tk-racing-pro` is propagated here as viewer-only nodes (`rs_bottom_assembly` +
 `rs_vertical_actuators`) via vendored `src/rs_ultimate/` @ `be5ce5f`. Three LG 27GP83B-B
-monitors are mounted on the stand in the viewer via vendored `src/lg_27gp83b/` @ `e5a15c3`.
+monitors plus the fourth top monitor are modeled in the viewer via vendored
+`src/lg_27gp83b/` @ `e5a15c3`; the top monitor placement is solved but its mount is not
+modeled yet.
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -179,6 +189,15 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   corners at (-17.1, 643.5) / (597.1, 643.5). Each VESA plate is held 2 in (50.8 mm) off
   its aluminium extrusion (mount stack left as empty space) and each monitor back sits
   10 mm off the plate face on cable spacers.
+- **Fourth monitor (viewer-only, placement only)** - a fourth LG 27GP83B-B is stacked
+  above the centre monitor with its lowest screen edge 10 mm above the centre monitor's
+  top edge (Z 1252.4 vs 1242.4 mm), centred on X = 290 and the centre screen plane
+  Y = 643.5. It is pitched 25.7 deg down so its screen-centre normal passes through the
+  point where the three lower monitor normals converge, (290, -97.9, 1060) mm. Its body
+  occupies X -17.1..597.1, Y 564.41..766.60, Z 1252.4..1598.91 mm. Only the monitor
+  placement is modeled; there is no bracket, arm or VESA mount for it yet. Viewer nodes
+  `top_monitor_shells` / `top_monitor_screens` / `top_monitor_accents`, toggled together
+  by `show_top_monitor`.
 - **Plexiglass cable-run enclosure (new)** - 24 sheets of 3 mm clear plexiglass for the
   40 mm beam-gap cavity (the four old vertical between-upright sheets are removed because
   the upright pairs are merged):
@@ -298,9 +317,9 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/profile_sections.py` | Measured 2-D cross-sections of the vendor profiles |
 | `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
-| `src/sim_rig/model.py` | Placement of all 91 bodies + BOM |
+| `src/sim_rig/model.py` | Placement of all 85 bodies + BOM |
 | `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `be5ce5f`) used by the viewer generator |
-| `src/lg_27gp83b/` | Vendored first-party LG UltraGear 27GP83B-B panel-head reference CAD package (`../lg-27gp83b` @ `e5a15c3`) used by the viewer generator for the three monitors |
+| `src/lg_27gp83b/` | Vendored first-party LG UltraGear 27GP83B-B panel-head reference CAD package (`../lg-27gp83b` @ `e5a15c3`) used by the viewer generator for the three-monitor array and fourth top monitor |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |
