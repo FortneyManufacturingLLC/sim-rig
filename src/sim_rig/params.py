@@ -310,6 +310,13 @@ MONITORS = MonitorArrayParams()
 #: Room floor in the rig frame = current RS ULTIMATE platform underside
 #: (rs-ultimate @ 2b93f1d mounts the rig base underside at RS Z 300).
 FLOOR_Z_MM: float = -300.0
+#: RS model origin in the rig frame: X centre 290, Z -300 floor; Y 550 = upstream
+#: 725 minus 175 mm, sliding the whole rig forward so the rear vertical
+#: actuators (RS local y -510) sit at rig Y 40, the centre of the rear 4080
+#: uprights (Y 0..80).  Front vertical actuators default at rig Y 1060.
+RS_MOUNT_OFFSET_MM: tuple[float, float, float] = (290.0, 550.0, -300.0)
+RS_REAR_ACTUATOR_Y_MM: float = 40.0
+RS_FRONT_ACTUATOR_Y_DEFAULT_MM: float = 1060.0
 
 
 @dataclass(frozen=True)

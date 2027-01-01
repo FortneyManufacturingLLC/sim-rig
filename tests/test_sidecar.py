@@ -18,14 +18,12 @@ def test_sidecar_floor_and_swept_clearance() -> None:
     spec = SIDECAR_SPEC
     assert spec.rig_floor_z_mm == FLOOR_Z_MM
     assert spec.rig_front_y_mm == 1450.0  # kept flush with the pulled-back rig front
-    assert SIDECAR_SWEPT_LEFT_X_MM == -328.0  # recomputed sweep -327.82, rounded up
-    assert spec.world_origin_mm == pytest.approx((-950.6, 68.24, -300.0))
-    # right face X -338.0, swept rig left reach -328.0 -> 10 mm design clearance
-    assert spec.world_right_face_x_mm == pytest.approx(-338.0)
-    assert spec.rig_swept_left_x_mm == pytest.approx(-328.0)
+    assert SIDECAR_SWEPT_LEFT_X_MM == -362.5  # shifted-mount sweep -362.41, rounded up
+    assert spec.world_origin_mm == pytest.approx((-985.1, 68.24, -300.0))
+    # right face X -372.5, swept rig left reach -362.5 -> 10 mm design clearance
+    assert spec.world_right_face_x_mm == pytest.approx(-372.5)
+    assert spec.rig_swept_left_x_mm == pytest.approx(-362.5)
     assert spec.rig_swept_left_x_mm - spec.world_right_face_x_mm == pytest.approx(10.0)
-    # the original sidecar package placement was 2.5 mm closer to the rig
-    assert spec.world_right_face_x_mm == pytest.approx(-335.5 - 2.5)
 
 
 def test_sidecar_nodes_and_envelopes(nodes) -> None:
@@ -48,7 +46,7 @@ def test_sidecar_nodes_and_envelopes(nodes) -> None:
     xs = [v for b in all_boxes for v in (b.min.X, b.max.X)]
     ys = [v for b in all_boxes for v in (b.min.Y, b.max.Y)]
     zs = [v for b in all_boxes for v in (b.min.Z, b.max.Z)]
-    assert (min(xs), max(xs)) == pytest.approx((-953.6, -338.0), abs=0.1)
+    assert (min(xs), max(xs)) == pytest.approx((-988.1, -372.5), abs=0.1)
     assert (min(ys), max(ys)) == pytest.approx((65.065, 1453.0), abs=0.1)
     assert (min(zs), max(zs)) == pytest.approx((-300.0, 385.8), abs=0.1)
     # 24 in frame envelope (2.5 mm left of the package design, pulled 80 mm back
@@ -58,5 +56,5 @@ def test_sidecar_nodes_and_envelopes(nodes) -> None:
     fy = [v for b in frame_boxes for v in (b.min.Y, b.max.Y)]
     fz = [v for b in frame_boxes for v in (b.min.Z, b.max.Z)]
     assert (min(fx), max(fx), min(fy), max(fy), min(fz), max(fz)) == pytest.approx(
-        (-950.6, -341.0, 68.24, 1450.0, -300.0, 385.8), abs=0.1
+        (-985.1, -375.5, 68.24, 1450.0, -300.0, 385.8), abs=0.1
     )

@@ -6,12 +6,13 @@
  *
  * Vendored from rs-ultimate @ 2b93f1d (tools/motion.js).  The sim-rig GLB bakes every
  * RS node and every rig node in the sim-rig frame, where the RS model origin sits at
- * RS_ORIGIN_MM = (290, 725, -300) (rs_ultimate.attach.TK_RACING_PRO_OFFSET_MM).  matrix()
- * therefore conjugates each RS model-space transform by that offset before converting to
- * glTF space; the rig, seats and monitors use the "rig" group and sidecar/subwoofer stay
- * static.
+ * RS_ORIGIN_MM = (290, 550, -300): the rig has been slid 175 mm forward in the motion
+ * setup (vs the upstream 725 centre) so the rear vertical actuators sit at Y 40, the
+ * centre of the rear 4080 uprights (Y 0..80).  matrix() therefore conjugates each RS
+ * model-space transform by that offset before converting to glTF space; the rig, seats,
+ * V3I pedals and monitors use the "rig" group and sidecar/subwoofer stay static.
  *
- * Slider values (all optional in `values`, missing keys default to 0 / default spacing):
+ * Slider values (all optional in `values`, missing keys default to 0 / default mounts):
  *   Pose (degrees / millimetres, each centred on 0):
  *     heave  mm   + up
  *     pitch  deg  + lean back (rear down, front up)        rotation about X through the actuator feet
@@ -19,12 +20,15 @@
  *     surge  mm   + rearward
  *     sway   mm   + right
  *     yaw    deg  + nose right (clockwise seen from above) rotation about the vertical centre axis
- *   Vertical-actuator spacing (the 4 pucks / slick rings / vertical actuators on the D beams):
- *     spanX  mm   left-right spacing  (default 752, model range 684 .. 826)
- *     spanY  mm   front-rear spacing  (default 1020, model range 1020 .. 1100)
+ *   Vertical-actuator mounts (rear pair stays bolted at the rear uprights, X 290 +/- 376, Y 40):
+ *     spanX  mm   left-right spacing of the FRONT pair (default 752, range 684 .. 826)
+ *     frontY mm   absolute rig Y of the FRONT pair (default 1060, range 1060 .. 1410).
+ *                 Front Y = 40 + 1020 keeps the stock 1020 mm front-rear spacing at the
+ *                 default; the D beams support the front pucks up to about Y 1100 (stock
+ *                 max 1100); 1410 puts the front pair on the front upright centreline.
  *
  * Actuators (all 7 are the same RS unit: cylinder assembly + piston rod with conical foot):
- *   4 vertical actuators at the suspension pucks (+/-spanX/2, +/-spanY/2 mm), 150 mm stroke -> +/-75 mm.
+ *   4 vertical actuators: rear pair fixed at Y 40, front pair at Y = frontY; 150 mm stroke -> +/-75 mm.
  *     Cylinder bodies move with the rig (heave/pitch/roll about the foot plane Z = 200 mm); piston rods
  *     stay seated in the pucks, telescope, and are aligned with the tilted cylinder axis (the foot is
  *     a ball joint in the puck), so there is no kink between rod and body.
@@ -49,17 +53,19 @@
     "verticalStroke": 150, "horizontalStroke": 100, "yawLimitDeg": 10,
     "tlArm": 255, "tlEyeX": 168, "tlAxisZ": 82,
     "surgeEyeY": -520, "surgeAxisZ": 174, "trunnionZ": 450,
-    "spanXDefault": 752, "spanYDefault": 1020,
-    "spanXMin": 684, "spanXMax": 826, "spanYMin": 1020, "spanYMax": 1100,
+    "spanXDefault": 752, "spanXMin": 684, "spanXMax": 826,
+    "frontYDefault": 1060, "frontYMin": 1060, "frontYMax": 1410,
+    "rearY": 40, "pivotY": 550,
     "pitchStep": 0.05, "rollStep": 0.05
   };
 
-  // RS model origin in the sim-rig frame (must match rs_ultimate.attach.TK_RACING_PRO_OFFSET_MM).
-  const RS_ORIGIN_MM = [290, 725, -300];
+  // RS model origin in the sim-rig frame: rig slid 175 mm forward on the platform,
+  // so rear vertical actuators (model y = -510) land at rig Y 40 (rear upright centre).
+  const RS_ORIGIN_MM = [290, 550, -300];
 
   const D2R = Math.PI / 180;
   const IDS = ["heave", "pitch", "roll", "surge", "sway", "yaw"];
-  const SPAN_IDS = ["spanX", "spanY"];
+  const SPAN_IDS = ["spanX", "frontY"];
   const IX = { heave: 0, pitchW: 1, rollW: 2, surge: 3, sway: 4, yawW: 5 };
   const HX = CFG.puckX;            // default half left-right spacing (mm)
   const HY = CFG.puckY;            // default half front-rear spacing (mm)
@@ -106,12 +112,17 @@
     return c;
   }
 
-  /** Vertical-actuator spacing (clamped to the fitted range) and its half-spacings. */
+  /**
+   * Front-pair spacing (clamped) and effective kinematic half-spacings.  The rear pair is
+   * fixed; the effective front-arm length about the RS origin is frontY - pivotY (510 mm
+   * at the default frontY 1060), so pitch limits tighten as the front actuators move out.
+   */
   function spacing(values) {
     const src = values || {};
     const X = clamp(num(src.spanX, CFG.spanXDefault), CFG.spanXMin, CFG.spanXMax);
-    const Y = clamp(num(src.spanY, CFG.spanYDefault), CFG.spanYMin, CFG.spanYMax);
-    return { X: X, Y: Y, hx: X / 2, hy: Y / 2 };
+    const F = clamp(num(src.frontY, CFG.frontYDefault), CFG.frontYMin, CFG.frontYMax);
+    const hy = F - CFG.pivotY;
+    return { X: X, F: F, hx: X / 2, hy: hy, spanY: 2 * hy };
   }
   /** Pure-axis pitch / roll travel (deg) for a spacing, rounded down to the slider step lattice. */
   function poseLimits(sp) {
@@ -136,7 +147,7 @@
       sway: { min: -H_LIM, max: H_LIM },
       yaw: { min: -CFG.yawLimitDeg, max: CFG.yawLimitDeg },
       spanX: { min: CFG.spanXMin, max: CFG.spanXMax },
-      spanY: { min: CFG.spanYMin, max: CFG.spanYMax }
+      frontY: { min: CFG.frontYMin, max: CFG.frontYMax }
     };
   }
 
@@ -242,7 +253,7 @@
   function constrain(values, changedId) {
     const src = values || {};
     const sp = spacing(src);
-    const lim = limits({ spanX: sp.X, spanY: sp.Y });
+    const lim = limits({ spanX: sp.X, frontY: sp.F });
     const next = {
       heave: clamp(num(src.heave, 0), lim.heave.min, lim.heave.max),
       pitch: clamp(num(src.pitch, 0), lim.pitch.min, lim.pitch.max),
@@ -251,14 +262,14 @@
       sway: clamp(num(src.sway, 0), lim.sway.min, lim.sway.max),
       yaw: clamp(num(src.yaw, 0), lim.yaw.min, lim.yaw.max),
       spanX: sp.X,
-      spanY: sp.Y
+      frontY: sp.F
     };
     const w = toW(next);
     const fixed = IDS.indexOf(changedId);  // -1 for spacing changes / programmatic poses
     project(w, fixed);
     const out = fromW(w, sp);
     out.spanX = next.spanX;
-    out.spanY = next.spanY;
+    out.frontY = next.frontY;
     return out;
   }
 
@@ -382,9 +393,14 @@
     const vertical = mul(translation(0, 0, a.heave), aboutPivot(mul(rotX(-a.pitch), rotY(a.roll)), 0, 0, CFG.pivotZ));
     return mul(upperModel(w), vertical);
   }
-  /** Offset of a corner from its default-spacing home (neutral geometry is baked at 752 x 1020 mm). */
+  /**
+   * Offset of a corner from its neutral baked home (spanX 752, frontY 1060).  The rear
+   * pair (sy < 0, rig Y 40) stays bolted to the rear uprights: zero delta.  The front pair
+   * (sy > 0, rig Y 1060) moves left/right with spanX and in Y to the absolute frontY.
+   */
   function cornerDelta(sp, c) {
-    return [c.sx * (sp.hx - HX), c.sy * (sp.hy - HY), 0];
+    if (c.sy < 0) return [0, 0, 0];
+    return [c.sx * (sp.hx - HX), sp.F - CFG.frontYDefault, 0];
   }
   /** Slick ring / suspension puck on the upper layer: neutral geometry at the default corner, moved by spacing then upper motion. */
   function cornerPieceModel(w, sp, c) {
@@ -490,8 +506,8 @@
       "  RR " + signed(v.RR) + "  RL " + signed(v.RL) + ")\n" +
       "TL rear " + signed(s.tlRear) + "  front " + signed(s.tlFront) + " mm  ·  Surge " + signed(s.surge) +
       " mm  (" + H_LIM + " mm limit, max " + hmax.toFixed(1) + ")\n" +
-      "Spacing " + fmtMm(sp.X) + " × " + fmtMm(sp.Y) + " mm (L-R × F-R)  ·  pitch ±" + pl.pitchMax.toFixed(2) +
-      "°  roll ±" + pl.rollMax.toFixed(2) + "°";
+      "Front actuator Y " + fmtMm(sp.F) + " mm (rear fixed Y " + CFG.rearY + ")  ?  X spacing " +
+      fmtMm(sp.X) + " mm  ?  pitch ?" + pl.pitchMax.toFixed(2) + "?  roll ?" + pl.rollMax.toFixed(2) + "?";
   }
 
   const api = {

@@ -204,7 +204,7 @@ def test_motion_config_and_driver_script() -> None:
     assert motion["script"] == "tools/motion.js"
     script = (ROOT / motion["script"]).read_text(encoding="utf-8")
     assert "FORTNEY_VIEWER_MOTION" in script
-    assert "const RS_ORIGIN_MM = [290, 725, -300];" in script
+    assert "const RS_ORIGIN_MM = [290, 550, -300];" in script
     assert "function toRigGltf(m)" in script
     assert [s["id"] for s in motion["sliders"]] == [
         "heave",
@@ -214,17 +214,18 @@ def test_motion_config_and_driver_script() -> None:
         "sway",
         "yaw",
         "spanX",
-        "spanY",
+        "frontY",
     ]
     assert motion["sliders"][6]["default"] == 752.0
-    assert motion["sliders"][7]["default"] == 1020.0
+    assert motion["sliders"][7]["default"] == 1060.0
+    assert motion["sliders"][7]["min"] == 1060.0 and motion["sliders"][7]["max"] == 1410.0
 
 
 def test_presets_are_valid_control_values_and_motion() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     controls = {c["id"]: c for c in manifest["controls"]}
     sliders = {s["id"]: s for s in manifest["motion"]["sliders"]}
-    assert len(manifest["presets"]) == 15
+    assert len(manifest["presets"]) == 16
     assert any("motion" in preset for preset in manifest["presets"])
     for preset in manifest["presets"]:
         assert set(preset["controls"]) == set(controls), f"preset {preset['id']} controls mismatch"
@@ -235,12 +236,15 @@ def test_presets_are_valid_control_values_and_motion() -> None:
             assert sid in sliders, f"preset {preset['id']} uses unknown motion slider {sid}"
             assert sliders[sid]["min"] <= value <= sliders[sid]["max"]
     ids = {p["id"] for p in manifest["presets"]}
-    assert {"rebuild-concept", "sidecar-motion", "v3i-pedals-focus", "motion-lean-back", "motion-heave-up"} <= ids
+    assert {"rebuild-concept", "sidecar-motion", "v3i-pedals-focus", "motion-lean-back", "motion-heave-up", "front-upright"} <= ids
     assert "pedal-deck-focus" not in ids
+    assert not any("spanY" in preset.get("motion", {}) for preset in manifest["presets"])
     default = next(p for p in manifest["presets"] if p["id"] == "rebuild-concept")
     assert all(default["controls"].values())  # everything visible by default
     focus = next(p for p in manifest["presets"] if p["id"] == "v3i-pedals-focus")
     assert focus["controls"]["show_v3i_pedals"] is True
+    front = next(p for p in manifest["presets"] if p["id"] == "front-upright")
+    assert front["motion"] == {"spanX": 752.0, "frontY": 1410.0}
 
 
 def test_built_viewer_pages_exist() -> None:

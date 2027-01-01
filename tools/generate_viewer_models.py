@@ -50,11 +50,10 @@ from pygltflib import (
 )
 
 from sim_rig.model import _placed, build_instances, monitor_array_layout, top_monitor_placement
-from sim_rig.params import VARIANTS
+from sim_rig.params import RS_MOUNT_OFFSET_MM, VARIANTS
 from sim_rig.seat import build_seat_pull_handle, build_seat_rails, build_seat_sliders
 from sim_rig.sidecar import SIDECAR_NODES, sidecar_nodes
 from sim_rig.subwoofer import subwoofer_parts
-from rs_ultimate.attach import TK_RACING_PRO_OFFSET_MM
 from rs_ultimate.model import build_instances as build_rs_instances
 from rs_ultimate.params import RS
 from lg_27gp83b import SPEC as MONITOR_SPEC
@@ -312,10 +311,11 @@ def _node_shapes():
     out.update(top_nodes)
 
     # eRacing-Lab RS ULTIMATE Gen 2 mounted under the rig (vendored rs_ultimate @
-    # 2b93f1d, offset (290, 725, -300)), split exactly like the rs-ultimate viewer.
+    # 2b93f1d) at the sim-rig mount offset (290, 550, -300): rig slid 175 mm
+    # forward so the rear vertical actuators land at Y 40 on the rear uprights.
     for node in RS_NODE_ORDER:
         out[node] = []
-    rs_offset = Location(tuple(float(v) for v in TK_RACING_PRO_OFFSET_MM))
+    rs_offset = Location(tuple(float(v) for v in RS_MOUNT_OFFSET_MM))
     for inst in build_rs_instances(RS, include_electronics=False, validate=True):
         node = _rs_viewer_node(inst)
         if node == "electronics" or node not in out:

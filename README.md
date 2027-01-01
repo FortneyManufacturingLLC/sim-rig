@@ -42,16 +42,22 @@ one toggle per part group, explode slider, motion sliders, presets and click-to-
 Orange nodes are the new Fortney / donor-chassis additions, blue is the donor triple
 monitor stand, cyan is the 3 mm plexiglass cable-run enclosure, and dark nodes are the
 baseline chassis and carried-over Pro Rig superstructure. The former gold overhead second
-pedal deck is removed. Underneath is the eRacing-Lab **RS ULTIMATE Gen 2** 6-DOF motion
-kit, split into **30 motion-grouped viewer nodes** (bottom + upper extrusion frames,
-corner brackets, sliding plates, 4 slick tyres, 4 suspension pucks, Omni Pod, pivot bridge,
-7 two-piece actuators and the upper/lower mounts). It is viewer-only geometry (not in the
-78-solid CAD assembly, BOM or STEP exports), vendored from `../rs-ultimate` @ `2b93f1d`
-into `src/rs_ultimate/` and placed at RS origin `(290, 725, -300)` (rig base underside at
-RS Z 300, room floor Z **-300**). The **6-DOF motion & actuator spacing** panel drives
-`tools/motion.js` (adapted to the sim-rig frame): heave, pitch, roll, surge, sway, yaw and
-the two vertical-actuator spacing sliders move the rig, seat hardware, V3I pedals and all
-monitor nodes; the sidecar and subwoofer stay fixed on the floor.
+pedal deck is removed. Underneath is the eRacing-Lab **RS ULTIMATE Gen 2** 6-DOF motion kit, split into **30
+motion-grouped viewer nodes** (bottom + upper extrusion frames, corner brackets, sliding
+plates, 4 slick tyres, 4 suspension pucks, Omni Pod, pivot bridge, 7 two-piece actuators
+and the upper/lower mounts). It is viewer-only geometry (not in the 78-solid CAD assembly,
+BOM or STEP exports), vendored from `../rs-ultimate` @ `2b93f1d` into `src/rs_ultimate/`
+and mounted at the shifted sim-rig RS origin **`(290, 550, -300)`**: the rig slid **175 mm
+forward** on the motion setup so the rear vertical actuators sit at **Y 40**, centred on
+the rear 4080 uprights (Y 0..80), and stay fixed. The **6-DOF motion & front actuator
+position** panel drives `tools/motion.js` (adapted to the sim-rig frame): heave, pitch,
+roll, surge, sway, yaw, a **Front actuator Y** slider (default **1060**, range
+**1060..1410 mm**; 1410 is the front upright centreline), and front-pair left/right
+spacing `spanX` (684..826). Only the front vertical actuator pair, its pucks, slick rings
+and rods move; the rear pair stays bolted at Y 40. The stock D beams support the front
+pucks only up to about Y 1100, so above that the front pucks/slick rings overhang the D
+beam. Pitch/roll travel follows the front-arm distance. Every rig, seat, V3I pedal and
+monitor node rides with the rig; the sidecar and subwoofer stay fixed on the floor.
 
 The rig also carries the ported `tk-racing-pro` **seat area** (viewer-only, riding with the
 rig): two 4040 x 500 **seat rails** with 12 corner brackets (`seat_rails`), the forward
@@ -62,12 +68,14 @@ A static **Sim-Rig-Sidecar** sits on the floor to the left (`sidecar_frame`, `ra
 `shelf_rails`, `sidecar_plexi`, `slide_rails`, `torrent_body`, `torrent_glass`): a 24.0"
 wide raw-silver 1530 frame (54.4" long x 27.0" tall), two laser-cut rear rack plate
 strips, angle server shelf rails, 3 mm clear plexi, 28.7" PC slide rails and the footless
-Fractal Design Torrent TG at the top. It spans X -953.6..-338.0, Y 65.1..1453.0,
+Fractal Design Torrent TG at the top. It spans X **-988.1..-372.5**, Y 65.1..1453.0,
 Z -300..385.8; it was pulled back 80 mm with the new rig front (frame front Y 1450,
-rack/plexi to Y 1453) and its right face X -338.0 is **10 mm clear** of the rig's swept
-left reach (X -328.0; recomputed -327.82 for the current mount, 0.2 mm margin) at the
-default 752 x 1020 mm actuator spacing. Widening `spanX` beyond 752 mm moves the left
-actuators outward toward the sidecar, so the 10 mm clearance applies at default spacing.
+rack/plexi to Y 1453). With the rig slid forward on the motion setup, the recalculated
+swept left reach at default mounts (front actuator Y 1060, spanX 752) is **-362.41 mm**
+(rounded to -362.5), so the sidecar's right face X **-372.5** leaves **10 mm clearance**
+(shifted 34.5 mm further left than the previous -328.0 setting). Moving `frontY` forward
+or widening `spanX` increases the swept reach, so the 10 mm clearance applies at default
+mounts.
 
 The old wheel and monitor upright pairs are merged into one **shared pair of 4080 x 1210
 uprights** at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount
@@ -106,21 +114,21 @@ uprights (top Z 360) with frame bottom Z 382.5 (22.5 mm gap). Overall bbox X
 `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d`; not in the rig CAD BOM/STEP.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the room floor
-just right of the motion platform, front flush with the platform front edge (Y = 1420) and
-15 mm clear of its right edge (min X = 855), feet on the floor plane Z = **-300** (body
-Z -300..93.7). Its driver is aimed 45 deg diagonally back toward the seat; the rear
+front-right (Y 866.26..1420, min X 855, 15 mm clear of the platform right edge X 840),
+feet on the floor plane Z = **-300** (body Z -300..93.7). With the RS platform shifted
+back to Y -145..1245 its front edge is now 175 mm ahead of the platform front. Its driver is aimed 45 deg diagonally back toward the seat; the rear
 port/amp faces outboard/forward. It is viewer-only geometry vendored from
 `../rsl-speedwoofer-10s-mkii` @ `ca50469` into `src/rsl_10s_mkii/`.
 
-The full viewer scene is **2362.3 x 1848.4 x 1746.5 mm** (X -953.6..1408.74, Y 0..1848.44,
+The full viewer scene is **2396.8 x 1993.4 x 1746.5 mm** (X -988.1..1408.74, Y 0..1848.44,
 Z -300..1446.48) with **71 mesh nodes** (57 in the main GLB + 14 in the V3I pedal GLB).
 Presets: **Rebuild concept - rig + seats + V3I pedals + sidecar + motion**, **Sidecar + rig
 + motion platform**, **Cable-run plexi only**, **Monitor head + lower monitors**, **V3I
 pedals on floor pedal deck**, **Existing Pro Rig + seat area + RS motion**, **Base only**,
 **Rebuild on RS ULTIMATE Gen 2**, **Monitors on stand (45 deg) + top monitor**, **Subwoofer
 + motion platform**, and motion jumps **Pose: full lean back (8.4 deg)**, **Pose: heave up
-(+75 mm)**, **Pose: yaw right (10 deg)**, **Spacing: 826 x 1100 mm (max)** and **Spacing:
-684 x 1020 mm (min)**.
+(+75 mm)**, **Pose: yaw right (10 deg)**, **Front actuator Y 1100 mm (stock D-beam max)**,
+**Front actuator Y 1060 mm (stock min)** and **Front actuator at front upright (Y 1410)**.
 
 Regenerate the viewer after geometry changes:
 
@@ -135,7 +143,7 @@ The rig is now **78 solids / 21 unique parts**, envelope **1741.46 x 1450 x 1210
 (X -580.73..1160.73, Y 0..1450, Z 0..1210), total volume **28,809,271.93 mm cubed**
 (viewer with the lower three-monitor array reaches Z 1103.93 mm, the flipped fourth top
 monitor reaches Z 1446.48 mm, the RS platform / sidecar / subwoofer reach down to Z -300
-mm; the full viewer scene envelope is **2362.3 x 1848.4 x 1746.5 mm**, X -953.6..1408.74,
+mm; the full viewer scene envelope is **2396.8 x 1993.4 x 1746.5 mm**, X -988.1..1408.74,
 Y 0..1848.44). The overhead second pedal deck is removed (M-021); the floor pedal deck slid
 80 mm rearward to Y 1010..1370 and the front uprights came back 80 mm to the chassis front
 at Y 1370..1450, shortened from 760 to 360 mm so they match the rear uprights 4080 x 360
@@ -145,10 +153,13 @@ to the rear face of the shared uprights (beam Y 880..920) and all monitors dropp
 lower monitors' bottom edge is at Z 739.13 = wheel-mount top; the top monitor follows the
 centre monitor's new top front edge (M-023). The eRacing-Lab RS ULTIMATE Gen 2 platform is
 propagated as 30 motion-grouped viewer nodes via vendored `src/rs_ultimate/` @ `2b93f1d`
-(mounted at RS Z 300, floor Z -300) and driven by the 6-DOF + spacing sliders (M-019).
+(mounted at RS Z 300, floor Z -300; rig slid 175 mm forward to RS origin Y 550 so rear
+vertical actuators sit at Y 40 on the rear uprights) and driven by the 6-DOF + front
+actuator position sliders (M-019/M-025).
 Seat hardware is viewer-only (`tk-racing-pro` @ `03fd3ae`, M-018); the Sim-Rig-Sidecar is
 seven static viewer nodes (`sim-rig-sidecar` @ `1d6396b` + `fractal-torrent` @ `39f40fe`,
-M-020), pulled back 80 mm with the rig front; the V3I triple pedal unit is a viewer-only
+M-020), pulled back 80 mm with the rig front and shifted 34.5 mm further left for the
+shifted-mount swept clearance (M-025); the V3I triple pedal unit is a viewer-only
 14-layer GLB (M-024). Rig CAD model/BOM/STEP contain 78 solids / 21 unique parts;
 viewer-only additions do not change them.
 
@@ -269,13 +280,20 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   Y 65..476.5, Z 159.5..182 for the sliders, X 38..542, Y 65..550, Z 159.5..220 with the
   handle). Both nodes ride with the rig in the motion sliders.
 - **RS ULTIMATE Gen 2 motion platform (viewer-only)** - vendored `../rs-ultimate` @
-  `2b93f1d`; 53 mechanical solids (electronics omitted) split into 30 nodes. RS origin is
-  at (290, 725, -300): rig base underside at RS Z 300 and the platform underside = room
-  floor at rig Z -300. Static RS parts are bottom frame, corner brackets, sliding plates
-  and lower mounts; the rest move via `tools/motion.js` (heave +/-75, pitch +/-8.4, roll
-  +/-11.4 at default spacing, surge/sway +/-50, yaw +/-10, spacing 684-826 x 1020-1100 mm).
-  Rig, seat, V3I pedal and monitor nodes use the "rig" group; sidecar and subwoofer stay
-  static.
+  `2b93f1d`; 53 mechanical solids (electronics omitted) split into 30 nodes. Sim-rig RS
+  origin is **(290, 550, -300)** (upstream Y 725 minus 175 mm): the rig slid 175 mm
+  forward, so the rear vertical actuators sit at **X -86 / 666, Y 40** (centre of rear
+  uprights Y 0..80) and the front pair defaults to **Y 1060**. Rear pair is fixed in
+  motion.js; the **Front actuator Y** slider moves only the front pair (with pucks, slick
+  rings and rods) from **1060 to 1410 mm** (1410 = front upright centreline), and `spanX`
+  changes front-pair left/right spacing 684..826 mm (default 752). Stock D beams support
+  the front pucks only up to about Y 1100, so above that they overhang the D beam.
+  Static RS parts are bottom frame, corner brackets, sliding plates and lower mounts; the
+  rest move via `tools/motion.js` (heave +/-75, pitch +/-8.4 down to +/-4.95 at frontY
+  1410, roll +/-11.4 at default span, surge/sway +/-50, yaw +/-10). Rig, seat, V3I pedal
+  and monitor nodes use the "rig" group; sidecar and subwoofer stay static.
+- **RS platform floor note** - with origin Y 550 the RS bottom platform spans rig Y
+  -145..1245 (front no longer flush with the subwoofer at Y 866..1420); floor Z -300.
 - **V3I three-pedal unit (viewer-only)** - `models/ffb-pedal-v3i.glb` (14 nodes, 214,125
   triangles, coarse 5 mm / 1.2 rad tessellation), from the sibling
   `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d` (CC BY-NC-SA 4.0). Root matrix maps
@@ -287,11 +305,12 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   forward to Y 1848.4, clearing the front uprights (top Z 360) by 22.5 mm (frame bottom
   Z 382.5). Rides with the rig; no mounting modeled; not in rig CAD/BOM/STEP.
 - **Sim-Rig-Sidecar (viewer-only, static)** - vendored `../sim-rig-sidecar` @ `1d6396b`
-  and `../fractal-torrent` @ `39f40fe`; 7 nodes. World origin (-950.6, 68.24, -300), pulled
+  and `../fractal-torrent` @ `39f40fe`; 7 nodes. World origin (-985.1, 68.24, -300), pulled
   back 80 mm with the rig front (frame Y 68.24..1450, rack/plexi Y 65.065..1453.0); overall
-  bbox X -953.6..-338.0, Y 65.065..1453.0, Z -300..385.8. Right face X -338.0 leaves
-  10 mm to the recomputed swept left reach X -327.9 at default 752 x 1020 mm actuator
-  spacing. Widening `spanX` moves the left actuators outward toward the sidecar.
+  bbox X -988.1..-372.5, Y 65.065..1453.0, Z -300..385.8. Right face X -372.5 leaves
+  10 mm to the recalculated swept left reach X -362.5 (sweep -362.41) at the default
+  mounts (front actuator Y 1060, spanX 752). Moving frontY forward or widening spanX
+  increases the swept reach toward the sidecar.
 - **Subwoofer (viewer-only)** - RSL Speedwoofer 10S MKII (381 x 441 x 394 mm, grille off),
   front-right on the floor: X 855..1408.74, Y 866.26..1420, Z -300..93.7; front flush with
   the platform front Y 1420, 15 mm right of the platform edge X 840, driver aimed 45 deg
@@ -410,7 +429,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/seat.py` | Seat rails, corner brackets, forward U pull handle and seat sliders ported from `tk-racing-pro` @ `03fd3ae` |
 | `src/sim_rig/sidecar.py` | World placement of the sidecar on the Z -300 floor, pulled back 80 mm with the rig front |
 | `src/sim_rig/pedals.py` | V3I three-pedal placement constants and root-matrix transform |
-| `tools/motion.js` | 6-DOF + actuator-spacing motion driver adapted from `rs-ultimate` @ `2b93f1d` to the sim-rig frame |
+| `tools/motion.js` | 6-DOF + front-actuator position motion driver adapted from `rs-ultimate` @ `2b93f1d` to the shifted sim-rig mount |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (44 controls, 56 layers, 15 presets, 8 motion sliders, explode) |
