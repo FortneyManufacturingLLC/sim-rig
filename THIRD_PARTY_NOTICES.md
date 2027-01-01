@@ -32,7 +32,7 @@ First-party vendored code (not third-party):
   `tk-racing-pro` repository at commit `03fd3ae` (CERN-OHL-S-2.0).
 
 - `models/ffb-pedal-v3i.glb` is a world-positioned copy of the exported model from the sibling
-  `DIY-Sim-Racing-FFB-Pedal-V3I` repository (working tree after commit `d938080c`, which is a
+  `DIY-Sim-Racing-FFB-Pedal-V3I` repository (commit `4f250a1d`, which is a
   FortneyMFG fork of the DIY Sim Racing FFB Pedal V3 design by ChrGri and contributors). It is
   licensed **CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0
   International)**, not CERN-OHL-S; the `ffb_pedal` source package and upstream V3 STEP are

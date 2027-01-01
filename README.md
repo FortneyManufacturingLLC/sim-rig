@@ -98,7 +98,7 @@ A viewer-only **V3I three-pedal unit** (CC BY-NC-SA 4.0) sits above the floor pe
 the 14-layer `models/ffb-pedal-v3i.glb` (`v3i_pedals` layer, rides with the rig): centred
 on X 290, foot-pad fronts flush with the shifted deck front Y 1370, pad bottoms 100 mm
 above the deck top at Z 270; overall X 114.6..465.4, Y 632.7..1370, Z 270..500.4. It is
-from the sibling `DIY-Sim-Racing-FFB-Pedal-V3I` working tree after `d938080c`; not in the
+from the sibling `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d`; not in the
 rig CAD BOM/STEP.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the room floor
@@ -274,7 +274,7 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   static.
 - **V3I three-pedal unit (viewer-only)** - `models/ffb-pedal-v3i.glb` (14 nodes, 214,125
   triangles, coarse 5 mm / 1.2 rad tessellation), from the sibling
-  `DIY-Sim-Racing-FFB-Pedal-V3I` working tree after `d938080c` (CC BY-NC-SA 4.0). Root
+  `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d` (CC BY-NC-SA 4.0). Root
   matrix puts it in the rig frame: X = 290 - model Z, Y = 1161.7304 - model X,
   Z = 427.09 + model Y. World bbox X 114.60..465.40, Y 632.70..1370.00, Z 270.00..500.43:
   centred on the rig, foot-pad fronts flush with the shifted deck front Y 1370, pad bottoms
