@@ -306,9 +306,11 @@ class MonitorArrayParams:
     from the driver-facing face of its VESA plate so the cables can come out.
     The side monitors yaw out from the centre monitor and are positioned so
     their front inner corners just meet the centre monitor's front corners.
-    A fourth monitor is stacked ``top_monitor_gap_mm`` above the centre one
-    and pitched down so its screen normal passes through the point where the
-    three lower monitors' normals converge (mounting not modeled yet).
+    A fourth monitor is flipped upside down in its own plane so its thick
+    chin/bezel sits at the top, stacked with its bottom edge ``top_monitor_gap_mm``
+    above the centre monitor's top edge (0 = flush), and pitched down so its
+    screen normal passes through the point where the three lower monitors'
+    normals converge (mounting not modeled yet).
     """
 
     monitor_width_mm: float = 614.2
@@ -318,7 +320,8 @@ class MonitorArrayParams:
     spacer_mm: float = 10.0  # spacer between VESA plate face and monitor back
     side_yaw_deg: float = 45.0  # side monitor angle from the centre monitor
     side_contact_gap_mm: float = 0.0  # extra gap between touching front edges
-    top_monitor_gap_mm: float = 10.0  # 4th monitor bottom edge above centre top edge
+    top_monitor_gap_mm: float = 0.0  # 4th monitor bottom edge at/flush with centre top edge
+    top_monitor_upside_down: bool = True  # flip in-plane so thick chin/bezel is at the top
 
 
 MONITORS = MonitorArrayParams()

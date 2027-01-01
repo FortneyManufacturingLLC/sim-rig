@@ -30,6 +30,8 @@ def test_monitor_array_parameters() -> None:
     assert arr.mount_gap_mm == pytest.approx(2.0 * 25.4)  # 2 in = 50.8 mm
     assert arr.spacer_mm == 10.0
     assert arr.side_yaw_deg == 45.0
+    assert arr.top_monitor_gap_mm == 0.0  # top monitor bottom edge flush with centre top
+    assert arr.top_monitor_upside_down is True  # thick chin/bezel at the top
     assert (arr.monitor_width_mm, arr.monitor_height_mm, arr.monitor_depth_mm) == (
         pytest.approx((614.2, 364.8, 51.7))
     )
@@ -158,26 +160,37 @@ def test_lower_monitor_normals_converge_at_driver_head_point() -> None:
         assert hit == pytest.approx(conv, abs=1e-6)
 
 
-def test_fourth_monitor_stacked_above_centre_and_pitched_at_convergence() -> None:
+def test_fourth_monitor_upside_down_flush_above_centre_and_pitched_at_convergence() -> None:
     params = VARIANTS["standard"]
     layout = monitor_array_layout(params)
     conv = monitor_convergence_point(params)
     top = top_monitor_placement(params)
     arr = params.monitors
     half_h = arr.monitor_height_mm / 2.0
-
-    # Vertically stacked over the centre monitor with a 10 mm gap at its lowest edge.
     centre = layout.placements["centre"]
+
+    # Vertical stack over the centre monitor; the flipped panel's lowest edge
+    # (local +Y after the 180 deg in-plane flip) is flush with the centre top.
+    assert top.upside_down is True
     assert top.origin[0] == pytest.approx(centre.monitor_origin[0])
     assert top.origin[1] == pytest.approx(centre.monitor_origin[1])
-    bottom_edge_centre = _add(top.origin, top.frame[1], -half_h)
+    bottom_edge_centre = _add(top.origin, top.frame[1], half_h)
     centre_top_z = layout.z_mid_mm + half_h
     assert bottom_edge_centre[2] == pytest.approx(centre_top_z + arr.top_monitor_gap_mm, abs=1e-6)
     assert centre_top_z == pytest.approx(1242.4)
-    assert bottom_edge_centre[2] == pytest.approx(1252.4)
+    assert bottom_edge_centre[2] == pytest.approx(1242.4)
+    assert bottom_edge_centre[1] == pytest.approx(720.9205, abs=1e-3)
     assert top.convergence_point == pytest.approx(conv)
-    assert top.pitch_down_deg == pytest.approx(25.69667, abs=1e-4)
-    assert top.normal == pytest.approx((0.0, -0.9011022, -0.4336067), abs=1e-6)
+    assert top.origin[2] == pytest.approx(1407.5540, abs=1e-3)
+    assert top.pitch_down_deg == pytest.approx(25.11613, abs=1e-4)
+    assert top.normal == pytest.approx((0.0, -0.9054494, -0.4244543), abs=1e-6)
+
+    # 180 deg in-plane flip relative to the unflipped centre monitor frame:
+    # local X reverses (-X -> +X) and local Y points physically down, putting
+    # the thick chin/local -Y side at the top.
+    assert top.frame[0] == pytest.approx((1.0, 0.0, 0.0))
+    assert top.frame[1][2] < 0.0
+    assert centre.monitor_frame[0] == pytest.approx((-1.0, 0.0, 0.0))
 
     # Screen-centre normal ray passes through the lower array's convergence point.
     t = (conv[1] - top.origin[1]) / top.normal[1]
@@ -193,13 +206,26 @@ def test_fourth_monitor_stacked_above_centre_and_pitched_at_convergence() -> Non
     assert _dot(ey, ez) == pytest.approx(0.0)
     assert ez == pytest.approx(tuple(-v for v in top.normal))
 
-    # Placed LG 27GP83B-B bodies: above the centre monitor, lowest point at 1252.4,
-    # X still -17.1..597.1, overall Y 564.41..766.60 and Z up to 1598.91.
-    placed = [_placed(inst.body, top.origin, *top.frame) for inst in build_monitor_instances(SPEC)]
-    boxes = [body.bounding_box() for body in placed]
+    # Placed LG 27GP83B-B bodies: bottom edge at 1242.4, X -17.1..597.1,
+    # Y 566.08..765.20 and Z up to 1590.01.
+    placed = [
+        (inst.group, _placed(inst.body, top.origin, *top.frame))
+        for inst in build_monitor_instances(SPEC)
+    ]
+    boxes = [body.bounding_box() for _, body in placed]
     assert min(b.min.X for b in boxes) == pytest.approx(-17.1, abs=1e-3)
     assert max(b.max.X for b in boxes) == pytest.approx(597.1, abs=1e-3)
-    assert min(b.min.Y for b in boxes) == pytest.approx(564.4101, abs=1e-3)
-    assert max(b.max.Y for b in boxes) == pytest.approx(766.5996, abs=1e-3)
-    assert min(b.min.Z for b in boxes) == pytest.approx(1252.4, abs=1e-3)
-    assert max(b.max.Z for b in boxes) == pytest.approx(1598.9053, abs=1e-3)
+    assert min(b.min.Y for b in boxes) == pytest.approx(566.0795, abs=1e-3)
+    assert max(b.max.Y for b in boxes) == pytest.approx(765.2048, abs=1e-3)
+    assert min(b.min.Z for b in boxes) == pytest.approx(1242.4, abs=1e-3)
+    assert max(b.max.Z for b in boxes) == pytest.approx(1590.0084, abs=1e-3)
+
+    # The active glass sits low in the flipped panel: thin bottom bezel below
+    # the screen, thick 20.35 mm chin above it.
+    screen_box = next(body.bounding_box() for group, body in placed if group == "screen")
+    screen_center_z = (screen_box.min.Z + screen_box.max.Z) / 2.0
+    assert screen_center_z == pytest.approx(1402.1831, abs=1e-2)
+    assert screen_center_z < top.origin[2]
+    assert (screen_box.min.Z - min(b.min.Z for b in boxes)) < (
+        max(b.max.Z for b in boxes) - screen_box.max.Z
+    )

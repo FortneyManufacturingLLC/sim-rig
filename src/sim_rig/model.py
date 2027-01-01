@@ -464,6 +464,7 @@ class TopMonitorPlacement:
     frame: tuple[tuple[float, float, float], ...]
     normal: tuple[float, float, float]  # screen normal (toward driver, pitched down)
     pitch_down_deg: float
+    upside_down: bool  # flipped in-plane so the thick chin/bezel is at the top
     convergence_point: tuple[float, float, float]
 
 
@@ -485,10 +486,12 @@ def top_monitor_placement(params: RigParams) -> TopMonitorPlacement:
     """Place the 4th LG 27GP83B-B above the centre monitor, aimed at the seat.
 
     The top monitor keeps the centre monitor's X centring and front-plane Y
-    (vertical stack), with its screen plane's lowest edge
-    ``top_monitor_gap_mm`` above the centre monitor top.  It is pitched about
-    X so its screen-centre normal passes through the convergence point of the
-    three lower monitors (the driver's head, ideally).  Only the screen
+    (vertical stack), with its physical lowest edge ``top_monitor_gap_mm``
+    above the centre monitor top (0 = flush with the centre top edge).  With
+    ``top_monitor_upside_down`` it is flipped 180 deg in its own plane so the
+    thick chin/bezel (originally at the bottom) sits at the top.  It is pitched
+    about X so its screen-centre normal passes through the convergence point
+    of the three lower monitors (the driver's head, ideally).  Only the screen
     placement is solved; no bracket or mount is modelled yet.
     """
     arr = params.monitors
@@ -504,15 +507,22 @@ def top_monitor_placement(params: RigParams) -> TopMonitorPlacement:
         theta = math.atan2(pz - conv[2], py - conv[1])
     origin = (centre_origin[0], py, pz)
     c, s = math.cos(theta), math.sin(theta)
-    # Screen normal d = (0, -c, -s); local Z (back) = -d = (0, c, s);
-    # local X stays (-1, 0, 0); local Y = Z x X = (0, -s, c).
+    # Screen normal d = (0, -c, -s); local Z (back) = -d = (0, c, s).
+    # Unflipped local frame is X=(-1,0,0), Y=(0,-s,c).  Flipping the panel
+    # upside down in its own plane reverses local X and Y (moving the thick
+    # chin from local -Y to local +Y, hence to the top) while local Z and the
+    # screen normal stay unchanged.
     normal = (0.0, -c, -s)
-    frame = ((-1.0, 0.0, 0.0), (0.0, -s, c), (0.0, c, s))
+    if arr.top_monitor_upside_down:
+        frame = ((1.0, 0.0, 0.0), (0.0, s, -c), (0.0, c, s))
+    else:
+        frame = ((-1.0, 0.0, 0.0), (0.0, -s, c), (0.0, c, s))
     return TopMonitorPlacement(
         origin=origin,
         frame=frame,
         normal=normal,
         pitch_down_deg=math.degrees(theta),
+        upside_down=arr.top_monitor_upside_down,
         convergence_point=conv,
     )
 

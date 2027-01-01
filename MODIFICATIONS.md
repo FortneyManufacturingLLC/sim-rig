@@ -22,10 +22,11 @@ at 45 deg with side monitors touching the centre monitor; 2 in undrawn mount gap
 cable spacers; four vertical plexi sheets removed with the merged uprights. Floor
 pedal-deck position adjustment still TBD. Model: 85 solids, 22 unique parts, envelope
 1741.46 x 1530 x 1210 mm, volume 33,047,170.98 mm3; viewer adds four LG 27GP83B-B
-monitors (three-monitor array plus a fourth stacked above the centre monitor, pitched
-25.7 deg down at the lower array's convergence point, mount not modeled), the front-right
-RSL Speedwoofer 10S MKII and the RS ULTIMATE nodes. Full viewer scene envelope:
-1989.5 x 1530 x 1818.9 mm (Z -220..1598.91 mm).
+monitors (three-monitor array plus a fourth flipped upside down in its own plane so the
+thick chin/bezel is on top, bottom edge flush with the centre monitor top edge at
+Z 1242.4, pitched 25.1 deg down at the lower array's convergence point, mount not
+modeled), the front-right RSL Speedwoofer 10S MKII and the RS ULTIMATE nodes. Full viewer
+scene envelope: 1989.5 x 1530 x 1810.0 mm (Z -220..1590.01 mm).
 
 ## Change register
 
@@ -50,7 +51,7 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-014 | 2026-12-31 | three-monitor array | Vendor LG 27GP83B-B panel-head model (`src/lg_27gp83b/` @ `e5a15c3`) and mount three monitors in the viewer. Centre monitor plate 2 in (50.8 mm) ahead of beam driver face (Y 987.2), monitor back 12 mm ahead of plate centre (10 mm spacer to plate face; cables clear). Side monitors yawed 45 deg; side arms pivoted at shifted clamp corners X -223.64 / 803.64, Y 910; clamp plates + brackets moved inward 216.36 mm; side VESA plate centres solved at (-279.30, 751.39) / (859.30, 751.39), Y 751.39, arm slide t=151.51 from pivot (plate 246.51 from arm inboard end). Side monitor front inner corners meet centre monitor front corners at (-17.1, 923.5) / (597.1, 923.5). CAD envelope now X -580.73..1160.73; monitors are viewer-only nodes `monitor_shells`, `monitor_screens`, `monitor_accents` | Mount the user's three LG 27GP83B-B monitors on the stand with 2 in mount stack space, 10 mm cable spacers and 45 deg touching side monitors | `src/lg_27gp83b/`, `params.py`, `model.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_monitors.py`, `tests/test_superstructure.py`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
 | M-015 | 2026-12-31 | shared wheel/monitor uprights | Replace separate wheel uprights (4080 x 760, Y 800..880) and monitor uprights (4080 x 1210, Y 960..1040) with one shared pair of 4080 x 1210 uprights at X -40..0 / 580..620, Y 800..880, Z 0..1210. Mount v0.4.5 monitor head on their front face above the wheel mount: 4080 x 1250 beam Y 760..800, Z 1020..1100; centre VESA plate Y 705.2..709.2; clamp plates Y 639.17..760; pivots X -223.64 / 803.64, Y 630; arms at 45 deg; side VESA centres (-279.30, 471.39) / (859.30, 471.39). Remove 4 vertical plexi sheets (24 beam panels remain) | Monitors were too far back; user wants them in line with wheel plate and one upright pair serving both wheel and monitor mounts | `params.py`, `model.py`, `tools/generate_viewer_models.py`, `viewer.json`, tests, viewer, exports | done |
 | M-016 | 2026-12-31 | subwoofer placement (viewer) | Vendor RSL Speedwoofer 10S MKII (`src/rsl_10s_mkii/` @ ca50469, grille off) and add viewer-only node `subwoofer`: floor Z -220 (same as RS platform), just right of platform right edge X 840 with 15 mm gap (min X 855), front-most extent flush with platform front Y 1420, footprint X 855..1408.74, Y 866.26..1420, Z -220..173.7; driver aimed 45 deg diagonally back toward seat (normal -X/-Y), port/amp outboard/forward | Move the subwoofer to the front-right floor spot next to the motion platform (left side reserved for the sidecar) | `src/rsl_10s_mkii/`, `src/sim_rig/subwoofer.py`, `params.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_subwoofer.py`, tests, viewer, README | done |
-| M-017 | 2026-12-31 | fourth monitor above centre (viewer) | Add a fourth LG 27GP83B-B stacked 10 mm above the centre monitor's top edge (lowest screen edge Z 1252.4 vs centre top 1242.4), centred on X 290 and centre screen-plane Y 643.5. Pitch it 25.7 deg down so its screen-centre normal passes through the lower three-monitor array's convergence point (290, -97.9, 1060). Placed body bbox X -17.1..597.1, Y 564.41..766.60, Z 1252.4..1598.91; viewer nodes `top_monitor_shells` / `top_monitor_screens` / `top_monitor_accents`, toggled together by `show_top_monitor` (one layer, `nodes` list); scene envelope now 1989.5 x 1530 x 1818.9 mm. No mount/bracket/arm modeled yet; viewer-only, not in CAD BOM/STEP exports | Add the requested fourth monitor for fun and aim it at the same convergence point as the bottom monitors (the driver's head ideal) | `src/sim_rig/params.py`, `src/sim_rig/model.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_monitors.py`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
+| M-017 | 2026-12-31 | fourth monitor above centre (viewer) | Add a fourth LG 27GP83B-B flipped 180 deg in its own plane (`top_monitor_upside_down`) so the thick 20.35 mm chin/bezel is at the top and the thin 8.24 mm bezel at the bottom, with its bottom edge flush with the centre monitor's top edge (`top_monitor_gap_mm = 0`; lowest point Z 1242.4 = centre top 1242.4). Centred on X 290 and centre screen-plane Y 643.5; pitched 25.12 deg down so its screen-centre normal passes through the lower three-monitor array's convergence point (290, -97.9, 1060). Placed body bbox X -17.1..597.1, Y 566.08..765.20, Z 1242.4..1590.01; viewer nodes `top_monitor_shells` / `top_monitor_screens` / `top_monitor_accents`, toggled together by `show_top_monitor` (one layer, `nodes` list); scene envelope now 1989.5 x 1530 x 1810.0 mm. No mount/bracket/arm modeled yet; viewer-only, not in CAD BOM/STEP exports | Add the requested fourth monitor for fun, flipped upside down so the thick bezel is on top, with its bottom edge matching the centre monitor's top edge, aimed at the same convergence point as the bottom monitors (the driver's head ideal) | `src/sim_rig/params.py`, `src/sim_rig/model.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_monitors.py`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes
@@ -63,11 +64,12 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   repositioned for 45 deg side monitors touching the centre monitor at the front corners;
   actual hinge/lock hardware and cable routing are TBD. Monitors are viewer-only geometry
   (not part of the CAD BOM/STEP exports).
-- **Fourth top monitor mounting** - the fourth LG 27GP83B-B is placed 10 mm above the
-  centre monitor and pitched 25.7 deg down at the lower array convergence point
-  (290, -97.9, 1060). Only the panel is modeled; its bracket, arm, VESA plate, pivot and
-  cable routing are TBD. Placement is viewer-only and does not affect the 85-solid CAD
-  assembly/BOM/STEP exports yet.
+- **Fourth top monitor mounting** - the fourth LG 27GP83B-B is flipped upside down in
+  its own plane (thick chin/bezel on top), with its bottom edge flush on the centre
+  monitor's top edge at Z 1242.4, and pitched 25.12 deg down at the lower array
+  convergence point (290, -97.9, 1060). Only the panel is modeled; its bracket, arm,
+  VESA plate, pivot and cable routing are TBD. Placement is viewer-only and does not
+  affect the 85-solid CAD assembly/BOM/STEP exports yet.
 - **Donor chassis availability** - the second TK Racing chassis planned as a parts donor
   may be sold before purchase. All modelled "donor" parts are standard items (40120 /
   4080 / 4040 extrusion, 3 mm plexiglass, 220 mm VESA plates, fasteners) that can be
