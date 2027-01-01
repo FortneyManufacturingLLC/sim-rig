@@ -169,21 +169,24 @@ def test_fourth_monitor_upside_down_flush_above_centre_and_pitched_at_convergenc
     half_h = arr.monitor_height_mm / 2.0
     centre = layout.placements["centre"]
 
-    # Vertical stack over the centre monitor; the flipped panel's lowest edge
-    # (local +Y after the 180 deg in-plane flip) is flush with the centre top.
+    # The flipped panel's physical lowest edge (local +Y after the 180 deg
+    # in-plane flip) is anchored exactly to the centre monitor's top front
+    # edge: same X, same screen-plane Y, same top-edge Z, zero gap.
     assert top.upside_down is True
     assert top.origin[0] == pytest.approx(centre.monitor_origin[0])
-    assert top.origin[1] == pytest.approx(centre.monitor_origin[1])
     bottom_edge_centre = _add(top.origin, top.frame[1], half_h)
     centre_top_z = layout.z_mid_mm + half_h
+    assert bottom_edge_centre[0] == pytest.approx(centre.monitor_origin[0])
+    assert bottom_edge_centre[1] == pytest.approx(centre.monitor_origin[1])
     assert bottom_edge_centre[2] == pytest.approx(centre_top_z + arr.top_monitor_gap_mm, abs=1e-6)
-    assert centre_top_z == pytest.approx(1242.4)
-    assert bottom_edge_centre[2] == pytest.approx(1242.4)
-    assert bottom_edge_centre[1] == pytest.approx(720.9205, abs=1e-3)
+    assert (bottom_edge_centre[1], bottom_edge_centre[2]) == pytest.approx((643.5, 1242.4), abs=1e-6)
+    # The screen-plane centre has moved back with the tilt (no longer Y 643.5)
+    # and the pitch steepens so the normal still passes through the head point.
     assert top.convergence_point == pytest.approx(conv)
-    assert top.origin[2] == pytest.approx(1407.5540, abs=1e-3)
-    assert top.pitch_down_deg == pytest.approx(25.11613, abs=1e-4)
-    assert top.normal == pytest.approx((0.0, -0.9054494, -0.4244543), abs=1e-6)
+    assert top.origin[1] == pytest.approx(558.87415, abs=1e-3)
+    assert top.origin[2] == pytest.approx(1403.9804, abs=1e-3)
+    assert top.pitch_down_deg == pytest.approx(27.64277, abs=1e-4)
+    assert top.normal == pytest.approx((0.0, -0.8858575, -0.4639575), abs=1e-6)
 
     # 180 deg in-plane flip relative to the unflipped centre monitor frame:
     # local X reverses (-X -> +X) and local Y points physically down, putting
@@ -207,7 +210,7 @@ def test_fourth_monitor_upside_down_flush_above_centre_and_pitched_at_convergenc
     assert ez == pytest.approx(tuple(-v for v in top.normal))
 
     # Placed LG 27GP83B-B bodies: bottom edge at 1242.4, X -17.1..597.1,
-    # Y 566.08..765.20 and Z up to 1590.01.
+    # Y 474.25..686.56 and Z up to 1584.95.
     placed = [
         (inst.group, _placed(inst.body, top.origin, *top.frame))
         for inst in build_monitor_instances(SPEC)
@@ -215,16 +218,16 @@ def test_fourth_monitor_upside_down_flush_above_centre_and_pitched_at_convergenc
     boxes = [body.bounding_box() for _, body in placed]
     assert min(b.min.X for b in boxes) == pytest.approx(-17.1, abs=1e-3)
     assert max(b.max.X for b in boxes) == pytest.approx(597.1, abs=1e-3)
-    assert min(b.min.Y for b in boxes) == pytest.approx(566.0795, abs=1e-3)
-    assert max(b.max.Y for b in boxes) == pytest.approx(765.2048, abs=1e-3)
+    assert min(b.min.Y for b in boxes) == pytest.approx(474.2483, abs=1e-3)
+    assert max(b.max.Y for b in boxes) == pytest.approx(686.5578, abs=1e-3)
     assert min(b.min.Z for b in boxes) == pytest.approx(1242.4, abs=1e-3)
-    assert max(b.max.Z for b in boxes) == pytest.approx(1590.0084, abs=1e-3)
+    assert max(b.max.Z for b in boxes) == pytest.approx(1584.9500, abs=1e-3)
 
     # The active glass sits low in the flipped panel: thin bottom bezel below
     # the screen, thick 20.35 mm chin above it.
     screen_box = next(body.bounding_box() for group, body in placed if group == "screen")
     screen_center_z = (screen_box.min.Z + screen_box.max.Z) / 2.0
-    assert screen_center_z == pytest.approx(1402.1831, abs=1e-2)
+    assert screen_center_z == pytest.approx(1398.7392, abs=1e-2)
     assert screen_center_z < top.origin[2]
     assert (screen_box.min.Z - min(b.min.Z for b in boxes)) < (
         max(b.max.Z for b in boxes) - screen_box.max.Z

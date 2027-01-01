@@ -62,11 +62,13 @@ repo at `e5a15c3` into `src/lg_27gp83b/`.
 A **fourth LG 27GP83B-B** (`top_monitor_shells`, `top_monitor_screens`,
 `top_monitor_accents`, viewer-only, no mount modeled yet) is flipped **upside down** in
 its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom) and
-stacked with its **bottom edge flush on the centre monitor's top edge at Z 1242.4 mm**.
-It is pitched **25.1 deg down** so its screen-centre normal passes through the lower
-array's convergence point at **(290, -97.9, 1060) mm**. Its body spans X -17.1..597.1,
-Y 566.08..765.20, Z 1242.4..1590.01; the lowest point sits exactly at the 1242.4 mm top
-of the lower three-monitor array.
+anchored with its **bottom edge on the centre monitor's top front edge** at
+**(290, 643.5, 1242.4) mm**. Its screen-plane centre therefore moves back with the tilt to
+(290, 558.87, 1403.98) mm, and it is pitched **27.6 deg down** so its screen-centre
+normal still passes through the lower array's convergence point at
+**(290, -97.9, 1060) mm**. Its body spans X -17.1..597.1, Y 474.25..686.56,
+Z 1242.4..1584.95; the bottom edge is aligned in both Y and Z with the top front edge of
+the centre monitor.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the floor
 just right of the motion platform, front flush with the platform front edge (Y = 1420) and
@@ -90,8 +92,8 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 The rig is now **85 solids / 22 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
 (X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **33,047,170.98 mm cubed**
 (viewer with the three-monitor lower array reaches Z 1242.4 mm, the flipped fourth top
-monitor reaches Z 1590.01 mm, and the subwoofer reaches down to Z -220 mm; the full viewer
-scene envelope is 1989.5 x 1530 x 1810.0 mm). The shared uprights replace the
+monitor reaches Z 1584.95 mm, and the subwoofer reaches down to Z -220 mm; the full viewer
+scene envelope is 1989.5 x 1530 x 1805.0 mm). The shared uprights replace the
 old 4080 x 760 wheel uprights and the separate 4080 x 1210 monitor uprights; the four
 vertical plexi sheets that used to fill the gap between them are no longer needed.
 The width is set by the side arm outboard ends after the arm/pivot repositioning for the
@@ -194,15 +196,16 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 - **Fourth monitor (viewer-only, placement only)** - a fourth LG 27GP83B-B is flipped
   **upside down in its own plane** so its thick 20.35 mm chin/bezel is at the top and its
   thin 8.24 mm bezel is at the bottom; the active glass therefore sits low in the panel
-  (screen centre Z 1402.18 vs body centre Z 1416.20 mm). It is stacked above the centre
-  monitor with its **bottom edge flush with the centre monitor's top edge** (lowest point
-  Z 1242.4 mm, exactly the centre top edge; `top_monitor_gap_mm = 0`), centred on X = 290
-  and the centre screen-plane Y = 643.5. It is pitched 25.12 deg down so its screen-centre
-  normal passes through the point where the three lower monitor normals converge,
-  (290, -97.9, 1060) mm. Its body occupies X -17.1..597.1, Y 566.08..765.20,
-  Z 1242.4..1590.01 mm. Only the monitor placement is modeled; there is no bracket, arm
-  or VESA mount for it yet. Viewer nodes `top_monitor_shells` / `top_monitor_screens` /
-  `top_monitor_accents`, toggled together by `show_top_monitor`.
+  (screen centre Z 1398.74 vs body centre Z 1413.68 mm). It is stacked above the centre
+  monitor with its **bottom edge on the centre monitor's top front edge** at
+  **(290, 643.5, 1242.4) mm** (`top_monitor_gap_mm = 0`, same screen-plane Y and top-edge
+  Z as the centre monitor). To keep the lowest edge there while tilting, its screen-plane
+  centre moves back with the tilt to (290, 558.87, 1403.98) mm. It is pitched 27.64 deg down
+  so its screen-centre normal still passes through the point where the three lower monitor
+  normals converge, (290, -97.9, 1060) mm. Its body occupies X -17.1..597.1,
+  Y 474.25..686.56, Z 1242.4..1584.95 mm. Only the monitor placement is modeled; there is
+  no bracket, arm or VESA mount for it yet. Viewer nodes `top_monitor_shells` /
+  `top_monitor_screens` / `top_monitor_accents`, toggled together by `show_top_monitor`.
 - **Plexiglass cable-run enclosure (new)** - 24 sheets of 3 mm clear plexiglass for the
   40 mm beam-gap cavity (the four old vertical between-upright sheets are removed because
   the upright pairs are merged):

@@ -485,28 +485,41 @@ def monitor_convergence_point(params: RigParams) -> tuple[float, float, float]:
 def top_monitor_placement(params: RigParams) -> TopMonitorPlacement:
     """Place the 4th LG 27GP83B-B above the centre monitor, aimed at the seat.
 
-    The top monitor keeps the centre monitor's X centring and front-plane Y
-    (vertical stack), with its physical lowest edge ``top_monitor_gap_mm``
-    above the centre monitor top (0 = flush with the centre top edge).  With
+    The top monitor is centred on the centre monitor's X axis and its physical
+    bottom (screen-side) edge is anchored to the centre monitor's **top front
+    edge**: same screen-plane Y, with Z at the centre top edge plus
+    ``top_monitor_gap_mm`` (0 = flush and aligned).  It is pitched back about
+    X, and its screen-plane centre moves back with the tilt so the lowest edge
+    stays on that centre top edge instead of swinging forward.  With
     ``top_monitor_upside_down`` it is flipped 180 deg in its own plane so the
-    thick chin/bezel (originally at the bottom) sits at the top.  It is pitched
-    about X so its screen-centre normal passes through the convergence point
-    of the three lower monitors (the driver's head, ideally).  Only the screen
+    thick chin/bezel (originally at the bottom) sits at the top.  The pitch is
+    solved so its screen-centre normal passes through the convergence point of
+    the three lower monitors (the driver's head, ideally).  Only the screen
     placement is solved; no bracket or mount is modelled yet.
     """
     arr = params.monitors
     layout = monitor_array_layout(params)
     centre_origin = layout.placements["centre"].monitor_origin
     conv = monitor_convergence_point(params)
-    bottom_target_z = layout.z_mid_mm + arr.monitor_height_mm / 2.0 + arr.top_monitor_gap_mm
-    py = centre_origin[1]
+    half_h = arr.monitor_height_mm / 2.0
+    # Physical bottom edge target: centre monitor's top front edge, at the
+    # centre screen-plane Y and top-edge Z (+ optional gap).
+    bottom_y = centre_origin[1]
+    bottom_z = layout.z_mid_mm + half_h + arr.top_monitor_gap_mm
     theta = math.radians(25.0)
-    pz = bottom_target_z
     for _ in range(50):
-        pz = bottom_target_z + (arr.monitor_height_mm / 2.0) * math.cos(theta)
+        s, c = math.sin(theta), math.cos(theta)
+        # Bottom edge = origin + half_h * (0, s, -c) for either in-plane roll,
+        # so origin = bottom target - half_h * (0, s, -c).
+        py = bottom_y - s * half_h
+        pz = bottom_z + c * half_h
         theta = math.atan2(pz - conv[2], py - conv[1])
-    origin = (centre_origin[0], py, pz)
-    c, s = math.cos(theta), math.sin(theta)
+    s, c = math.sin(theta), math.cos(theta)
+    origin = (
+        centre_origin[0],
+        bottom_y - s * half_h,
+        bottom_z + c * half_h,
+    )
     # Screen normal d = (0, -c, -s); local Z (back) = -d = (0, c, s).
     # Unflipped local frame is X=(-1,0,0), Y=(0,-s,c).  Flipping the panel
     # upside down in its own plane reverses local X and Y (moving the thick
