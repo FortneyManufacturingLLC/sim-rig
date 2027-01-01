@@ -322,21 +322,24 @@ MONITORS = MonitorArrayParams()
 
 @dataclass(frozen=True)
 class SubwooferParams:
-    """RSL Speedwoofer 10S MKII on the floor just left of the motion platform.
+    """RSL Speedwoofer 10S MKII on the floor just right of the motion platform.
 
     The cabinet sits at the same floor level as the RS ULTIMATE bottom assembly
-    (rig Z -220), just outboard of the platform's left edge (X -260) with a
+    (rig Z -220), just outboard of the platform's right edge (X 840) with a
     small gap, and its front-most extent flush with the platform's front edge
     (Y 1420).  The driver is aimed diagonally back toward the seat: 45 deg
-    between +X (inward) and -Y (back toward the driver).  Port/amp face
-    outboard/forward into open room.
+    between -X (inward) and -Y (back toward the driver).  Port/amp face
+    outboard/forward into open room.  ``platform_side="left"`` mirrors the
+    layout to the platform's left edge if needed.
     """
 
     floor_z_mm: float = -220.0  # same floor as the RS ULTIMATE platform underside
-    yaw_deg: float = 45.0  # driver normal at 45 deg from +X toward -Y (seat)
+    yaw_deg: float = 45.0  # driver normal 45 deg from ±X inward toward seat (-Y)
+    platform_side: str = "right"  # "right" or "left" of the motion platform
     platform_left_x_mm: float = -260.0
+    platform_right_x_mm: float = 840.0
     platform_front_y_mm: float = 1420.0
-    side_gap_mm: float = 15.0  # left of platform edge
+    side_gap_mm: float = 15.0  # clear of the platform side edge
     include_grille: bool = False  # driver visible (grille off)
 
 

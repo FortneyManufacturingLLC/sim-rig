@@ -22,15 +22,16 @@ def test_subwoofer_bodies_and_vendored_spec(placed) -> None:
     assert sum(len(p.solids()) for p in placed) == 207  # same as rsl_10s_mkii grille-off count
 
 
-def test_subwoofer_front_left_of_motion_platform_flush_with_front(placed) -> None:
+def test_subwoofer_front_right_of_motion_platform_flush_with_front(placed) -> None:
     boxes = [p.bounding_box() for p in placed]
     xs = [v for b in boxes for v in (b.min.X, b.max.X)]
     ys = [v for b in boxes for v in (b.min.Y, b.max.Y)]
     zs = [v for b in boxes for v in (b.min.Z, b.max.Z)]
     sub = VARIANTS["standard"].subwoofer
-    # left of the RS platform left edge X=-260 by the configured 15 mm gap
-    assert max(xs) == pytest.approx(sub.platform_left_x_mm - sub.side_gap_mm, abs=1e-3)
-    assert max(xs) == pytest.approx(-275.0, abs=1e-3)
+    assert sub.platform_side == "right"
+    # right of the RS platform right edge X=840 by the configured 15 mm gap
+    assert min(xs) == pytest.approx(sub.platform_right_x_mm + sub.side_gap_mm, abs=1e-3)
+    assert min(xs) == pytest.approx(855.0, abs=1e-3)
     # front-most edge flush with the platform front edge Y=1420
     assert max(ys) == pytest.approx(sub.platform_front_y_mm, abs=1e-3)
     assert max(ys) == pytest.approx(1420.0, abs=1e-3)
@@ -38,7 +39,7 @@ def test_subwoofer_front_left_of_motion_platform_flush_with_front(placed) -> Non
     assert min(zs) == pytest.approx(-220.0, abs=1e-3)
     assert max(zs) == pytest.approx(-220.0 + 393.7, abs=1e-3)
     # overall rotated footprint with driver surround (-24) and rear controls (+17.45)
-    assert min(xs) == pytest.approx(-828.7443, abs=1e-2)
+    assert max(xs) == pytest.approx(1408.7443, abs=1e-2)
     assert min(ys) == pytest.approx(866.2557, abs=1e-2)
 
 
@@ -46,12 +47,12 @@ def test_subwoofer_aimed_45_deg_inward_and_back(placed) -> None:
     sub = VARIANTS["standard"].subwoofer
     assert sub.yaw_deg == 45.0
     assert sub.include_grille is False
-    # Sub centre (cabinet centre approx) is left/forward of the seat; driver normal
-    # (+X, -Y)/sqrt(2) points back toward the rig/seat.
+    # Sub centre is right/forward of the seat; driver normal (-X, -Y)/sqrt(2)
+    # points back toward the rig/seat.
     boxes = [p.bounding_box() for p in placed]
     cx = (min(b.min.X for b in boxes) + max(b.max.X for b in boxes)) / 2.0
     cy = (min(b.min.Y for b in boxes) + max(b.max.Y for b in boxes)) / 2.0
-    assert cx < sub.platform_left_x_mm
+    assert cx > sub.platform_right_x_mm
     assert cy > 725.0  # front half of the platform
-    # driver is on the low-Y/front side, port/amp on the high-Y/rear side
+    # driver is on the low-X/low-Y (inboard/back) side, port/amp on high-X/high-Y
     assert max(b.max.Y for b in boxes) > min(b.min.Y for b in boxes)

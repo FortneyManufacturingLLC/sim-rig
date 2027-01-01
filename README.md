@@ -61,9 +61,9 @@ touch the centre monitor. The monitor model is vendored from the sibling `../lg-
 repo at `e5a15c3` into `src/lg_27gp83b/`.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the floor
-just left of the motion platform, front flush with the platform front edge (Y = 1420) and
-15 mm clear of its left edge (max X = -275), feet on the same floor plane (Z = -220). Its
-driver is aimed 45 deg diagonally back toward the seat; the rear port/amp faces
+just right of the motion platform, front flush with the platform front edge (Y = 1420) and
+15 mm clear of its right edge (min X = 855), feet on the same floor plane (Z = -220). Its
+driver is aimed 45 deg diagonally back toward the seat (-X/-Y); the rear port/amp faces
 outboard/forward into open room. It is viewer-only geometry vendored from the sibling
 `../rsl-speedwoofer-10s-mkii` repo at `ca50469` into `src/rsl_10s_mkii/`.
 Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand + monitors**,
