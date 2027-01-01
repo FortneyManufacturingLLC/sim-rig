@@ -17,8 +17,9 @@ def test_sidecar_floor_and_swept_clearance() -> None:
     assert FLOOR_Z_MM == -300.0
     spec = SIDECAR_SPEC
     assert spec.rig_floor_z_mm == FLOOR_Z_MM
+    assert spec.rig_front_y_mm == 1450.0  # kept flush with the pulled-back rig front
     assert SIDECAR_SWEPT_LEFT_X_MM == -328.0  # recomputed sweep -327.82, rounded up
-    assert spec.world_origin_mm == pytest.approx((-950.6, 148.24, -300.0))
+    assert spec.world_origin_mm == pytest.approx((-950.6, 68.24, -300.0))
     # right face X -338.0, swept rig left reach -328.0 -> 10 mm design clearance
     assert spec.world_right_face_x_mm == pytest.approx(-338.0)
     assert spec.rig_swept_left_x_mm == pytest.approx(-328.0)
@@ -48,13 +49,14 @@ def test_sidecar_nodes_and_envelopes(nodes) -> None:
     ys = [v for b in all_boxes for v in (b.min.Y, b.max.Y)]
     zs = [v for b in all_boxes for v in (b.min.Z, b.max.Z)]
     assert (min(xs), max(xs)) == pytest.approx((-953.6, -338.0), abs=0.1)
-    assert (min(ys), max(ys)) == pytest.approx((145.065, 1533.0), abs=0.1)
+    assert (min(ys), max(ys)) == pytest.approx((65.065, 1453.0), abs=0.1)
     assert (min(zs), max(zs)) == pytest.approx((-300.0, 385.8), abs=0.1)
-    # 24 in frame envelope (shifted 2.5 mm left of the original sidecar design)
+    # 24 in frame envelope (2.5 mm left of the package design, pulled 80 mm back
+    # with the rig front so its front face stays flush at Y 1450)
     frame_boxes = [p.bounding_box() for p in nodes["sidecar_frame"]]
     fx = [v for b in frame_boxes for v in (b.min.X, b.max.X)]
     fy = [v for b in frame_boxes for v in (b.min.Y, b.max.Y)]
     fz = [v for b in frame_boxes for v in (b.min.Z, b.max.Z)]
     assert (min(fx), max(fx), min(fy), max(fy), min(fz), max(fz)) == pytest.approx(
-        (-950.6, -341.0, 148.24, 1530.0, -300.0, 385.8), abs=0.1
+        (-950.6, -341.0, 68.24, 1450.0, -300.0, 385.8), abs=0.1
     )

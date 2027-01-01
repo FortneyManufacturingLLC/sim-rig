@@ -13,29 +13,21 @@ the base frame.
 
 ## Status
 
-Shared-upright + front-mounted monitor concept: the separate 4080 x 760 wheel uprights
-and 4080 x 1210 monitor uprights are replaced by one shared pair of 4080 x 1210 uprights
-at Y 800..880 used for both the wheel mount and monitor head; the monitor head moves to
-their front face above the wheel mount, bringing the monitors in line with the wheel plate
-(centre monitor Y 643.5..695.2 vs wheel plate Y 670..750). Side arms/plates repositioned
-at 45 deg with side monitors touching the centre monitor; 2 in undrawn mount gap and 10 mm
-cable spacers; four vertical plexi sheets removed with the merged uprights. Floor
-pedal-deck position adjustment still TBD. Model: 85 solids, 22 unique parts, envelope
-1741.46 x 1530 x 1210 mm, volume 33,047,170.98 mm3; viewer adds four LG 27GP83B-B
-monitors (three-monitor array plus a fourth flipped upside down in its own plane so the
-thick chin/bezel is on top, bottom edge anchored to the centre monitor's top front edge
-at (290, 643.5, 1242.4) with the screen-plane centre moved back to (290, 558.87, 1403.98)
-and pitched 27.64 deg down at the lower array's convergence point, mount not modeled),
-the front-right RSL Speedwoofer 10S MKII, the ported `tk-racing-pro` seat area (4040
-seat rails + brackets, forward U pull handle, seat sliders + V release bar), the 30
-motion-grouped RS ULTIMATE Gen 2 nodes with 6-DOF + spacing sliders, and the static
-Sim-Rig-Sidecar (24 in 1530 frame, rack plate, rails, plexi, footless Torrent TG). The
-current RS mount puts the rig base underside at RS Z 300 and the room floor at rig
-Z -300 (sidecar and subwoofer moved to that floor). The sidecar is shifted 2.5 mm left
-of its package placement to keep the design 10 mm clearance to the recomputed swept
-reach X -327.9 at default 752 x 1020 mm actuator spacing. Full viewer scene envelope:
-**2362.3 x 1533 x 1885.0 mm** (X -953.6..1408.74, Y 0..1533, Z -300..1584.95 mm). Rig
-CAD remains 85 solids / 22 unique parts; seat, sidecar and RS are viewer-only.
+Shared-upright + rear-mounted monitor concept: one shared pair of 4080 x 1210 uprights at
+Y 800..880 carries the tilted wheel mount (front) and the monitor head (rear). The
+overhead second pedal deck is removed; the floor pedal deck moved 80 mm rearward
+(Y 1010..1370) and the front uprights came back 80 mm to Y 1370..1450, shortened to 4080
+x 360 to match the rear uprights. The wheel mount is tilted up 10 deg (top Z 739.13), the
+monitor head moved back 120 mm to beam Y 880..920 (Z 881.53..961.53) and the monitors
+dropped so their bottom edge is at Z 739.13 = wheel-mount top. The flipped fourth top
+monitor follows the centre monitor's new top front edge (290, 763.5, 1103.93), pitch
+27.64 deg. Floor pedal-deck position is otherwise stable; the old "minor adjustment" TBD
+is now resolved by M-022. Model: **78 solids, 21 unique parts**, envelope **1741.46 x 1450
+x 1210 mm** (X -580.73..1160.73, Y 0..1450), volume **28,809,271.93 mm3**. Viewer adds
+four LG 27GP83B-B monitors, the seat area, the V3I triple pedal unit, the 30-node RS
+ULTIMATE Gen 2 platform with 6-DOF + spacing sliders, the front-right RSL Speedwoofer 10S
+MKII and the static Sim-Rig-Sidecar. Full viewer scene envelope: **2362.3 x 1453 x 1746.5
+mm** (X -953.6..1408.74, Y 0..1453, Z -300..1446.48).
 
 ## Change register
 
@@ -64,12 +56,14 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-018 | 2026-12-31 | seat area (viewer) | Port `tk-racing-pro` @ `03fd3ae` seat hardware into `src/sim_rig/seat.py` and add viewer-only nodes `seat_rails` (2 x 4040 x 500 rails at X 40..80 / 500..540, Y 0..500, Z 120..160 + 12 corner brackets; 14 solids, bbox X 6..574, Y 0..519, Z 120..160) and `seat_sliders` (2 telescoping tracks + V-shaped front release bar + forward-sticking 12 mm U pull handle on two pivot blocks; 27 solids, bbox X 38..542, Y 65..550, Z 159.5..220). Both ride with the rig in the motion sliders; not in CAD BOM/STEP | Bring in the user's recent rig-base updates, starting with the proper seat rails, sliders, release bar and pull handle | `src/sim_rig/seat.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_seat.py`, `tests/test_viewer.py`, viewer, README, THIRD_PARTY_NOTICES.md | done |
 | M-019 | 2026-12-31 | RS ULTIMATE motion sliders + floor (viewer) | Re-vendor `src/rs_ultimate/` @ `2b93f1d` (53 mechanical solids, electronics omitted), split into 30 motion-grouped nodes across 18 sidebar controls and add `tools/motion.js` adapted to the sim-rig frame (`RS_ORIGIN_MM = [290, 725, -300]`). Add 8 sliders (heave, pitch, roll, surge, sway, yaw, spanX, spanY), 5 motion presets; all rig/seat/monitor nodes use `motion: rig`, RS nodes use their per-part groups, sidecar/subwoofer stay static. Mounted offset moves to (290, 725, -300): rig base underside at RS Z 300, platform underside/room floor at rig Z -300; subwoofer moved to Z -300 (bbox Z -300..93.7) | Bring in the RS ULTIMATE 6-DOF motion and spacing sliders so the rig, seats and monitors can be moved around, with the sidecar in place to show clearance | `src/rs_ultimate/`, `tools/motion.js`, `tools/generate_viewer_models.py`, `viewer.json`, `src/sim_rig/params.py`, `tests/test_viewer.py`, `tests/test_subwoofer.py`, viewer, README, THIRD_PARTY_NOTICES.md | done |
 | M-020 | 2026-12-31 | Sim-Rig-Sidecar integration (viewer) | Vendor `src/sim_rig_sidecar/` @ `1d6396b` and `src/fractal_torrent/` @ `39f40fe`; add 7 static viewer nodes (`sidecar_frame`, `rack_plate`, `shelf_rails`, `sidecar_plexi`, `slide_rails`, `torrent_body`, `torrent_glass`) on the room floor Z -300 via `src/sim_rig/sidecar.py`. Recompute the swept left reach for the current RS mount/floor: -327.82 at default 752 x 1020 mm spacing, rounded up to `SIDECAR_SWEPT_LEFT_X_MM = -328.0`; sidecar world origin (-950.6, 148.24, -300), overall bbox X -953.6..-338.0, Y 145.065..1533.0, Z -300..385.8, right face X -338.0 leaving 10 mm design clearance (2.5 mm left of the sidecar package's -335.5). Add `sidecar-motion` preset, per-node controls/materials and a note that widening spanX moves the left actuators outward toward the sidecar. Not in rig CAD BOM/STEP | Bring the sidecar into the sim-rig scene so its placement and swept motion clearance can be seen with the motion sliders | `src/sim_rig_sidecar/`, `src/fractal_torrent/`, `src/sim_rig/sidecar.py`, `pyproject.toml`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_sidecar.py`, `tests/test_viewer.py`, viewer, README, THIRD_PARTY_NOTICES.md | done |
-| M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
+| M-021 | 2027-01-01 | overhead second pedal deck removed (CAD) | Remove `_second_deck_instances` and `SecondPedalDeckParams`; delete the 5 inverted-deck bodies (2 x 4040 x 580 crossbars, 2 side plates, 1 top plate). Rig goes from 85 to 80 solids before the plexi/front-upright updates in M-022; no second-deck geometry or viewer control/preset remains | User no longer wants the overhead top pedal deck | `src/sim_rig/model.py`, `src/sim_rig/params.py`, `src/sim_rig/__init__.py`, `tools/generate_viewer_models.py`, `viewer.json`, tests, exports, viewer, README | done |
+| M-022 | 2027-01-01 | floor pedal deck, front uprights, inner plexi, sidecar Y (CAD + viewer) | Slide the floor pedal deck 80 mm rearward: side/top plates Y 1010..1370, crossbars Y 1030/1350 (Y 1010..1050 and 1330..1370), top Z 170, geometry otherwise unchanged. Move the front uprights back 80 mm from Y 1450..1530 to Y 1370..1450 and shorten them from 4080 x 760 to 4080 x 360 (Z 0..360, same as rear uprights); key `extrusion-4080-760` is gone, `extrusion-4080-360` qty 4. Inner beam-gap plexi runs shorten to Y 80..1010: 5 x 160 + 130 per side (22 panels; 18 x 160, 2 x 80, 2 x 130; `plexi-panel-200x50x3` gone, `plexi-panel-200x130x3` added). Rig: 78 solids / 21 unique parts, envelope 1741.46 x 1450 x 1210 mm, volume 28,809,271.93 mm3. Viewer sidecar pulled back 80 mm with the rig front (original sidecar design Y -80; frame Y 68.24..1450, rack/plexi Y 65.065..1453.0) | Slide the bottom pedal deck rearward so the front vertical supports can come back where they belong and match the rear vertical/upper-beam height | `src/sim_rig/params.py`, `src/sim_rig/model.py`, `src/sim_rig/sidecar.py`, `viewer.json`, `tools/generate_viewer_models.py`, tests, exports, viewer, README | done |
+| M-023 | 2027-01-01 | wheel mount tilt + monitor head moved back 120 mm and dropped (CAD + viewer) | Rotate the wheel mount plate + brackets 10 deg about X through the plate centre (290, 678, 660) so the driver-facing normal points up 10 deg, then shift 1 mm toward the driver: plate bbox X 0..580, Y 657.14..748.08, Z 579.55..739.13; brackets X -6..6 / 574..586, Y 667.19..799.66, Z 549.69..673.24 (0.34 mm clear of uprights); wheel-mount top Z 739.13. Move the monitor head back 120 mm onto the uprights' rear face: beam Y 880..920, Z 881.53..961.53; centre VESA plate Y 825.2..829.2, Z 811.53..1031.53; side VESA plates at (-279.30, 591.39) / (859.30, 591.39); arms pivots Y 750. Drop the head so every lower monitor's physical bottom edge is Z 739.13 = wheel-mount top (centre plane Z 921.53; centre monitor Y 763.5..815.2, side monitor bodies max Y 800.06). Top monitor follows: bottom edge on centre top front edge (290, 763.5, 1103.93), screen-plane centre (290, 678.87, 1265.51), pitch 27.64 deg, convergence (290, 22.10, 921.53), body X -17.1..597.1, Y 594.25..806.56, Z 1103.93..1446.48. Centre/top monitor edges overlap the inner corners of the shared 4080 uprights at X -17.1..0 and 580..597.1 | Move the monitor setup back 120 mm so the left/right middle beam is behind the uprights again, point the wheel mount up 10 deg, then drop the monitors so the screen bottom meets the wheel-mount top | `src/sim_rig/params.py`, `src/sim_rig/model.py`, tests, viewer, README | done |
+| M-024 | 2027-01-01 | V3I triple pedal unit (viewer-only) | Add `models/ffb-pedal-v3i.glb` (14 layer nodes, 214,125 triangles, coarse 5 mm / 1.2 rad tessellation) from the sibling `DIY-Sim-Racing-FFB-Pedal-V3I` working tree after `d938080c` (CC BY-NC-SA 4.0), with a baked rig-frame root matrix (X = 290 - model Z, Y = 1161.7304 - model X, Z = 427.09 + model Y; see `sim_rig.pedals`). World bbox X 114.60..465.40, Y 632.70..1370.00, Z 270.00..500.43: centred X 290, foot-pad fronts flush with shifted deck front Y 1370, pad bottoms 100 mm above deck top Z 170 (Z 270). Add `show_v3i_pedals` control, `v3i_pedals` layer with `motion: rig`, `v3i-pedals-focus` preset; no mounting modeled | Put the user's new V3I three-pedal unit in the rig above the floor pedal deck at a sensible height/position | `models/ffb-pedal-v3i.glb`, `src/sim_rig/pedals.py`, `viewer.json`, `tests/test_pedals.py`, `tests/test_viewer.py`, viewer, README, THIRD_PARTY_NOTICES.md | done |
+| M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change | Superseded by M-022 (deck slid 80 mm rearward, geometry otherwise unchanged) | merged into M-022 | superseded |
 
 ## Planned / candidate changes
 
-- **M-007 floor pedal deck** - minor position change only; deck geometry and base below
-  Z = 120 stay unchanged.
 - **Monitor array** - the 2 in (50.8 mm) mount stack between each VESA plate and the
   aluminium extrusion is modelled as empty space (not drawn), as are the 10 mm cable
   spacers between each plate face and monitor back. Arms/clamp plates/VESA plates are
@@ -78,9 +72,10 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   (not part of the CAD BOM/STEP exports).
 - **Seat hardware / sidecar CAD inclusion** - the ported tk-racing-pro seat rails,
   pull handle, sliders and release bar, plus the Sim-Rig-Sidecar and Torrent, are
-  viewer-only in `sim-rig` (not part of the 85-solid CAD assembly, BOM or STEP exports).
+  viewer-only in `sim-rig` (not part of the 78-solid CAD assembly, BOM or STEP exports).
   Seat hardware rides with the rig in the motion sliders; the sidecar and subwoofer stay
-  static on floor Z -300. The sidecar's 10 mm clearance is sized at the default
+  static on floor Z -300. The V3I pedal GLB is also viewer-only (CC BY-NC-SA 4.0) and
+  rides with the rig. The sidecar's 10 mm clearance is sized at the default
   752 x 1020 mm actuator spacing; widening `spanX` moves the left vertical actuators up
   to 37 mm outward toward the sidecar, so extreme poses at wide spacing can close that
   gap.
@@ -90,7 +85,7 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   (290, 558.87, 1403.98) and is pitched 27.64 deg down at the lower array convergence
   point (290, -97.9, 1060). Only the panel is modeled; its bracket, arm, VESA plate,
   pivot and cable routing are TBD. Placement is viewer-only and does not affect the
-  85-solid CAD assembly/BOM/STEP exports yet.
+  78-solid CAD assembly/BOM/STEP exports yet.
 - **Donor chassis availability** - the second TK Racing chassis planned as a parts donor
   may be sold before purchase. All modelled "donor" parts are standard items (40120 /
   4080 / 4040 extrusion, 3 mm plexiglass, 220 mm VESA plates, fasteners) that can be

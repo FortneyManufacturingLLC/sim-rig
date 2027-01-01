@@ -45,7 +45,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from build123d import Compound, Location, Part
+from build123d import Axis, Compound, Location, Part, Pos
 from OCP.gp import gp_Trsf
 from OCP.TopLoc import TopLoc_Location
 
@@ -57,7 +57,6 @@ from .params import (
     MonitorStandParams,
     PlexiPanelParams,
     RigParams,
-    SecondPedalDeckParams,
     UprightPairParams,
 )
 from .plates import build_plexi_panel, build_plexi_sheet, build_side_plate, build_top_plate
@@ -222,97 +221,6 @@ def _upright_instances(pair: UprightPairParams, label: str) -> list[RigInstance]
     return instances
 
 
-def _second_deck_instances(params: RigParams) -> list[RigInstance]:
-    """Place the donor pedal deck above the upper 40120 beams as an inverted deck.
-
-    The deck is modelled in its canonical pedal-deck pose (X -10..590,
-    Y 0..360, Z 0..170), turned 180 degrees about Z about its top-plate
-    centre (so the original heel end points at the driver), then tilted about
-    the X axis with the seat-facing edge raised.  It is positioned so the
-    lowest bolt slot feature of the tilted side plates (canonical U=40, V=80,
-    lower arc centre of the 30 mm vertical slot) lands exactly on the topmost
-    side-face T-slot centreline of the upper 40120 beams (20 mm below the beam
-    top), letting the deck bolt into the beams instead of floating in space.
-    """
-    deck: SecondPedalDeckParams = params.second_deck
-    side_frame = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
-    bar_frame = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
-
-    canonical: list[tuple[str, str, Part]] = []
-    # Canonical X is flipped 180 deg in world, so canonical +X becomes world left.
-    for side, x0 in (("right", -params.deck_side_thickness_mm), ("left", params.frame_width_mm)):
-        canonical.append(
-            (
-                f"inverted-deck-side-{side}",
-                "plate-side",
-                _placed(build_side_plate(), (x0, 0.0, 0.0), *side_frame),
-            )
-        )
-    canonical.append(
-        (
-            "inverted-deck-top-plate",
-            "plate-top",
-            _placed(
-                build_top_plate(),
-                (-params.deck_side_thickness_mm, 0.0, params.deck_shoulder_height_mm),
-                (1, 0, 0), (0, 1, 0), (0, 0, 1),
-            ),
-        )
-    )
-    bar_spec = PROFILES[params.deck_crossbar_profile]
-    bar_w, bar_h = bar_spec.width_mm, bar_spec.height_mm
-    for i, bar in enumerate(params.deck_crossbars, start=1):
-        # canonical deck Y = 0..360: crossbar centres are 20 and 340
-        center_y_local = bar.center_y_mm - params.deck_y0_mm
-        center_z_local = bar.center_z_mm
-        canonical.append(
-            (
-                f"inverted-deck-crossbar-{i}",
-                _part_key(params.deck_crossbar_profile, bar.length_mm),
-                _placed(
-                    extrude_profile(params.deck_crossbar_profile, bar.length_mm),
-                    (0.0, center_y_local - bar_w / 2.0, center_z_local - bar_h / 2.0),
-                    *bar_frame,
-                ),
-            )
-        )
-
-    # Rigid rotation: R = Rx(-tilt) @ Rz(180).  Applied to canonical points;
-    # positive tilt raises the seat-facing (world -Y) edge after the 180 flip.
-    theta = math.radians(deck.tilt_deg)
-    c, s = math.cos(theta), math.sin(theta)
-    ex, ey, ez = (-1.0, 0.0, 0.0), (0.0, -c, s), (0.0, s, c)
-
-    # Top-plate top-surface centre in canonical coordinates (deck spans Y 0..360).
-    t0x, t0y, t0z = 290.0, 180.0, 170.0
-    rot_t0 = (
-        ex[0] * t0x + ey[0] * t0y + ez[0] * t0z,
-        ex[1] * t0x + ey[1] * t0y + ez[1] * t0z,
-        ex[2] * t0x + ey[2] * t0y + ez[2] * t0z,
-    )
-    origin0 = (
-        deck.center_x_mm - rot_t0[0],
-        deck.center_y_mm - rot_t0[1],
-        -rot_t0[2],
-    )
-
-    # Align the lowest side-plate bolt slot (canonical U=40, V=80; lower arc
-    # centre of the 30 mm vertical slot) with the upper beams' topmost
-    # side-face T-slot centreline: Z = upper top - 20 mm = 340 mm.
-    target_z = params.upper_layer.top_z_mm - deck.upper_slot_inset_mm
-    canonical_slot_z = s * deck.slot_align_u_mm + c * deck.slot_align_v_mm
-    origin = (
-        origin0[0],
-        origin0[1],
-        target_z - canonical_slot_z,
-    )
-
-    return [
-        RigInstance(name, part_key, _placed(body, origin, ex, ey, ez))
-        for name, part_key, body in canonical
-    ]
-
-
 def _monitor_beam_front_y(params: RigParams) -> float:
     """Y of the monitor middle beam's driver-facing face.
 
@@ -355,6 +263,65 @@ class MonitorArrayLayout:
     placements: dict[str, MonitorPlacement]
 
 
+def _wheel_mount_instances(params: RigParams) -> list[RigInstance]:
+    """Wheel mount plate + two approximate side brackets, tilted up 10 deg.
+
+    The plate/bracket assembly is rotated about the X axis through the plate
+    centre so its driver-facing normal points ``tilt_up_deg`` upward (the top
+    tips away from the driver), then shifted by ``tilt_shift_y_mm`` toward the
+    driver so the rotated brackets stay just clear of the shared uprights.
+    """
+    wm = params.wheel_mount
+    plate = _placed(
+        build_wheel_mount_plate(wm),
+        (wm.x_center_mm, wm.plate_y_mm, wm.bottom_z_mm),
+        (1, 0, 0), (0, 0, 1), (0, -1, 0),
+    )
+    brackets = []
+    for side, x_center in (
+        ("left", wm.x_center_mm - wm.width_mm / 2.0),
+        ("right", wm.x_center_mm + wm.width_mm / 2.0),
+    ):
+        brackets.append(
+            (
+                side,
+                _placed(
+                    build_wheel_mount_bracket(wm),
+                    (x_center, wm.bracket_center_y_mm, wm.bracket_center_z_mm),
+                    (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                ),
+            )
+        )
+    if wm.tilt_up_deg:
+        pivot = (
+            wm.x_center_mm,
+            wm.plate_y_mm - wm.thickness_mm / 2.0,
+            wm.bottom_z_mm + wm.height_mm / 2.0,
+        )
+        axis = Axis(pivot, (1, 0, 0))
+        # Rx(-angle) turns the -Y plate normal toward +Z (points up).
+        plate = plate.rotate(axis, -wm.tilt_up_deg)
+        brackets = [(side, body.rotate(axis, -wm.tilt_up_deg)) for side, body in brackets]
+    if wm.tilt_shift_y_mm:
+        shift = Pos(0, wm.tilt_shift_y_mm, 0)
+        plate = shift * plate
+        brackets = [(side, shift * body) for side, body in brackets]
+    out = [RigInstance("wheel-mount-plate", "plate-wheel-mount", plate)]
+    for side, body in brackets:
+        out.append(RigInstance(f"wheel-mount-bracket-{side}", "bracket-wheel-mount", body))
+    return out
+
+
+def wheel_mount_top_z_mm(params: RigParams) -> float:
+    """Highest Z of the (tilted) wheel mount plate/bracket assembly."""
+    return max(inst.body.bounding_box().max.Z for inst in _wheel_mount_instances(params))
+
+
+def monitor_center_z_mm(params: RigParams) -> float:
+    """Monitor/VESA centre Z so the lower screens' bottom edge meets the wheel-mount top."""
+    return wheel_mount_top_z_mm(params) + params.monitors.monitor_height_mm / 2.0
+
+
 def monitor_array_layout(params: RigParams) -> MonitorArrayLayout:
     """Solve VESA plate / arm / monitor positions for the three-monitor array.
 
@@ -370,8 +337,7 @@ def monitor_array_layout(params: RigParams) -> MonitorArrayLayout:
     mon: MonitorStandParams = params.monitor_stand
     arr: MonitorArrayParams = params.monitors
     beam_front_y = _monitor_beam_front_y(params)
-    z_bottom = mon.crossbar_z_bottom_mm
-    z_mid = z_bottom + mon.crossbar_height_mm / 2.0
+    z_mid = monitor_center_z_mm(params)
     plate_half = mon.plate_thickness_mm / 2.0
     plate_standoff = 22.0  # stock plate centre offset from arm centreline
     w = arr.monitor_width_mm
@@ -561,7 +527,7 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
 
     # 2) middle beam on the shared uprights; driver-facing face at beam_front_y
     beam_front_y = layout.beam_front_y_mm
-    z_bottom = mon.crossbar_z_bottom_mm
+    z_bottom = layout.z_mid_mm - mon.crossbar_height_mm / 2.0
     z_top = z_bottom + mon.crossbar_height_mm
     identity = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
     # local x(80) -> +Z, local y(40) -> +Y, local z(length) -> -X
@@ -852,35 +818,8 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     # Existing Pro Rig superstructure carried over (shifter arm removed)
     # ------------------------------------------------------------------
 
-    # 12 - wheel mount plate (local XY -> world XZ, +Z local -> -Y world)
-    wm = params.wheel_mount
-    instances.append(
-        RigInstance(
-            "wheel-mount-plate",
-            "plate-wheel-mount",
-            _placed(
-                build_wheel_mount_plate(wm),
-                (wm.x_center_mm, wm.plate_y_mm, wm.bottom_z_mm),
-                (1, 0, 0), (0, 0, 1), (0, -1, 0),
-            ),
-        )
-    )
-    # 13, 14 - approximate wheel mount side brackets
-    for side, x_center in (
-        ("left", wm.x_center_mm - wm.width_mm / 2.0),
-        ("right", wm.x_center_mm + wm.width_mm / 2.0),
-    ):
-        instances.append(
-            RigInstance(
-                f"wheel-mount-bracket-{side}",
-                "bracket-wheel-mount",
-                _placed(
-                    build_wheel_mount_bracket(wm),
-                    (x_center, wm.bracket_center_y_mm, wm.bracket_center_z_mm),
-                    (1, 0, 0), (0, 1, 0), (0, 0, 1),
-                ),
-            )
-        )
+    # 12..14 - wheel mount plate + side brackets, tilted up 10 deg about the plate centre
+    instances.extend(_wheel_mount_instances(params))
 
     # ------------------------------------------------------------------
     # Fortney modifications: second-level 40120 frame + donor front uprights
@@ -921,13 +860,10 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
         )
     )
 
-    # 18, 19 - donor 4080 x 760 front uprights just in front of the chassis
+    # 18, 19 - front 4080 x 360 uprights at the chassis front (Y 1370..1450, Z 0..360)
     instances.extend(_upright_instances(params.front_uprights, "upright-front"))
 
-    # 20..24 - second (donor) pedal deck, inverted-pedal overhead deck
-    instances.extend(_second_deck_instances(params))
-
-    # 25..42 - donor triple monitor stand uprights + head unit mounted behind them
+    # 20.. - shared monitor uprights (shared with wheel mount) + monitor head
     instances.extend(_monitor_stand_instances(params))
 
     # 43..46 - 3 mm plexiglass cable-channel panels between the stacked 40120 beams

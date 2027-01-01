@@ -6,9 +6,12 @@ import json
 import struct
 from pathlib import Path
 
+from sim_rig.pedals import V3I_NODE_NAMES
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "viewer.json"
 MODEL = ROOT / "models" / "sim-rig.glb"
+PEDAL_MODEL = ROOT / "models" / "ffb-pedal-v3i.glb"
 
 RIG_NODES = {
     "base_frame",
@@ -19,7 +22,6 @@ RIG_NODES = {
     "upper_beams",
     "upper_front_crossmember",
     "front_uprights",
-    "second_deck",
     "monitor_setup",
     "plexi_panels",
     "upright_rear",
@@ -76,10 +78,12 @@ SIDECAR_NODES = {
     "torrent_glass",
 }
 
-EXPECTED_NODES = RIG_NODES | RS_NODES | SIDECAR_NODES | {"subwoofer"}
-assert len(EXPECTED_NODES) == 58
+PEDAL_NODES = set(V3I_NODE_NAMES)
+MAIN_NODES = RIG_NODES | RS_NODES | SIDECAR_NODES | {"subwoofer"}
+EXPECTED_NODES = MAIN_NODES | PEDAL_NODES
+assert len(MAIN_NODES) == 57 and len(PEDAL_NODES) == 14 and len(EXPECTED_NODES) == 71
 
-EXPECTED_MOTION: dict[str, str] = {node: "rig" for node in RIG_NODES}
+EXPECTED_MOTION: dict[str, str] = {node: "rig" for node in RIG_NODES | PEDAL_NODES}
 EXPECTED_MOTION.update(
     {
         "upper_frame": "upper",
@@ -100,7 +104,7 @@ for _k in ("fl", "fr", "rr", "rl"):
     EXPECTED_MOTION[f"vertical_actuator_body_{_k}"] = f"rig_corner_{_k}"
     EXPECTED_MOTION[f"vertical_actuator_rod_{_k}"] = f"rod_{_k}"
 
-# RS bottom layer, corner brackets, sliding plates and lower mounts stay fixed.
+# RS bottom layer, corner brackets, sliding plates, lower mounts, subwoofer and sidecar stay fixed.
 STATIC_NODES = (
     {"bottom_frame", "corner_brackets", "sliding_plates", "actuator_lower_mounts", "subwoofer"}
     | SIDECAR_NODES
@@ -114,17 +118,15 @@ def _glb_document(path: Path) -> dict:
     return json.loads(blob[20 : 20 + chunk_length])
 
 
-def _glb_node_names(path: Path) -> set[str]:
+def _mesh_nodes(path: Path) -> set[str]:
     document = _glb_document(path)
-    return {node.get("name") for node in document.get("nodes", []) if node.get("name")}
+    return {n.get("name") for n in document.get("nodes", []) if "mesh" in n}
 
 
-def test_glb_contains_all_nodes() -> None:
-    assert MODEL.is_file(), f"missing {MODEL}"
-    document = _glb_document(MODEL)
-    mesh_nodes = {n.get("name") for n in document.get("nodes", []) if "mesh" in n}
-    assert mesh_nodes == EXPECTED_NODES
-    assert "fortney_sim_rig" in _glb_node_names(MODEL)
+def test_glbs_contain_all_nodes() -> None:
+    assert MODEL.is_file() and PEDAL_MODEL.is_file()
+    assert _mesh_nodes(MODEL) == MAIN_NODES
+    assert _mesh_nodes(PEDAL_MODEL) == PEDAL_NODES
 
 
 def test_manifest_covers_nodes_and_motion_groups() -> None:
@@ -140,7 +142,12 @@ def test_manifest_covers_nodes_and_motion_groups() -> None:
     for layer in layers:
         nodes = layer.get("nodes") or [layer["node"]]
         assert nodes and set(nodes) <= EXPECTED_NODES
-        assert layer["glb"] == "models/sim-rig.glb"
+        assert layer["glb"] in ("models/sim-rig.glb", "models/ffb-pedal-v3i.glb")
+        if layer["glb"] == "models/ffb-pedal-v3i.glb":
+            assert layer["id"] == "v3i_pedals"
+            assert set(nodes) == PEDAL_NODES
+        else:
+            assert set(nodes) <= MAIN_NODES
         true_gates = [cid for cid, expected in layer["when"].items() if expected is True]
         assert len(true_gates) == 1, f"layer {layer['id']} must be gated by exactly one enabled control"
         gate = true_gates[0]
@@ -154,7 +161,6 @@ def test_manifest_covers_nodes_and_motion_groups() -> None:
     assert gates == set(controls), "every checkbox control must gate at least one layer"
     assert actual_motion == {**EXPECTED_MOTION, **{node: None for node in STATIC_NODES}}
     # The fourth monitor is still a single control-backed layer covering three material nodes.
-    assert controls["show_top_monitor"]["type"] == "checkbox"
     top_layer = next(layer for layer in layers if layer["id"] == "top_monitor")
     assert top_layer["nodes"] == [
         "top_monitor_shells",
@@ -163,14 +169,19 @@ def test_manifest_covers_nodes_and_motion_groups() -> None:
     ]
     assert top_layer["when"] == {"show_top_monitor": True}
     assert top_layer["motion"] == "rig"
+    pedal_layer = next(layer for layer in layers if layer["id"] == "v3i_pedals")
+    assert pedal_layer["glb"] == "models/ffb-pedal-v3i.glb"
+    assert pedal_layer["when"] == {"show_v3i_pedals": True}
+    assert pedal_layer["motion"] == "rig"
 
 
-def test_manifest_covers_new_rig_seat_rs_and_sidecar_controls() -> None:
+def test_manifest_covers_new_rig_seat_rs_sidecar_and_pedal_controls() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     controls = {c["id"] for c in manifest["controls"]}
     for cid in (
         "show_seat_rails",
         "show_seat_sliders",
+        "show_v3i_pedals",
         "show_sidecar_frame",
         "show_rack_plate",
         "show_shelf_rails",
@@ -183,7 +194,7 @@ def test_manifest_covers_new_rig_seat_rs_and_sidecar_controls() -> None:
         "show_rs_surge_actuator_body",
     ):
         assert cid in controls
-    for removed in ("show_rs_bottom_assembly", "show_rs_vertical_actuators"):
+    for removed in ("show_second_deck", "show_rs_bottom_assembly", "show_rs_vertical_actuators"):
         assert removed not in controls
 
 
@@ -213,21 +224,23 @@ def test_presets_are_valid_control_values_and_motion() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     controls = {c["id"]: c for c in manifest["controls"]}
     sliders = {s["id"]: s for s in manifest["motion"]["sliders"]}
-    assert len(manifest["presets"]) >= 12
+    assert len(manifest["presets"]) == 15
     assert any("motion" in preset for preset in manifest["presets"])
     for preset in manifest["presets"]:
         assert set(preset["controls"]) == set(controls), f"preset {preset['id']} controls mismatch"
         for cid, value in preset["controls"].items():
-            control = controls[cid]
-            assert control["type"] == "checkbox"
+            assert controls[cid]["type"] == "checkbox"
             assert isinstance(value, bool)
         for sid, value in preset.get("motion", {}).items():
             assert sid in sliders, f"preset {preset['id']} uses unknown motion slider {sid}"
             assert sliders[sid]["min"] <= value <= sliders[sid]["max"]
     ids = {p["id"] for p in manifest["presets"]}
-    assert {"rebuild-concept", "sidecar-motion", "motion-lean-back", "motion-heave-up"} <= ids
+    assert {"rebuild-concept", "sidecar-motion", "v3i-pedals-focus", "motion-lean-back", "motion-heave-up"} <= ids
+    assert "pedal-deck-focus" not in ids
     default = next(p for p in manifest["presets"] if p["id"] == "rebuild-concept")
     assert all(default["controls"].values())  # everything visible by default
+    focus = next(p for p in manifest["presets"] if p["id"] == "v3i-pedals-focus")
+    assert focus["controls"]["show_v3i_pedals"] is True
 
 
 def test_built_viewer_pages_exist() -> None:
@@ -237,5 +250,6 @@ def test_built_viewer_pages_exist() -> None:
         text = page.read_text(encoding="utf-8", errors="ignore")
         assert "Fortney Sim Rig" in text or "Fortney <span>Sim Rig</span>" in text
         assert "Sim-Rig-Sidecar" in text
+        assert "V3I" in text
         assert "FORTNEY_VIEWER_MOTION" in text
         assert "viewer" in text.lower()

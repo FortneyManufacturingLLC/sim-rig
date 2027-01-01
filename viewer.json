@@ -9,31 +9,35 @@
     ],
     "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
     "heading_html": "Fortney <span>Sim Rig</span>",
-    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The shifter side arm is removed. The old separate wheel and monitor upright pairs are merged into one <strong>shared pair of 4080 x 1210 uprights</strong> at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount plate and the triple-monitor head. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360). <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: monitor head refreshed from tk-racing-pro v0.4.5, now mounted on the <strong>front face</strong> of the shared uprights above the wheel mount: 4080 x 1250 beam (Y 760..800, Z 1020..1100), tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners at 45 degrees, pivot bolts and outer 220 mm VESA plates. <strong>Cyan</strong>: 3 mm plexiglass cable-run panels: 24 beam-gap panels tiled from the rear uprights to the shared uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090). Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> 6-DOF motion platform, split into 30 motion-grouped viewer nodes (bottom + upper frames, corner brackets, sliding plates, slick tyres, suspension pucks, Omni Pod, pivot bridge, 7 two-piece actuators and mounts). Drag the <strong>6-DOF pose</strong> and <strong>vertical-actuator spacing</strong> sliders to move the whole rig, seats, monitors and RS hardware while the sidecar and subwoofer stay on the floor. Three <strong>LG 27GP83B-B</strong> monitors are mounted on the VESA plates: each plate sits 2 in (50.8 mm) off the aluminium extrusion (undrawn mount stack = empty space), a 10 mm spacer separates the monitor back from the plate face for cables, and the side monitors sit at 45 degrees with their front inner corners just touching the centre monitor. With the head moved to the shared uprights' front face the monitors are now in line with the wheel plate (centre monitor Y 643.5..695.2 vs wheel plate Y 670..750). A black <strong>RSL Speedwoofer 10S MKII</strong> subwoofer (381 x 441 x 394 mm, grille off) sits on the floor just right of the motion platform, front flush with the platform front edge (Y = 1420), 15 mm clear of its right edge (min X = 855), driver aimed 45 degrees diagonally back toward the seat (driver normal -X/-Y); the rear slot port/amp faces outboard/forward into open room. A fourth <strong>LG 27GP83B-B</strong> is flipped <strong>upside down</strong> in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), and pitched <strong>27.6 deg down</strong> with its bottom edge moved back to sit exactly on the centre monitor's <strong>top front edge</strong> at (290, 643.5, 1242.4) mm. Its screen-centre normal passes through the three lower monitors' convergence point at (290, -97.9, 1060) mm (the driver's head ideal). Only its placement is modeled; no mount or bracket is drawn yet. The seat area adds ported tk-racing-pro 4040 <strong>seat rails</strong> with 12 corner brackets, a forward U pull handle, and <strong>seat sliders</strong> linked by a V-shaped front release bar (viewer-only, riding with the rig). Left of the rig sits the static <strong>Sim-Rig-Sidecar</strong> (24 in raw-silver 1530 frame, 12U two-strip rack plate, shelf + PC slide rails, clear plexi and a footless Torrent TG inside at the top), 10 mm clear of the rig's swept motion envelope at the default 752 x 1020 mm actuator spacing.",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked TK Racing Pro baseline. The ten-body chassis below Z = 120 stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck, now slid <strong>80 mm rearward</strong> (Y 1010..1370). The shifter side arm and the former overhead second pedal deck are removed. The old separate wheel and monitor upright pairs are merged into one shared pair of <strong>4080 x 1210 uprights</strong> at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount and the monitor head. <strong>Orange</strong>: two upper 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two <strong>4080 x 360 front uprights</strong> back at the chassis front (Y 1370..1450, Z 0..360, now the same height as the rear uprights), and two 4080 x 360 rear uprights (Y 0..80). The wheel mount plate + brackets are <strong>tilted up 10 degrees</strong> about the plate centre (top Z 739.1). <strong>Blue</strong>: the v0.4.5 monitor head moved <strong>back 120 mm</strong> so its 4080 x 1250 middle beam is behind the uprights (Y 880..920, Z 881.5..961.5), with clamp plates, 2 in mount gap, 10 mm spacers, 580 mm arms at 45 degrees and the four monitors <strong>dropped</strong> so the lower monitors' bottom edge is at Z 739.1, exactly the wheel-mount top (centre monitor Y 763.5..815.2, Z 739.1..1103.9). <strong>Cyan</strong>: 22 beam-gap 3 mm plexiglass cable-run panels tiled from the rear uprights to the shared uprights outside (Y 80..800) and to the shifted floor pedal deck inside (Y 80..1010). Underneath sits the eRacing-Lab <strong>RS ULTIMATE Gen 2</strong> 6-DOF platform, split into 30 motion-grouped viewer nodes, with sliders for heave, pitch, roll, surge, sway, yaw and vertical-actuator spacing: the rig, seat hardware, V3I pedals and monitors move while the sidecar and subwoofer stay static on the floor. The <strong>seat area</strong> adds ported tk-racing-pro 4040 seat rails with 12 corner brackets, a forward U pull handle and seat sliders linked by a V-shaped front release bar. A viewer-only <strong>V3I three-pedal unit</strong> sits above the floor pedal deck: centred on X 290, foot-pad fronts flush with the deck front Y 1370 and pad bottoms 100 mm above the deck top at Z 270 (overall X 114.6..465.4, Y 632.7..1370, Z 270..500.4). The three LG 27GP83B-B monitors plus the flipped fourth top monitor (bottom edge on the centre monitor's top front edge, pitched 27.6 deg down at the same convergence point) are viewer-only. A black RSL Speedwoofer 10S MKII sits on the room floor (Z -300) front-right of the motion platform. Left of the rig sits the static Sim-Rig-Sidecar (24 in raw-silver 1530 frame, rack plate, rails, clear plexi and footless Torrent TG), pulled back 80 mm to stay flush with the new rig front at Y 1450 and 10 mm clear of the swept envelope at the default actuator spacing.",
     "specs": [
       {
         "label": "Scene envelope",
-        "value": "2362.3 x 1533 x 1885.0 mm"
+        "value": "2362.3 x 1453 x 1746.5 mm"
       },
       {
         "label": "Bodies",
-        "value": "85 solids / 22 unique parts (rig CAD)"
+        "value": "78 solids / 21 unique parts (rig CAD)"
       },
       {
         "label": "Viewer nodes",
-        "value": "58 nodes: rig + seats + 4 monitors + 30 RS + sidecar + sub"
+        "value": "71 mesh nodes: 57 main GLB + 14 V3I pedal GLB"
+      },
+      {
+        "label": "Wheel mount",
+        "value": "tilted up 10 deg - top Z 739.1"
       },
       {
         "label": "Monitor head",
-        "value": "front-mounted on shared uprights"
+        "value": "rear-mounted on uprights - monitors dropped to wheel-mount top"
       },
       {
         "label": "Cable runs",
-        "value": "24 plexi panels, 3 mm"
+        "value": "22 plexi panels, 3 mm"
       },
       {
         "label": "RS platform",
-        "value": "RS ULTIMATE Gen 2 under rig - 6-DOF + spacing sliders"
+        "value": "RS ULTIMATE Gen 2 - 6-DOF + spacing sliders"
       },
       {
         "label": "Monitors",
@@ -44,12 +48,16 @@
         "value": "upside down, bottom edge on centre top front edge, 27.6 deg down"
       },
       {
-        "label": "Subwoofer",
-        "value": "RSL 10S MKII, front-right floor (Z -300)"
+        "label": "V3I pedals",
+        "value": "3 pedals; pads Z 270 (100 mm above deck), front flush Y 1370"
       },
       {
         "label": "Seat area",
         "value": "2 x 4040 rails, sliders, pull handle"
+      },
+      {
+        "label": "Subwoofer",
+        "value": "RSL 10S MKII, front-right floor (Z -300)"
       },
       {
         "label": "Sidecar",
@@ -64,7 +72,7 @@
       "Toggle parts in the sidebar"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim Rig",
-    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the monitor head and VESA plates are refreshed from <code>tk-racing-pro</code> v0.4.5 (plan-traced stand); other reference blockouts and the plexiglass bolt pattern are approximate design geometry. Orange: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1450..1530, Z 0..760), two 4080 x 360 rear uprights (X -40..0 and 580..620, Y 0..80, Z 0..360), and the shared 4080 x 1210 wheel/monitor uprights (X -40..0 and 580..620, Y 800..880, Z 0..1210). Gold: donor second pedal deck, flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; lowest side-plate bolt-slot arc centre aligned to the upper beam top side-face T-slot at Z = 340; spans Y ~1057..1444, Z 327.5..509.8. Blue: v0.4.5 monitor head on the shared uprights' front face: 4080 x 1250 beam (X -335..915, Y 760..800, Z 1020..1100), centre 220 mm VESA plate 2 in ahead (Y 705.2..709.2, Z 950..1170), tapered clamp plates on top-left (Z 1100..1106) and bottom-right (Z 1008..1014) with 8 corner brackets + 8 clamp bolts, two 580 mm arms pivoting at X = 290 +/- 513.64, Y 630 with O12 pivot bolts, outer 220 mm VESA plates at (-279.30, 471.39) / (859.30, 471.39), Z 950..1170. Cyan: 24 beam-gap plexiglass panels only (the four vertical between-upright sheets are deleted because the upright pairs are merged): 200 mm tall (Z 80..280) in 160/80/50 mm lengths; outer tiled Y 80..800 (4 x 160 + 1 x 80 per side), inner tiled Y 80..1090 (6 x 160 + 1 x 50 per side), X -3..0, 40..43, 537..540, 580..583. Monitors: three LG 27GP83B-B panel heads (614.2 x 364.8 x 51.7 mm, VESA 100x100) vendored from <code>lg-27gp83b</code> @ e5a15c3, viewer-only (not part of the 85-solid CAD assembly, BOM or STEP exports). A fourth LG 27GP83B-B is flipped upside down in its own plane (thick 20.35 mm chin/bezel at the top, thin 8.24 mm bezel at the bottom), centred on X 290. Its bottom edge is anchored to the centre monitor's top front edge at (290, 643.5, 1242.4): the screen-plane centre therefore moves back with the tilt to (290, 558.87, 1403.98), and the panel is pitched 27.64 deg down so its screen-centre normal passes through the three-monitor convergence point (290, -97.9, 1060). Viewer-only nodes <code>top_monitor_shells</code>, <code>top_monitor_screens</code> and <code>top_monitor_accents</code>; bbox X -17.1..597.1, Y 474.25..686.56, Z 1242.4..1584.95. No mount, bracket or arm is modeled yet. Centre monitor Y 643.5..695.2 (screen plane at Y 643.5, back at 695.2), lining up with the wheel plate Y 670..750; all monitors stay ahead of the shared uprights at Y 800. Side monitors at 45 degrees touch the centre monitor's front corners at (-17.1, 643.5) and (597.1, 643.5). The shifter side arm is removed. Floor pedal-deck position adjustment is still upcoming. Subwoofer: vendored RSL Speedwoofer 10S MKII model (<code>rsl_10s_mkii</code> @ ca50469, 95 bodies, grille off) on the room floor at Z = -300 (same floor plane as the RS platform underside, updated for rs-ultimate @ 2b93f1d), bbox X 855..1408.74, Y 866.26..1420, Z -300..93.7; front-most edge flush with the motion platform front Y = 1420, 15 mm right of platform edge X = 840, driver aimed 45 deg back toward the seat. Viewer-only geometry, not in CAD BOM/STEP exports. Seat hardware (viewer-only): tk-racing-pro @ 03fd3ae 4040 seat rails + 12 corner brackets, forward U pull handle, and 2 seat sliders with a V-shaped front release bar (seat_rails + seat_sliders nodes; together X 6..574, Y 0..550, Z 120..220); rides with the rig in the motion sliders. RS ULTIMATE Gen 2: vendored rs-ultimate @ 2b93f1d (53 mechanical solids in 30 viewer nodes, electronics omitted), mounted with RS origin at (290, 725, -300) so the rig base underside is at RS Z 300 and the room floor is Z -300; <code>tools/motion.js</code> is adapted to the sim-rig frame. Sidecar: vendored sim-rig-sidecar @ 1d6396b + fractal-torrent @ 39f40fe (7 static nodes): 24.0 x 54.4 x 27.0 in raw-silver 1530 frame, 2 laser-cut rear rack plate strips, angle shelf + PC slide rails, 3 mm clear plexi, footless Torrent TG inside at the top; floor Z -300, top Z 385.8, overall bbox X -953.6..-338.0, Y 145.065..1533.0; right face X -338.0 leaves 10 mm to the swept rig envelope at default 752 x 1020 mm spacing (left reach -327.9, recomputed for the current mount; the original sidecar package constant was -325.5, so the viewer shifts the sidecar 2.5 mm left).",
+    "note_html": "<strong>Working concept &mdash; not for fabrication.</strong> Baseline chassis synced from <code>tk-racing-pro</code> v0.4.0; monitor head/VESA plates refreshed from <code>tk-racing-pro</code> v0.4.5. Orange: upper 40120 side beams X 0..40 / 540..580, Y 0..1450, Z 240..360; front crossmember Y 1410..1450; front uprights 4080 x 360 X -40..0 / 580..620, Y 1370..1450, Z 0..360; rear uprights 4080 x 360 Y 0..80, Z 0..360; shared wheel/monitor uprights 4080 x 1210 Y 800..880, Z 0..1210. Floor pedal deck shifted 80 mm rearward: side/top plates Y 1010..1370, crossbars at Y 1010..1050 and 1330..1370, top Z 170. Overhead second pedal deck removed. Rig CAD: <strong>78 solids / 21 unique parts</strong>, envelope <strong>1741.46 x 1450 x 1210 mm</strong>, volume 28,809,271.93 mm3. Wheel mount: plate + brackets rotated 10 deg about X through (290, 678, 660) and shifted 1 mm toward the driver; plate bbox X 0..580, Y 657.14..748.08, Z 579.55..739.13; brackets X -6..6 / 574..586, Y 667.19..799.66, Z 549.69..673.24 (0.34 mm clear of the uprights); wheel-mount top Z 739.13. Cyan: 22 beam-gap 3 mm plexi panels 200 mm tall (Z 80..280): outer 4 x 160 + 80 per side Y 80..800; inner 5 x 160 + 130 per side Y 80..1010; X lanes -3..0, 40..43, 537..540, 580..583. Monitors: viewer-only LG 27GP83B-B panel heads @ e5a15c3. Head moved back 120 mm: beam Y 880..920, Z 881.53..961.53; centre VESA plate Y 825.2..829.2, Z 811.53..1031.53; side VESA plates at (-279.30, 591.39) / (859.30, 591.39); all lower monitor bottom edges at Z 739.13 = wheel-mount top; centre monitor Y 763.5..815.2; side monitor bodies max Y 771.98. With the head behind the uprights the centre and top monitor edges overlap the inner corners of the shared 4080 uprights at X -17.1..0 and 580..597.1. Top monitor: flipped upside down, bottom edge anchored at (290, 763.5, 1103.93) on the centre top front edge, screen-plane centre (290, 678.87, 1265.51), pitch 27.64 deg down, convergence point (290, 22.10, 921.53), body X -17.1..597.1, Y 594.25..806.56, Z 1103.93..1446.48; no mount modeled. Seat hardware (viewer-only): tk-racing-pro @ 03fd3ae seat rails + 12 corner brackets, forward U pull handle, seat sliders + V release bar. V3I pedals (viewer-only, CC BY-NC-SA 4.0): models/ffb-pedal-v3i.glb with 14 layer nodes (214,125 triangles, coarse 5 mm / 1.2 rad tessellation) from the DIY-Sim-Racing-FFB-Pedal-V3I working tree after d938080c; root matrix maps model (X rearward, Y up, Z lateral) to rig X = 290 - z, Y = 1161.7304 - x, Z = 427.09 + y; world bbox X 114.60..465.40, Y 632.70..1370.00, Z 270.00..500.43; foot pads 100 mm above deck top (Z 170), fronts flush with deck front Y 1370; rides with the rig; not in rig CAD/BOM/STEP. Subwoofer: rsl_10s_mkii @ ca50469, floor Z -300, X 855..1408.74, Y 866.26..1420, Z -300..93.7. RS ULTIMATE Gen 2: rs-ultimate @ 2b93f1d, 53 mechanical solids in 30 motion nodes, mounted with RS origin (290, 725, -300), floor Z -300; tools/motion.js adapted to the sim-rig frame. Sidecar: sim-rig-sidecar @ 1d6396b + fractal-torrent @ 39f40fe, 7 static nodes, floor Z -300, origin (-950.6, 68.24, -300), overall bbox X -953.6..-338.0, Y 65.065..1453.0, Z -300..385.8; pulled 80 mm back with the rig front; right face X -338.0 leaves 10 mm to the recomputed swept left reach -327.9 at the default 752 x 1020 mm actuator spacing (widening spanX moves the left actuators outward toward the sidecar).",
     "count_noun": "parts visible",
     "stage_badge": "Fortney Sim Rig / rebuild concept"
   },
@@ -126,13 +134,6 @@
       "default": true
     },
     {
-      "id": "show_second_deck",
-      "type": "checkbox",
-      "label": "Second pedal deck, inverted, 15 deg tilt (gold)",
-      "section": "Fortney rebuild additions",
-      "default": true
-    },
-    {
       "id": "show_monitor_setup",
       "type": "checkbox",
       "label": "Monitor head on shared uprights - v0.4.5 (blue)",
@@ -142,7 +143,7 @@
     {
       "id": "show_plexi_panels",
       "type": "checkbox",
-      "label": "3 mm plexiglass cable-run sheets x 24 (cyan)",
+      "label": "3 mm plexiglass cable-run sheets x 22 (cyan)",
       "section": "Fortney rebuild additions",
       "default": true
     },
@@ -165,6 +166,13 @@
       "type": "checkbox",
       "label": "Seat sliders x 2 + V release bar + forward U pull handle",
       "section": "Seat area - ported tk-racing-pro @ 03fd3ae",
+      "default": true
+    },
+    {
+      "id": "show_v3i_pedals",
+      "type": "checkbox",
+      "label": "V3I three-pedal unit - centred X 290, foot-pad fronts at Y 1370, pad bottoms 100 mm above deck top (Z 270), rides with rig",
+      "section": "V3I FFB pedals - viewer-only (three pedals above floor pedal deck)",
       "default": true
     },
     {
@@ -460,16 +468,6 @@
       "motion": "rig"
     },
     {
-      "id": "second_deck",
-      "glb": "models/sim-rig.glb",
-      "node": "second_deck",
-      "when": {
-        "show_second_deck": true
-      },
-      "explode": 1.8,
-      "motion": "rig"
-    },
-    {
       "id": "monitor_setup",
       "glb": "models/sim-rig.glb",
       "node": "monitor_setup",
@@ -517,6 +515,31 @@
         "show_seat_sliders": true
       },
       "explode": 1.0,
+      "motion": "rig"
+    },
+    {
+      "id": "v3i_pedals",
+      "glb": "models/ffb-pedal-v3i.glb",
+      "nodes": [
+        "frame_and_rail",
+        "static_hardware",
+        "screw_L",
+        "screw_C",
+        "screw_R",
+        "pedal_L",
+        "pedal_C",
+        "pedal_R",
+        "linkage_L",
+        "linkage_C",
+        "linkage_R",
+        "carriage_L",
+        "carriage_C",
+        "carriage_R"
+      ],
+      "when": {
+        "show_v3i_pedals": true
+      },
+      "explode": 0.0,
       "motion": "rig"
     },
     {
@@ -935,8 +958,8 @@
   "presets": [
     {
       "id": "rebuild-concept",
-      "label": "Rebuild concept - rig + seat area + sidecar + motion",
-      "description": "Everything: the Fortney rebuild on the RS ULTIMATE Gen 2 motion platform, ported seat rails/sliders and pull handle, the three-monitor 45 deg array plus flipped top monitor, the front-right RSL subwoofer, and the static 24 in Sim-Rig-Sidecar with rack plate, rails, plexi and footless Torrent TG to the left.",
+      "label": "Rebuild concept - rig + seats + V3I pedals + sidecar + motion",
+      "description": "Everything: the Fortney rebuild on the RS ULTIMATE Gen 2 motion platform, ported seat rails/sliders and pull handle, the rear-mounted 45 deg triple-monitor array plus flipped top monitor dropped to the tilted wheel-mount top, the V3I triple pedal unit above the shifted floor pedal deck, the front-right RSL subwoofer, and the static 24 in Sim-Rig-Sidecar with rack plate, rails, plexi and footless Torrent TG to the left.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -947,7 +970,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -982,13 +1004,14 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       }
     },
     {
       "id": "sidecar-motion",
       "label": "Sidecar + rig + motion platform",
-      "description": "Full rig on the RS ULTIMATE platform with seats, monitors and sidecar, without the subwoofer: drag the motion sliders to see the rig move inside the sidecar's swept envelope (10 mm clear at the default 752 x 1020 mm actuator spacing).",
+      "description": "Full rig on the RS ULTIMATE platform with seats, V3I pedals, monitors and sidecar, without the subwoofer: drag the motion sliders to see the rig move inside the sidecar's swept envelope (10 mm clear at the default 752 x 1020 mm actuator spacing).",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -999,7 +1022,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1034,13 +1056,14 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       }
     },
     {
       "id": "cable-runs-only",
       "label": "Cable-run plexi only",
-      "description": "Only the cyan 3 mm plexiglass cable-run enclosure: 24 beam-gap panels.",
+      "description": "Only the cyan 3 mm plexiglass cable-run enclosure: 22 beam-gap panels.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -1051,7 +1074,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": true,
         "show_upright_rear": false,
@@ -1086,13 +1108,14 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
       "id": "monitor-only",
-      "label": "Monitor stand + lower monitors",
-      "description": "Only the blue monitor head/stand and the lower three LG 27GP83B-B monitors on their 45 deg VESA mounts.",
+      "label": "Monitor head + lower monitors",
+      "description": "Only the blue monitor head on the rear face of the shared uprights and the lower three LG 27GP83B-B monitors on their 45 deg VESA mounts, dropped to the wheel-mount top reference height.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -1103,7 +1126,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": true,
         "show_plexi_panels": false,
         "show_upright_rear": false,
@@ -1138,29 +1160,30 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
-      "id": "pedal-deck-focus",
-      "label": "Second pedal deck only",
-      "description": "Only the gold donor second pedal deck: flipped 180 degrees, tilted 15 degrees head-up, sitting above the upper beam height.",
+      "id": "v3i-pedals-focus",
+      "label": "V3I pedals on floor pedal deck",
+      "description": "Just the floor pedal deck (Y 1010..1370, top Z 170) and the viewer-only V3I three-pedal unit: centred X 290, foot-pad fronts flush with the deck front Y 1370, pad bottoms 100 mm above the deck top at Z 270.",
       "view": "iso",
       "controls": {
-        "show_base_frame": false,
-        "show_deck_crossbars": false,
-        "show_deck_plates": false,
+        "show_base_frame": true,
+        "show_deck_crossbars": true,
+        "show_deck_plates": true,
         "show_uprights_existing": false,
         "show_wheel_mount": false,
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": true,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
         "show_seat_rails": false,
         "show_seat_sliders": false,
+        "show_v3i_pedals": true,
         "show_rs_bottom_frame": false,
         "show_rs_upper_frame": false,
         "show_rs_corner_brackets": false,
@@ -1196,7 +1219,7 @@
     {
       "id": "existing-rig",
       "label": "Existing Pro Rig + seat area + RS motion",
-      "description": "Baseline chassis plus the carried-over uprights and wheel mount, ported seat rails/sliders, monitors, subwoofer and the RS ULTIMATE platform, without the Fortney upper rebuild or sidecar.",
+      "description": "Baseline chassis plus the carried-over uprights and wheel mount, ported seat rails/sliders, monitors, subwoofer and the RS ULTIMATE platform, without the Fortney upper rebuild, V3I pedals or sidecar.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -1207,7 +1230,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
@@ -1242,7 +1264,8 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
@@ -1259,7 +1282,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
@@ -1294,13 +1316,14 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
       "id": "rebuild-rs-ultimate",
       "label": "Rebuild on RS ULTIMATE Gen 2",
-      "description": "Full rig rebuild on the eRacing-Lab RS ULTIMATE Gen 2 motion platform with all 30 RS motion nodes, seat hardware, four monitors and front-right subwoofer, without the sidecar.",
+      "description": "Full rig rebuild on the eRacing-Lab RS ULTIMATE Gen 2 motion platform with all 30 RS motion nodes, seat hardware, V3I triple pedals, four monitors and front-right subwoofer, without the sidecar.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -1311,7 +1334,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1346,13 +1368,14 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": true
       }
     },
     {
       "id": "monitors",
       "label": "Monitors on stand (45 deg) + top monitor",
-      "description": "Three LG 27GP83B-B monitors at 45 degrees with touching inner edges, plus a fourth LG 27GP83B-B flipped upside down in its own plane (thick chin/bezel on top) with its bottom edge sitting back on the centre monitor's top front edge, pitched 27.6 deg down at the lower array's convergence point. VESA plates sit 2 in off the extrusions and the lower monitors 10 mm off their plates; the top monitor has no mount modeled yet.",
+      "description": "Three LG 27GP83B-B monitors at 45 degrees with touching inner edges, plus a fourth LG 27GP83B-B flipped upside down in its own plane (thick chin/bezel on top) with its bottom edge on the centre monitor's top front edge, pitched 27.6 deg down at the lower array's convergence point. The head is on the rear face of the shared uprights (beam Y 880..920) and dropped so the lower monitors' bottom edge is at Z 739.1, the tilted wheel-mount top; the top monitor has no mount modeled yet.",
       "view": "iso",
       "controls": {
         "show_base_frame": false,
@@ -1363,7 +1386,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": true,
         "show_plexi_panels": false,
         "show_upright_rear": false,
@@ -1398,7 +1420,8 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
@@ -1415,7 +1438,6 @@
         "show_upper_beams": false,
         "show_upper_front_crossmember": false,
         "show_front_uprights": false,
-        "show_second_deck": false,
         "show_monitor_setup": false,
         "show_plexi_panels": false,
         "show_upright_rear": false,
@@ -1450,13 +1472,14 @@
         "show_sidecar_plexi": false,
         "show_slide_rails": false,
         "show_torrent_body": false,
-        "show_torrent_glass": false
+        "show_torrent_glass": false,
+        "show_v3i_pedals": false
       }
     },
     {
       "id": "motion-lean-back",
       "label": "Pose: full lean back (8.4 deg)",
-      "description": "Full lean back at the default spacing: rear actuators at -75 mm, front at +75 mm; the whole rig, seats and monitors tilt while the sidecar and subwoofer stay static on the floor.",
+      "description": "Full lean back at the default spacing: rear actuators at -75 mm, front at +75 mm; the whole rig, seats, V3I pedals and monitors tilt while the sidecar and subwoofer stay static on the floor.",
       "view": "iso",
       "controls": {
         "show_base_frame": true,
@@ -1467,7 +1490,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1502,7 +1524,8 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       },
       "motion": {
         "pitch": 8.4,
@@ -1523,7 +1546,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1558,7 +1580,8 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       },
       "motion": {
         "heave": 75.0
@@ -1578,7 +1601,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1613,7 +1635,8 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       },
       "motion": {
         "yaw": 10.0
@@ -1633,7 +1656,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1668,7 +1690,8 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       },
       "motion": {
         "spanX": 826.0,
@@ -1689,7 +1712,6 @@
         "show_upper_beams": true,
         "show_upper_front_crossmember": true,
         "show_front_uprights": true,
-        "show_second_deck": true,
         "show_monitor_setup": true,
         "show_plexi_panels": true,
         "show_upright_rear": true,
@@ -1724,7 +1746,8 @@
         "show_sidecar_plexi": true,
         "show_slide_rails": true,
         "show_torrent_body": true,
-        "show_torrent_glass": true
+        "show_torrent_glass": true,
+        "show_v3i_pedals": true
       },
       "motion": {
         "spanX": 684.0,

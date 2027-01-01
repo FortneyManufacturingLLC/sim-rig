@@ -191,36 +191,15 @@ class WheelMountParams:
     bracket_size_mm: tuple[float, float, float] = (12.0, 116.0, 105.0)
     bracket_center_y_mm: float = 742.0
     bracket_center_z_mm: float = 622.0
+    #: Tilt the whole plate + bracket assembly about X through the plate centre
+    #: so the driver-facing normal points 10 deg upward (top edge tips away
+    #: from the driver).  A 1 mm shift toward the driver keeps the rotated
+    #: bracket boxes ~0.34 mm clear of the shared uprights at Y = 800.
+    tilt_up_deg: float = 10.0
+    tilt_shift_y_mm: float = -1.0
 
 
 WHEEL_MOUNT = WheelMountParams()
-
-
-@dataclass(frozen=True)
-class SecondPedalDeckParams:
-    """Donor pedal deck re-used as an overhead inverted-pedal deck.
-
-    The deck is the same five-part assembly as the baseline pedal deck (2 side
-    plates, top plate, 2 x 4040 crossbars).  It is turned 180 degrees about Z
-    (pointing the original heel end toward the driver) and tilted by
-    ``tilt_deg`` with the seat-facing edge raised.  The lowest bolt slot feature
-    of the tilted side plates (canonical U=40, V=80, lower arc centre of the
-    30 mm vertical slot) is placed on the topmost side-face T-slot centreline of
-    the upper 40120 beams (20 mm below the beam top), so the deck bolts to the
-    beams instead of floating above them.
-    """
-
-    center_x_mm: float = 290.0
-    center_y_mm: float = 1270.0
-    tilt_deg: float = 15.0  # seat-facing (driver side) edge raised
-    #: Side-plate feature (canonical U along deck length, V up the plate) placed
-    #: on the upper 40120 beam's topmost side-face T-slot centreline.  (40, 80)
-    #: is the lower arc centre of the left 30 mm vertical slot - the lowest
-    #: bolt feature of the tilted deck - so a bolt at the bottom of that slot
-    #: goes straight into the beam's top side slot at Z = upper top - 20 = 340.
-    slot_align_u_mm: float = 40.0
-    slot_align_v_mm: float = 80.0
-    upper_slot_inset_mm: float = 20.0  # top side-face T-slot centre is 20 mm below beam top
 
 
 @dataclass(frozen=True)
@@ -235,10 +214,12 @@ class MonitorStandParams:
     beam's top-left and bottom-right with 8 corner brackets/bolts, centre VESA
     plate on the driver face, two 580 mm side arms pivoting at the clamp plate
     corners with pivot bolts, and outer 220 mm VESA plates parallel to the
-    arms.  With ``head_mounted_in_front`` the beam sits on the driver-facing
-    face of the shared uprights above the wheel mount (beam Y 760..800,
-    Z 1020..1100), putting the monitors forward in line with the wheel plate
-    instead of colliding with tall shared uprights behind them.
+    arms.  With ``head_mounted_in_front=False`` (current) the 4080 x 1250
+    middle beam sits on the rear face of the shared uprights (beam Y 880..920),
+    so the left/right center bar is behind the uprights again.  The head's Z is
+    solved from the wheel mount: the beam/arm/VESA/monitor centre sits
+    ``monitor_height / 2`` above the top of the tilted wheel mount so the
+    lower monitors' bottom edge lines up with the wheel mount top.
     """
 
     upright_profile: str = "4080"
@@ -246,11 +227,10 @@ class MonitorStandParams:
     upright_x_min_mm: tuple[float, float] = (-40.0, 580.0)
     upright_y_min_mm: float = 800.0  # shared wheel/monitor uprights Y 800..880
     behind_gap_mm: float = 0.0  # gap between upright face and crossbar face
-    head_mounted_in_front: bool = True  # beam on front (driver-facing) face of shared uprights
+    head_mounted_in_front: bool = False  # beam on rear face of shared uprights (Y 880..920)
     # Head geometry refreshed from tk-racing-pro v0.4.5 (plan-traced monitor stand)
     crossbar_profile: str = "4080"
     crossbar_length_mm: float = 1250.0
-    crossbar_z_bottom_mm: float = 1020.0
     crossbar_height_mm: float = 80.0
     arm_profile: str = "4080"
     arm_length_mm: float = 580.0
@@ -375,14 +355,14 @@ class RigParams:
     )
 
     # --- wheel deck box: two side plates from the floor up to the top plate
-    deck_y0_mm: float = 1090.0
+    deck_y0_mm: float = 1010.0  # floor pedal deck slid 80 mm rearward (was 1090)
     deck_depth_mm: float = 360.0
     deck_shoulder_height_mm: float = 160.0  # underside of the top plate
     deck_side_thickness_mm: float = 10.0  # side plates sit outside the 580 rails
     deck_crossbar_profile: str = "4040"
     deck_crossbars: tuple[DeckCrossbarParams, ...] = (
-        DeckCrossbarParams(center_y_mm=1110.0, center_z_mm=140.0, length_mm=580.0),
-        DeckCrossbarParams(center_y_mm=1430.0, center_z_mm=140.0, length_mm=580.0),
+        DeckCrossbarParams(center_y_mm=1030.0, center_z_mm=140.0, length_mm=580.0),
+        DeckCrossbarParams(center_y_mm=1350.0, center_z_mm=140.0, length_mm=580.0),
     )
 
     # --- superstructure carried from the Pro Rig (shifter side arm removed)
@@ -392,9 +372,9 @@ class RigParams:
 
     # --- Fortney modifications: second-level 40120 frame + donor front uprights
     upper_layer: UpperLayerParams = UpperLayerParams(top_z_mm=360.0)
-    # front uprights sit in front of the chassis (Y 1450..1530), clear of the pedal deck
-    front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1450.0)
-    second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
+    # front uprights now sit at the chassis front (Y 1370..1450, Z 0..360) after the
+    # floor pedal deck moved 80 mm rearward; same 360 mm height as the rear uprights
+    front_uprights: UprightPairParams = UprightPairParams(length_mm=360.0, y_min_mm=1370.0)
     monitor_stand: MonitorStandParams = MonitorStandParams()
     monitors: MonitorArrayParams = MonitorArrayParams()
     subwoofer: SubwooferParams = SubwooferParams()

@@ -146,7 +146,6 @@ RIG_NODE_ORDER = (
     "upper_beams",
     "upper_front_crossmember",
     "front_uprights",
-    "second_deck",
     "monitor_setup",
     "plexi_panels",
     "upright_rear",
@@ -190,13 +189,6 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
     "upper_beams": ("upper-beam-left", "upper-beam-right"),
     "upper_front_crossmember": ("upper-front-crossmember",),
     "front_uprights": ("upright-front-left", "upright-front-right"),
-    "second_deck": (
-        "inverted-deck-crossbar-1",
-        "inverted-deck-crossbar-2",
-        "inverted-deck-side-left",
-        "inverted-deck-side-right",
-        "inverted-deck-top-plate",
-    ),
     "monitor_setup": (),  # every instance whose name starts with "monitor-"
     "plexi_panels": (),  # every instance whose name starts with "plexi-"
     "upright_rear": ("upright-rear-left", "upright-rear-right"),
@@ -212,7 +204,6 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "upper_beams": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "upper_front_crossmember": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "front_uprights": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
-    "second_deck": ("second_deck_gold", (0.78, 0.48, 0.10), 0.58, 0.40),
     "monitor_setup": ("monitor_blue_anodized", (0.06, 0.23, 0.52), 0.62, 0.40),
     "plexi_panels": ("plexi_cyan", (0.10, 0.58, 0.66), 0.10, 0.18),
     "upright_rear": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),

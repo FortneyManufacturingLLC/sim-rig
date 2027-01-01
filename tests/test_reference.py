@@ -26,7 +26,7 @@ import pytest
 from build123d import import_step
 
 from sim_rig.model import build_assembly, build_instances
-from sim_rig.params import PROFILES
+from sim_rig.params import PROFILES, VARIANTS
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "reference" / "fusion-v1.0" / "Sim Rig.step"
@@ -41,6 +41,9 @@ SCALE_CORRECTED = {8: 10, 9: 11}
 # 47-face topology.  Every other matched body must match the face count exactly.
 SEAM_SPLIT_INDICES = {5, 6}
 CAPTURE_4040_WIDTH_MM = 38.692646
+#: Floor pedal deck (side/top plates + crossbars) deliberately shifted 80 mm rearward.
+DECK_SHIFT_Y_MM = VARIANTS["standard"].deck_y0_mm - 1090.0
+DECK_SHIFTED = {5, 6, 7, 8, 9}
 
 
 @pytest.fixture(scope="module")
@@ -70,7 +73,12 @@ def test_body_matches_fusion_reference(index: int, reference_solids, instances) 
     mb, rb = mine.bounding_box(), ref.bounding_box()
     for attr in ("min", "max"):
         m, r = getattr(mb, attr), getattr(rb, attr)
-        assert (m.X, m.Y, m.Z) == pytest.approx((r.X, r.Y, r.Z), abs=1e-3)
+        if index in DECK_SHIFTED:
+            # floor pedal deck deliberately slid 80 mm toward the seat (-Y)
+            assert (m.X, m.Z) == pytest.approx((r.X, r.Z), abs=1e-3)
+            assert m.Y == pytest.approx(r.Y + DECK_SHIFT_Y_MM, abs=1e-3)
+        else:
+            assert (m.X, m.Y, m.Z) == pytest.approx((r.X, r.Y, r.Z), abs=1e-3)
 
     if index not in SEAM_SPLIT_INDICES:
         assert len(mine.faces()) == len(ref.faces())
@@ -80,7 +88,7 @@ def test_removed_transducer_mount_plates_are_not_in_the_chassis(instances) -> No
     keys = [inst.part_key for inst in instances]
     assert "plate-mount" not in keys
     assert len(instances[:10]) == 10  # baseline chassis bodies
-    assert len(instances) == 85  # + 2 shared uprights + 3 wheel mount + 7 upper/front/rear + 5 second deck + 34 monitor head + 24 plexi panels
+    assert len(instances) == 78  # + 2 shared uprights + 3 wheel mount + 7 upper/front/rear + 34 monitor head + 22 plexi panels
 
 
 @pytest.mark.parametrize("index", sorted(SCALE_CORRECTED))
@@ -100,7 +108,9 @@ def test_4040_crossbars_use_corrected_true_40mm_section(
     assert (mb.size.X, mb.size.Y, mb.size.Z) == pytest.approx((580.0, 40.0, 40.0), abs=1e-4)
     assert mb.min.X == pytest.approx(rb.min.X, abs=1e-3)
     assert mb.max.X == pytest.approx(rb.max.X, abs=1e-3)
-    assert (mb.min.Y + mb.max.Y) / 2 == pytest.approx((rb.min.Y + rb.max.Y) / 2, abs=1e-3)
+    assert (mb.min.Y + mb.max.Y) / 2 == pytest.approx(
+        (rb.min.Y + rb.max.Y) / 2 + DECK_SHIFT_Y_MM, abs=1e-3
+    )
     assert (mb.min.Z + mb.max.Z) / 2 == pytest.approx((rb.min.Z + rb.max.Z) / 2, abs=1e-3)
     assert rb.size.Y == pytest.approx(CAPTURE_4040_WIDTH_MM, abs=1e-3)
     assert mb.min.Z == pytest.approx(120.0, abs=1e-3)
@@ -116,7 +126,7 @@ def test_assembly_matches_expected_volume(reference_solids, instances) -> None:
         expected_chassis, rel=1e-6
     )
     assembly = build_assembly()
-    assert len(assembly.solids()) == len(instances) == 85
+    assert len(assembly.solids()) == len(instances) == 78
     assert assembly.volume == pytest.approx(
         sum(inst.body.volume for inst in instances), rel=1e-6
     )
