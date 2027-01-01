@@ -95,11 +95,15 @@ array's convergence point at **(290, 22.10, 921.53) mm**. Its body spans X -17.1
 Y 594.25..806.56, Z 1103.93..1446.48.
 
 A viewer-only **V3I three-pedal unit** (CC BY-NC-SA 4.0) sits above the floor pedal deck as
-the 14-layer `models/ffb-pedal-v3i.glb` (`v3i_pedals` layer, rides with the rig): centred
-on X 290, foot-pad fronts flush with the shifted deck front Y 1370, pad bottoms 100 mm
-above the deck top at Z 270; overall X 114.6..465.4, Y 632.7..1370, Z 270..500.4. It is
-from the sibling `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d`; not in the
-rig CAD BOM/STEP.
+the 14-layer `models/ffb-pedal-v3i.glb` (`v3i_pedals` layer, rides with the rig). It faces
+the driver: model +X (overhead frame/servos) maps to rig +Y, model +Y to rig +Z, model +Z
+to rig +X (proper rotation, left/right preserved), so the foot-pad face normals point
+rig -Y and up. Centred on X 290; the hanging pedal layers (pads/arms) span Y
+1111.2..1268.8, centred over the shifted deck at Y 1190; pad bottoms are 100 mm above the
+deck top at Z 270. The overhead frame/servos run forward to Y 1848.4, clearing the front
+uprights (top Z 360) with frame bottom Z 382.5 (22.5 mm gap). Overall bbox X
+114.6..465.4, Y 1111.2..1848.4, Z 270..500.4. From the sibling
+`DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d`; not in the rig CAD BOM/STEP.
 
 A black **RSL Speedwoofer 10S MKII** (381 x 441 x 394 mm, grille off) sits on the room floor
 just right of the motion platform, front flush with the platform front edge (Y = 1420) and
@@ -108,7 +112,7 @@ Z -300..93.7). Its driver is aimed 45 deg diagonally back toward the seat; the r
 port/amp faces outboard/forward. It is viewer-only geometry vendored from
 `../rsl-speedwoofer-10s-mkii` @ `ca50469` into `src/rsl_10s_mkii/`.
 
-The full viewer scene is **2362.3 x 1453 x 1746.5 mm** (X -953.6..1408.74, Y 0..1453,
+The full viewer scene is **2362.3 x 1848.4 x 1746.5 mm** (X -953.6..1408.74, Y 0..1848.44,
 Z -300..1446.48) with **71 mesh nodes** (57 in the main GLB + 14 in the V3I pedal GLB).
 Presets: **Rebuild concept - rig + seats + V3I pedals + sidecar + motion**, **Sidecar + rig
 + motion platform**, **Cable-run plexi only**, **Monitor head + lower monitors**, **V3I
@@ -131,8 +135,8 @@ The rig is now **78 solids / 21 unique parts**, envelope **1741.46 x 1450 x 1210
 (X -580.73..1160.73, Y 0..1450, Z 0..1210), total volume **28,809,271.93 mm cubed**
 (viewer with the lower three-monitor array reaches Z 1103.93 mm, the flipped fourth top
 monitor reaches Z 1446.48 mm, the RS platform / sidecar / subwoofer reach down to Z -300
-mm; the full viewer scene envelope is **2362.3 x 1453 x 1746.5 mm**, X -953.6..1408.74,
-Y 0..1453). The overhead second pedal deck is removed (M-021); the floor pedal deck slid
+mm; the full viewer scene envelope is **2362.3 x 1848.4 x 1746.5 mm**, X -953.6..1408.74,
+Y 0..1848.44). The overhead second pedal deck is removed (M-021); the floor pedal deck slid
 80 mm rearward to Y 1010..1370 and the front uprights came back 80 mm to the chassis front
 at Y 1370..1450, shortened from 760 to 360 mm so they match the rear uprights 4080 x 360
 (M-022). Inner plexi runs shortened to Y 80..1010 (5 x 160 + 130 per side, 22 panels
@@ -274,12 +278,14 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   static.
 - **V3I three-pedal unit (viewer-only)** - `models/ffb-pedal-v3i.glb` (14 nodes, 214,125
   triangles, coarse 5 mm / 1.2 rad tessellation), from the sibling
-  `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d` (CC BY-NC-SA 4.0). Root
-  matrix puts it in the rig frame: X = 290 - model Z, Y = 1161.7304 - model X,
-  Z = 427.09 + model Y. World bbox X 114.60..465.40, Y 632.70..1370.00, Z 270.00..500.43:
-  centred on the rig, foot-pad fronts flush with the shifted deck front Y 1370, pad bottoms
-  100 mm above the deck top (Z 170 + 100 = 270). Rides with the rig; no mounting modeled;
-  not in rig CAD/BOM/STEP.
+  `DIY-Sim-Racing-FFB-Pedal-V3I` commit `4f250a1d` (CC BY-NC-SA 4.0). Root matrix maps
+  model X -> rig +Y (overhead frame/servos forward), model Y -> rig +Z, model Z ->
+  rig +X (proper rotation, left/right preserved); foot-pad faces point rig -Y (toward
+  the driver) and up. World bbox X 114.60..465.40, Y 1111.20..1848.44, Z 270.00..500.43:
+  centred X 290, hanging pedal layers Y 1111.2..1268.8 centred over the deck at Y 1190,
+  pad bottoms 100 mm above deck top Z 170 (Z 270). The overhead frame/servos overhang
+  forward to Y 1848.4, clearing the front uprights (top Z 360) by 22.5 mm (frame bottom
+  Z 382.5). Rides with the rig; no mounting modeled; not in rig CAD/BOM/STEP.
 - **Sim-Rig-Sidecar (viewer-only, static)** - vendored `../sim-rig-sidecar` @ `1d6396b`
   and `../fractal-torrent` @ `39f40fe`; 7 nodes. World origin (-950.6, 68.24, -300), pulled
   back 80 mm with the rig front (frame Y 68.24..1450, rack/plexi Y 65.065..1453.0); overall
