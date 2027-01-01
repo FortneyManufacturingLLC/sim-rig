@@ -86,6 +86,33 @@ def test_side_monitors_at_45_deg_and_front_inner_corners_just_touch() -> None:
     assert r_front_inner == pytest.approx(c_front_right, abs=1e-6)
 
 
+def test_monitors_line_up_with_wheel_plate_and_clear_shared_uprights() -> None:
+    params = VARIANTS["standard"]
+    layout = monitor_array_layout(params)
+    arr = params.monitors
+    w = arr.monitor_width_mm
+    d = arr.monitor_depth_mm
+    # centre monitor spans Y 643.5..695.2 -> sits right in the wheel-plate Y band
+    # (wheel mount plate spans Y 670..750) and well ahead of shared uprights Y 800..880
+    c = layout.placements["centre"]
+    y_front = c.monitor_origin[1]
+    y_back = y_front + d
+    assert (y_front, y_back) == pytest.approx((643.5, 695.2), abs=1e-6)
+    assert y_back < 800.0
+    for name in ("left", "right"):
+        p = layout.placements[name]
+        ys = [
+            p.monitor_origin[1]
+            + p.monitor_frame[0][1] * sx * w / 2.0
+            + p.monitor_frame[2][1] * sz
+            for sx in (-1.0, 1.0)
+            for sz in (0.0, d)
+        ]
+        assert max(ys) < 800.0  # every monitor stays in front of the shared uprights
+    # the monitor beam is on the driver-facing face of the shared uprights
+    assert layout.beam_front_y_mm == pytest.approx(760.0)
+
+
 def test_arm_and_clamp_plate_solution() -> None:
     params = VARIANTS["standard"]
     layout = monitor_array_layout(params)

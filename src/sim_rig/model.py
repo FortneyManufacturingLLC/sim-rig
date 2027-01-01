@@ -117,11 +117,6 @@ def _plexi_beam_key(params: RigParams, length_mm: float) -> str:
     )
 
 
-def _plexi_vertical_key(params: RigParams, height_mm: float, width_mm: float) -> str:
-    panel = params.plexi_panel
-    return f"plexi-vertical-{height_mm:g}x{width_mm:g}x{panel.thickness_mm:g}"
-
-
 def _tile_lengths(total_mm: float, nominal_mm: float) -> list[float]:
     """Split a run into nominal panels plus a clipped remainder panel."""
     if total_mm <= 1e-6:
@@ -142,65 +137,13 @@ def _plexi_beam_runs(params: RigParams) -> dict[tuple[str, str], tuple[float, fl
     """
     rear_depth = PROFILES[params.rear_uprights.profile].width_mm
     start = params.rear_uprights.y_min_mm + rear_depth
-    wheel_front = params.existing_uprights.y_min_mm
+    wheel_front = params.monitor_stand.upright_y_min_mm
     pedal_front = params.deck_y0_mm
     return {
         ("left", "outer"): (start, wheel_front),
         ("left", "inner"): (start, pedal_front),
         ("right", "outer"): (start, wheel_front),
         ("right", "inner"): (start, pedal_front),
-    }
-
-
-def _plexi_vertical_holes(
-    params: RigParams, width_mm: float, height_mm: float
-) -> list[tuple[float, float]]:
-    """Local hole centres for a vertical between-upright plexi sheet."""
-    panel = params.plexi_panel
-    inset = panel.hole_end_inset_mm
-    dia = panel.hole_diameter_mm
-    if width_mm >= 2.0 * inset + 2.0 * dia:
-        cols = (inset, width_mm - inset)
-    else:
-        cols = (width_mm / 2.0,)
-    rows: list[float] = []
-    z = panel.vertical_hole_end_margin_mm
-    limit = height_mm - panel.vertical_hole_end_margin_mm
-    while z <= limit + 1e-9:
-        rows.append(z)
-        z += panel.vertical_hole_pitch_mm
-    return [(cx, cz) for cx in cols for cz in rows]
-
-
-def _plexi_vertical_sheets(
-    params: RigParams,
-) -> dict[str, tuple[float, float, float, float, float]]:
-    """name -> (x0, y0, z0, width_Y, height_Z) for vertical between-upright sheets.
-
-    Outer sheets run from the floor to the top of the wheel uprights (760 mm);
-    inner sheets start at the top of the upper 40120 beam (Z = 360) and run to
-    the same top.  Both span the wheel/monitor upright gap plus 40 mm overlap
-    onto each upright (Y 840..1000).
-    """
-    panel = params.plexi_panel
-    overlap = panel.overlap_each_rail_mm
-    t = panel.thickness_mm
-    up_profile = PROFILES[params.existing_uprights.profile]
-    upright_wx = up_profile.height_mm  # 40 mm across X
-    upright_dy = up_profile.width_mm  # 80 mm along Y
-    left_x, right_x = params.existing_uprights.x_min_mm
-    wheel_rear_y = params.existing_uprights.y_min_mm + upright_dy
-    monitor_front_y = params.monitor_stand.upright_y_min_mm
-    gap = monitor_front_y - wheel_rear_y
-    width = gap + 2.0 * overlap
-    y0 = wheel_rear_y - overlap
-    top_z = params.existing_uprights.length_mm  # top of wheel uprights (760)
-    inner_z0 = params.upper_layer.top_z_mm  # top of upper 40120 (360)
-    return {
-        "plexi-vertical-left-outer": (left_x - t, y0, 0.0, width, top_z),
-        "plexi-vertical-right-outer": (right_x + upright_wx, y0, 0.0, width, top_z),
-        "plexi-vertical-left-inner": (left_x + upright_wx, y0, inner_z0, width, top_z - inner_z0),
-        "plexi-vertical-right-inner": (right_x - t, y0, inner_z0, width, top_z - inner_z0),
     }
 
 
@@ -218,7 +161,7 @@ def _extrusion_lengths(params: RigParams) -> dict[str, set[float]]:
         add(params.deck_crossbar_profile, bar.length_mm)
     add(params.upper_layer.profile, params.upper_layer.side_length_mm)
     add(params.upper_layer.profile, params.upper_layer.front_crossmember_length_mm)
-    for pair in (params.existing_uprights, params.front_uprights, params.rear_uprights):
+    for pair in (params.front_uprights, params.rear_uprights):
         add(pair.profile, pair.length_mm)
     monitor = params.monitor_stand
     add(monitor.upright_profile, monitor.upright_length_mm)
@@ -252,13 +195,6 @@ def build_parts(params: RigParams | None = None) -> dict[str, Part]:
         parts[_plexi_beam_key(params, length)] = build_plexi_panel(
             height, panel, length_mm=length
         )
-    for _name, (_x0, _y0, _z0, width, h) in _plexi_vertical_sheets(params).items():
-        key = _plexi_vertical_key(params, h, width)
-        if key not in parts:
-            holes = _plexi_vertical_holes(params, width, h)
-            parts[key] = build_plexi_sheet(
-                width, h, holes, panel.thickness_mm, panel.hole_diameter_mm
-            )
     for profile, lengths in _extrusion_lengths(params).items():
         for length in sorted(lengths):
             parts[_part_key(profile, length)] = extrude_profile(profile, length)
@@ -377,6 +313,21 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
     ]
 
 
+def _monitor_beam_front_y(params: RigParams) -> float:
+    """Y of the monitor middle beam's driver-facing face.
+
+    Shared tall uprights occupy Y 800..880.  With ``head_mounted_in_front`` the
+    beam sits on their driver-facing face above the wheel mount (beam Y
+    760..800, driver face 760); otherwise it sits on their rear face.
+    """
+    mon = params.monitor_stand
+    beam_depth = PROFILES[mon.crossbar_profile].height_mm
+    upright_depth = PROFILES[mon.upright_profile].width_mm
+    if mon.head_mounted_in_front:
+        return mon.upright_y_min_mm - beam_depth - mon.behind_gap_mm
+    return mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
+
+
 @dataclass(frozen=True)
 class MonitorPlacement:
     """Placement of one LG 27GP83B-B monitor and its VESA plate in the rig frame."""
@@ -418,8 +369,7 @@ def monitor_array_layout(params: RigParams) -> MonitorArrayLayout:
     """
     mon: MonitorStandParams = params.monitor_stand
     arr: MonitorArrayParams = params.monitors
-    upright_depth = PROFILES[mon.upright_profile].width_mm
-    beam_front_y = mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
+    beam_front_y = _monitor_beam_front_y(params)
     z_bottom = mon.crossbar_z_bottom_mm
     z_mid = z_bottom + mon.crossbar_height_mm / 2.0
     plate_half = mon.plate_thickness_mm / 2.0
@@ -521,11 +471,11 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
                 x_min_mm=mon.upright_x_min_mm,
                 y_min_mm=mon.upright_y_min_mm,
             ),
-            "monitor-upright",
+            "upright-shared",
         )
     )
 
-    # 2) middle beam behind the uprights; its driver-facing face is at beam_front_y
+    # 2) middle beam on the shared uprights; driver-facing face at beam_front_y
     beam_front_y = layout.beam_front_y_mm
     z_bottom = mon.crossbar_z_bottom_mm
     z_top = z_bottom + mon.crossbar_height_mm
@@ -704,21 +654,6 @@ def _plexi_panel_instances(params: RigParams) -> list[RigInstance]:
                 )
             )
             y += length
-    for name, (x0, y0, z0, width, h) in _plexi_vertical_sheets(params).items():
-        holes = _plexi_vertical_holes(params, width, h)
-        instances.append(
-            RigInstance(
-                name,
-                _plexi_vertical_key(params, h, width),
-                _placed(
-                    build_plexi_sheet(
-                        width, h, holes, panel.thickness_mm, panel.hole_diameter_mm
-                    ),
-                    (x0, y0, z0),
-                    *frame,
-                ),
-            )
-        )
     return instances
 
 
@@ -832,9 +767,6 @@ def build_instances(params: RigParams | None = None) -> list[RigInstance]:
     # ------------------------------------------------------------------
     # Existing Pro Rig superstructure carried over (shifter arm removed)
     # ------------------------------------------------------------------
-
-    # 10, 11 - existing 4080 x 760 uprights at Y 800..880
-    instances.extend(_upright_instances(params.existing_uprights, "upright-existing"))
 
     # 12 - wheel mount plate (local XY -> world XZ, +Z local -> -Y world)
     wm = params.wheel_mount

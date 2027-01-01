@@ -15,8 +15,8 @@
       1530.0,
       1210.0
     ],
-    "solid_count": 91,
-    "volume_mm3": 36076228.0363
+    "solid_count": 85,
+    "volume_mm3": 33047170.9803
   },
   "parts": {
     "bolt-monitor-clamp": {
@@ -436,44 +436,6 @@
       ],
       "solid_count": 1,
       "volume_mm3": 47601.8031
-    },
-    "plexi-vertical-400x160x3": {
-      "max_mm": [
-        160.0,
-        400.0,
-        3.0
-      ],
-      "min_mm": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "size_mm": [
-        160.0,
-        400.0,
-        3.0
-      ],
-      "solid_count": 1,
-      "volume_mm3": 191402.7047
-    },
-    "plexi-vertical-760x160x3": {
-      "max_mm": [
-        160.0,
-        760.0,
-        3.0
-      ],
-      "min_mm": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "size_mm": [
-        160.0,
-        760.0,
-        3.0
-      ],
-      "solid_count": 1,
-      "volume_mm3": 363804.5078
     }
   }
 }

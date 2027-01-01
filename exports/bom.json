@@ -62,7 +62,7 @@
   {
     "material": "Aluminium 6005A-T61 / 6105-T5 T-slot extrusion",
     "part": "extrusion-4080-760",
-    "quantity": 4
+    "quantity": 2
   },
   {
     "material": "Aluminium 6061-T6, 6 mm tapered clamp plate (upstream v0.4.5)",
@@ -107,16 +107,6 @@
   {
     "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
     "part": "plexi-panel-200x80x3",
-    "quantity": 2
-  },
-  {
-    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
-    "part": "plexi-vertical-400x160x3",
-    "quantity": 2
-  },
-  {
-    "material": "Clear cast acrylic (plexiglass), 3 mm sheet",
-    "part": "plexi-vertical-760x160x3",
     "quantity": 2
   }
 ]

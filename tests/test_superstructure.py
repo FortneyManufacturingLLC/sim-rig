@@ -23,13 +23,16 @@ def _bbox(instances, name):
     return (bb.min.X, bb.max.X, bb.min.Y, bb.max.Y, bb.min.Z, bb.max.Z)
 
 
-def test_existing_uprights_stay_in_reference_position(by_name) -> None:
-    assert _bbox(by_name, "upright-existing-left") == pytest.approx(
-        (-40.0, 0.0, 800.0, 880.0, 0.0, 760.0), abs=1e-3
-    )
-    assert _bbox(by_name, "upright-existing-right") == pytest.approx(
-        (580.0, 620.0, 800.0, 880.0, 0.0, 760.0), abs=1e-3
-    )
+def test_shared_uprights_replace_wheel_and_monitor_pairs(by_name) -> None:
+    for name, expected in (
+        ("upright-shared-left", (-40.0, 0.0, 800.0, 880.0, 0.0, 1210.0)),
+        ("upright-shared-right", (580.0, 620.0, 800.0, 880.0, 0.0, 1210.0)),
+    ):
+        assert _bbox(by_name, name) == pytest.approx(expected, abs=1e-3)
+    # no separate wheel (760 tall) or monitor (960..1040) upright pairs remain
+    assert not any(n.startswith("upright-existing") for n in by_name)
+    assert not any(n.startswith("monitor-upright") for n in by_name)
+    assert _bbox(by_name, "upright-shared-left")[5] == pytest.approx(1210.0, abs=1e-3)
 
 
 def test_upper_40120_side_beams_top_at_360(by_name) -> None:
@@ -140,42 +143,27 @@ def test_second_pedal_deck_is_above_upper_beams_and_tilted(by_name) -> None:
     assert (low_y_bar[4] + low_y_bar[5]) / 2 > (high_y_bar[4] + high_y_bar[5]) / 2
 
 
-def test_monitor_uprights_moved_back_80mm_from_wheel_uprights(by_name) -> None:
-    for name, expected in (
-        ("monitor-upright-left", (-40.0, 0.0, 960.0, 1040.0, 0.0, 1210.0)),
-        ("monitor-upright-right", (580.0, 620.0, 960.0, 1040.0, 0.0, 1210.0)),
-    ):
-        assert _bbox(by_name, name) == pytest.approx(expected, abs=1e-3)
-    # moved back 80 mm: 80 mm clear gap behind the existing wheel uprights (end Y=880)
-    assert _bbox(by_name, "monitor-upright-left")[2] - _bbox(
-        by_name, "upright-existing-left"
-    )[3] == pytest.approx(80.0, abs=1e-3)
-    assert _bbox(by_name, "monitor-upright-left")[:2] == pytest.approx(
-        _bbox(by_name, "upright-existing-left")[:2], abs=1e-3
-    )
-
-
 def test_monitor_head_unit_refreshed_from_upstream_v045(by_name) -> None:
-    # Middle beam behind the monitor uprights (driver face at upright rear Y=1040),
-    # refreshed v0.4.5 geometry: 4080 x 1250 centred on X=290 (X -335..915),
-    # 80 tall Z 1020..1100, 40 deep Y 1040..1080.
+    # Middle beam on the FRONT (driver-facing) face of the shared tall uprights
+    # above the wheel mount: 4080 x 1250 centred on X=290 (X -335..915),
+    # 80 tall Z 1020..1100, 40 deep Y 760..800 (touches uprights front face Y=800).
     assert _bbox(by_name, "monitor-crossbar") == pytest.approx(
-        (-335.0, 915.0, 1040.0, 1080.0, 1020.0, 1100.0), abs=1e-3
+        (-335.0, 915.0, 760.0, 800.0, 1020.0, 1100.0), abs=1e-3
     )
     assert by_name["monitor-crossbar"].part_key == "extrusion-4080-1250"
-    # centre VESA plate 2 in (50.8 mm) ahead of the beam driver face: Z 950..1170
+    # centre VESA plate 2 in (50.8 mm) ahead of the beam face: Z 950..1170
     assert _bbox(by_name, "monitor-vesa-centre") == pytest.approx(
-        (180.0, 400.0, 985.2, 989.2, 950.0, 1170.0), abs=1e-3
+        (180.0, 400.0, 705.2, 709.2, 950.0, 1170.0), abs=1e-3
     )
     # plan-traced tapered clamp plates shifted inward with the solved arm pivots:
     # left on top of beam (Z 1100..1106), right underneath (Z 1008..1014)
     left_plate = _bbox(by_name, "monitor-clamp-plate-left")
     assert left_plate == pytest.approx(
-        (-218.95, -43.64, 919.17, 1040.0, 1100.0, 1106.0), abs=0.05
+        (-218.95, -43.64, 639.17, 760.0, 1100.0, 1106.0), abs=0.05
     )
     right_plate = _bbox(by_name, "monitor-clamp-plate-right")
     assert right_plate == pytest.approx(
-        (623.64, 798.95, 919.17, 1040.0, 1008.0, 1014.0), abs=0.05
+        (623.64, 798.95, 639.17, 760.0, 1008.0, 1014.0), abs=0.05
     )
     # 8 clamp brackets (2 legs + bolt each) and 2 pivot bolts + 2 arms
     for i in range(1, 9):
@@ -193,19 +181,18 @@ def test_monitor_head_unit_refreshed_from_upstream_v045(by_name) -> None:
         vesa = _bbox(by_name, f"monitor-vesa-{side}")
         assert vesa[4] == pytest.approx(950.0, abs=1e-3)
         assert vesa[5] == pytest.approx(1170.0, abs=1e-3)
-    # side monitors / arms / plates now at 45 deg, set so the monitor edges meet;
-    # model bbox is set by the side arm outboard ends
+    # side monitors / arms / plates at 45 deg; model bbox set by arm outboard ends
     assert _bbox(by_name, "monitor-vesa-left") == pytest.approx(
-        (-358.49, -200.10, 672.19, 830.59, 950.0, 1170.0), abs=0.05
+        (-358.49, -200.10, 392.19, 550.59, 950.0, 1170.0), abs=0.05
     )
     assert _bbox(by_name, "monitor-vesa-right") == pytest.approx(
-        (780.10, 938.49, 672.19, 830.59, 950.0, 1170.0), abs=0.05
+        (780.10, 938.49, 392.19, 550.59, 950.0, 1170.0), abs=0.05
     )
     assert _bbox(by_name, "monitor-arm-left")[0] == pytest.approx(-580.7291, abs=0.05)
     assert _bbox(by_name, "monitor-arm-right")[1] == pytest.approx(1160.7291, abs=0.05)
-    # complete 36-body monitor group (2 uprights + 34 head pieces), no donor feet
+    # complete 34-body monitor head group (uprights are now shared nodes)
     monitor_names = sorted(name for name in by_name if name.startswith("monitor-"))
-    assert len(monitor_names) == 36
+    assert len(monitor_names) == 34
     assert not any("foot" in name for name in monitor_names)
     boxes = [by_name[name].body.bounding_box() for name in monitor_names]
     assert min(b.min.X for b in boxes) == pytest.approx(-580.7291, abs=0.05)
@@ -225,15 +212,15 @@ def test_rear_4080_uprights_reach_top_of_upper_40120(by_name) -> None:
 def test_six_supports_carry_the_upper_40120_beams(by_name) -> None:
     uprights = sorted(n for n in by_name if n.startswith("upright-"))
     assert uprights == [
-        "upright-existing-left",
-        "upright-existing-right",
         "upright-front-left",
         "upright-front-right",
         "upright-rear-left",
         "upright-rear-right",
+        "upright-shared-left",
+        "upright-shared-right",
     ]
-    # together with the monitor stand pair (8 4080 uprights total)
-    assert len([n for n in by_name if n.startswith("monitor-upright-")]) == 2
+    # the shared pair replaces both old wheel (760) and monitor upright pairs
+    assert not any(n.startswith("monitor-upright-") for n in by_name)
     assert PROFILES["4080"].width_mm == 80.0
     assert PROFILES["4080"].height_mm == 40.0
     assert PROFILES["40120"].width_mm == 120.0
@@ -292,34 +279,10 @@ def test_beam_plexi_runs_tile_from_rear_upright_to_wheel_and_pedal_deck(by_name)
     assert len(by_name["plexi-left-inner-07"].body.faces()) == 8
 
 
-def test_vertical_plexi_sheets_enclosed_between_wheel_and_monitor_uprights(by_name) -> None:
-    expected = {
-        "plexi-vertical-left-outer": (-43.0, -40.0, 840.0, 1000.0, 0.0, 760.0),
-        "plexi-vertical-right-outer": (620.0, 623.0, 840.0, 1000.0, 0.0, 760.0),
-        "plexi-vertical-left-inner": (0.0, 3.0, 840.0, 1000.0, 360.0, 760.0),
-        "plexi-vertical-right-inner": (577.0, 580.0, 840.0, 1000.0, 360.0, 760.0),
-    }
-    for name, bbox in expected.items():
-        assert _bbox(by_name, name) == pytest.approx(bbox, abs=1e-3)
-    # 160 mm wide = 80 mm wheel/monitor gap + 40 mm overlap onto each upright
-    for name in expected:
-        bb = _bbox(by_name, name)
-        assert bb[3] - bb[2] == pytest.approx(160.0, abs=1e-3)
-    # outer starts at floor; inner starts at top of upper 40120 (Z 360); both end at wheel upright top 760
-    assert _bbox(by_name, "plexi-vertical-left-outer")[4] == pytest.approx(0.0, abs=1e-3)
-    assert _bbox(by_name, "plexi-vertical-left-inner")[4] == pytest.approx(360.0, abs=1e-3)
-    assert _bbox(by_name, "upright-existing-left")[5] == pytest.approx(760.0, abs=1e-3)
-    # hole counts: outer 5 rows x 2 cols = 10 (16 faces), inner 3 rows x 2 cols = 6 (12 faces)
-    assert len(by_name["plexi-vertical-left-outer"].body.faces()) == 16
-    assert len(by_name["plexi-vertical-left-inner"].body.faces()) == 12
-    assert by_name["plexi-vertical-left-outer"].part_key == "plexi-vertical-760x160x3"
-    assert by_name["plexi-vertical-left-inner"].part_key == "plexi-vertical-400x160x3"
-    # 40 mm gaps/channels: left outer sheet at X -43..-40 outside uprights, inner at X 0..3
-    assert _bbox(by_name, "plexi-vertical-left-outer")[1] == pytest.approx(
-        _bbox(by_name, "upright-existing-left")[0], abs=1e-3
-    )
-    assert _bbox(by_name, "plexi-vertical-left-inner")[0] == pytest.approx(
-        _bbox(by_name, "upright-existing-left")[1], abs=1e-3
-    )
-    # total plexi sheets: 24 beam panels + 4 vertical sheets = 28
-    assert len([n for n in by_name if n.startswith("plexi-")]) == 28
+def test_plexi_is_only_the_24_beam_panels_with_no_vertical_sheets(by_name) -> None:
+    # merging the wheel/monitor upright pairs removes the gap the four vertical
+    # between-upright sheets used to close; only the 24 beam-gap panels remain
+    assert not any("vertical" in n for n in by_name if n.startswith("plexi-"))
+    assert len([n for n in by_name if n.startswith("plexi-")]) == 24
+    beam_panels = sorted(n for n in by_name if n.startswith("plexi-"))
+    assert len(beam_panels) == 24

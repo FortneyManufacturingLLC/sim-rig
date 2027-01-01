@@ -89,7 +89,7 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
     ),
     "deck_crossbars": ("deck-crossbar-4040-1", "deck-crossbar-4040-2"),
     "deck_plates": ("side-plate-left", "side-plate-right", "deck-top-plate"),
-    "uprights_existing": ("upright-existing-left", "upright-existing-right"),
+    "uprights_existing": ("upright-shared-left", "upright-shared-right"),
     "wheel_mount": (
         "wheel-mount-plate",
         "wheel-mount-bracket-left",

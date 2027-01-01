@@ -80,7 +80,7 @@ def test_removed_transducer_mount_plates_are_not_in_the_chassis(instances) -> No
     keys = [inst.part_key for inst in instances]
     assert "plate-mount" not in keys
     assert len(instances[:10]) == 10  # baseline chassis bodies
-    assert len(instances) == 91  # + 15 superstructure + 5 second deck + 36 monitor + 28 plexi + 2 rear uprights
+    assert len(instances) == 85  # + 2 shared uprights + 3 wheel mount + 7 upper/front/rear + 5 second deck + 34 monitor head + 24 plexi panels
 
 
 @pytest.mark.parametrize("index", sorted(SCALE_CORRECTED))
@@ -116,7 +116,7 @@ def test_assembly_matches_expected_volume(reference_solids, instances) -> None:
         expected_chassis, rel=1e-6
     )
     assembly = build_assembly()
-    assert len(assembly.solids()) == len(instances) == 91
+    assert len(assembly.solids()) == len(instances) == 85
     assert assembly.volume == pytest.approx(
         sum(inst.body.volume for inst in instances), rel=1e-6
     )

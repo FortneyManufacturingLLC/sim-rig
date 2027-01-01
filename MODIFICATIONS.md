@@ -13,20 +13,16 @@ the base frame.
 
 ## Status
 
-First rebuild pass built: base frame below Z = 120, floor pedal deck and seat setup kept;
-existing Pro Rig uprights + wheel mount plate carried over; shifter side arm removed;
-new upper 40120 frame (top Z = 360) and donor 4080 front uprights added just in front of
-the chassis; donor second pedal deck mounted above the top beams, flipped 180 degrees and
-tilted 15 degrees with the seat-facing edge raised for inverted pedals; donor triple
-monitor stand uprights added 80 mm behind the wheel uprights and the rest of the stock
-triple head mounted behind those uprights (no feet); four 3 mm plexiglass cable-channel
-panels extended into a full tiled cable-run enclosure (28 sheets) reaching from the rear
-uprights to the wheel uprights outside and on to the floor pedal deck inside, plus
-vertical sheets between the wheel and monitor uprights; rear corner 4080 uprights added
-(Z 0..360); monitor head refreshed from `tk-racing-pro` upstream v0.4.5 (plan-traced
-stand). Floor pedal-deck position adjustment still TBD. Model: 91 solids, 24 unique
-parts, envelope 1741.46 x 1530 x 1210 mm, volume 36,076,228.04 mm3; viewer adds three
-LG 27GP83B-B monitors mounted at 45 degrees on the stand.
+Shared-upright + front-mounted monitor concept: the separate 4080 x 760 wheel uprights
+and 4080 x 1210 monitor uprights are replaced by one shared pair of 4080 x 1210 uprights
+at Y 800..880 used for both the wheel mount and monitor head; the monitor head moves to
+their front face above the wheel mount, bringing the monitors in line with the wheel plate
+(centre monitor Y 643.5..695.2 vs wheel plate Y 670..750). Side arms/plates repositioned
+at 45 deg with side monitors touching the centre monitor; 2 in undrawn mount gap and 10 mm
+cable spacers; four vertical plexi sheets removed with the merged uprights. Floor
+pedal-deck position adjustment still TBD. Model: 85 solids, 22 unique parts, envelope
+1741.46 x 1530 x 1210 mm, volume 33,047,170.98 mm3; viewer adds three LG 27GP83B-B
+monitors and the RS ULTIMATE nodes.
 
 ## Change register
 
@@ -49,6 +45,7 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-012 | 2026-12-31 | monitor head sync | Pull `tk-racing-pro` upstream monitor stand updates through v0.4.5 (commit `64a6e5a`) into the rig-mounted head: 4080 x 1250 middle beam (X -335..915, Y 1040..1080, Z 1020..1100), tapered plan-traced clamp plates (`plate-monitor-clamp-left` top Z 1100..1106, `-right` bottom Z 1008..1014), 8 corner brackets (h+v legs) + 8 clamp bolts, centre VESA plate on driver face, side arms pivoting at the clamp plate corners (X = 290 +/- 730, Y 910) 20 deg outboard of straight back with O12 x 96 pivot bolts, outer VESA plates parallel to arms; 1829 mm across swung arms | Upstream monitor mount is substantially more accurate (plan-traced); pull all reference updates on demand | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-013 | 2026-12-31 | RS ULTIMATE viewer integration | Propagate `tk-racing-pro` commit `c5e6fcd` RS ULTIMATE Gen 2 integration: vendor first-party `src/rs_ultimate/` @ `be5ce5f`, add viewer-only nodes `rs_bottom_assembly` (dark, 42 solids, X -260..840, Y 30..1420, Z -220..-6) and `rs_vertical_actuators` (dark red, 4 solids, XY (-86, 215), (666, 215), (-86, 1235), (666, 1235), Z -20..560) at offset (290, 725, -220); add controls/layers/"Rebuild on RS ULTIMATE Gen 2" preset; viewer nodes only (not in 91-solid CAD assembly/BOM/STEP exports) | Bring the sim-rig viewer in line with the updated `tk-racing-pro` viewer and its RS ULTIMATE under-rig model | `src/rs_ultimate/`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
 | M-014 | 2026-12-31 | three-monitor array | Vendor LG 27GP83B-B panel-head model (`src/lg_27gp83b/` @ `e5a15c3`) and mount three monitors in the viewer. Centre monitor plate 2 in (50.8 mm) ahead of beam driver face (Y 987.2), monitor back 12 mm ahead of plate centre (10 mm spacer to plate face; cables clear). Side monitors yawed 45 deg; side arms pivoted at shifted clamp corners X -223.64 / 803.64, Y 910; clamp plates + brackets moved inward 216.36 mm; side VESA plate centres solved at (-279.30, 751.39) / (859.30, 751.39), Y 751.39, arm slide t=151.51 from pivot (plate 246.51 from arm inboard end). Side monitor front inner corners meet centre monitor front corners at (-17.1, 923.5) / (597.1, 923.5). CAD envelope now X -580.73..1160.73; monitors are viewer-only nodes `monitor_shells`, `monitor_screens`, `monitor_accents` | Mount the user's three LG 27GP83B-B monitors on the stand with 2 in mount stack space, 10 mm cable spacers and 45 deg touching side monitors | `src/lg_27gp83b/`, `params.py`, `model.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_monitors.py`, `tests/test_superstructure.py`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
+| M-015 | 2026-12-31 | shared wheel/monitor uprights | Replace separate wheel uprights (4080 x 760, Y 800..880) and monitor uprights (4080 x 1210, Y 960..1040) with one shared pair of 4080 x 1210 uprights at X -40..0 / 580..620, Y 800..880, Z 0..1210. Mount v0.4.5 monitor head on their front face above the wheel mount: 4080 x 1250 beam Y 760..800, Z 1020..1100; centre VESA plate Y 705.2..709.2; clamp plates Y 639.17..760; pivots X -223.64 / 803.64, Y 630; arms at 45 deg; side VESA centres (-279.30, 471.39) / (859.30, 471.39). Remove 4 vertical plexi sheets (24 beam panels remain) | Monitors were too far back; user wants them in line with wheel plate and one upright pair serving both wheel and monitor mounts | `params.py`, `model.py`, `tools/generate_viewer_models.py`, `viewer.json`, tests, viewer, exports | done |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes

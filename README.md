@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="Bodies: 91 solids" src="https://img.shields.io/badge/bodies-91%20solids-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Bodies: 85 solids" src="https://img.shields.io/badge/bodies-91%20solids-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="https://fortneymanufacturingllc.github.io/sim-rig/"><img alt="Live 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
@@ -48,13 +48,17 @@ Underneath are two dark-anodised / dark-red eRacing-Lab **RS ULTIMATE Gen 2** no
 assembly, BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at
 `be5ce5f` into `src/rs_ultimate/` and placed in the rig frame by
 `rs_ultimate.attach.rs_nodes_in_tk_frame()` (offset `(290, 725, -220)`).
-Three **LG 27GP83B-B** monitors are mounted on the VESA plates as viewer-only geometry
+The old wheel and monitor upright pairs are merged into one **shared pair of 4080 x 1210
+uprights** at Y 800..880 (X -40..0 / 580..620, Z 0..1210) carrying both the wheel mount
+and the monitor head. The head is mounted on the uprights' **front face** above the wheel
+mount (beam Y 760..800; centre monitor Y 643.5..695.2, in line with the wheel plate
+Y 670..750). Three **LG 27GP83B-B** monitors are mounted as viewer-only geometry
 (`monitor_shells`, `monitor_screens`, `monitor_accents`): each plate sits **2 in (50.8 mm)**
-in front of the aluminium extrusion (the undrawn mount stack is just empty space), each
-monitor back sits **10 mm** off the plate face on spacers for cable access, and the side
-arms / clamp plates / VESA plates are repositioned to **45°** so the side monitors' front
-inner corners just touch the centre monitor. The monitor model is vendored from the
-sibling `../lg-27gp83b` repo at `e5a15c3` into `src/lg_27gp83b/`.
+in front of the aluminium extrusion (undrawn mount stack = empty space), each monitor back
+sits **10 mm** off the plate face on spacers for cables, and the side arms / clamp plates /
+VESA plates are repositioned to **45 deg** so the side monitors' front inner corners just
+touch the centre monitor. The monitor model is vendored from the sibling `../lg-27gp83b`
+repo at `e5a15c3` into `src/lg_27gp83b/`.
 Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand + monitors**,
 **Monitors on stand (45 deg)**, **Second pedal deck only**, **Existing Pro Rig**,
 **Base only**, **Rebuild on RS ULTIMATE Gen 2**.
@@ -68,11 +72,13 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 ## Modifications (status)
 
-The rig is now **91 solids / 24 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
-(X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **36,076,228.04 mm³**
-(viewer with the three monitors reaches Z 1242.4 mm).
+The rig is now **85 solids / 22 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
+(X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **33,047,170.98 mm cubed**
+(viewer with the three monitors reaches Z 1242.4 mm). The shared uprights replace the
+old 4080 x 760 wheel uprights and the separate 4080 x 1210 monitor uprights; the four
+vertical plexi sheets that used to fill the gap between them are no longer needed.
 The width is set by the side arm outboard ends after the arm/pivot repositioning for the
-45° monitor array. The monitor head was refreshed from `tk-racing-pro` v0.4.5 (plan-traced
+45 deg monitor array. The monitor head was refreshed from `tk-racing-pro` v0.4.5 (plan-traced
 clamp plates, 1250 mm middle beam); no newer monitor-mount changes exist upstream (verified
 against `tk-racing-pro` HEAD `c5e6fcd`). The eRacing-Lab RS ULTIMATE Gen 2 platform from
 `tk-racing-pro` is propagated here as viewer-only nodes (`rs_bottom_assembly` +
@@ -103,13 +109,13 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 | `extrusion-40120-500` | 4 | 40 x 120 x 500 | 929,192.80 | 3 base crossmembers (Y = 20, 470, 1430; Z 0..120) + 1 upper front crossmember (Y 1410..1450; Z 240..360) |
 | `extrusion-4040-580` | 4 | 40 x 40 x 580 | 386,299.18 | 2 floor deck crossbars + 2 in the second pedal deck |
 | `extrusion-4080-360` | 2 | 40 x 80 x 360 | 454,415.36 | Rear corner uprights (Y 0..80, Z 0..360, top flush with upper 40120 top) |
-| `extrusion-4080-760` | 4 | 40 x 80 x 760 | 959,321.32 | 2 existing wheel uprights (Y 800..880) + 2 donor front uprights (Y 1450..1530) |
+| `extrusion-4080-760` | 2 | 40 x 80 x 760 | 959,321.32 | 2 donor front uprights (Y 1450..1530) only; old wheel uprights replaced by shared pair |
 | `plate-side` | 4 | 360 x 160 x 10 | 217,661.19 | 2 floor deck side plates + 2 second-deck side plates |
 | `plate-top` | 2 | 600 x 360 x 10 | 1,924,564.60 | Floor deck top plate + second-deck top plate |
 | `plate-wheel-mount` | 1 | 580 x 160 x 4 | 262,434.04 | Existing Pro Rig wheel mount plate, approximate reference (Z 580..740) |
 | `bracket-wheel-mount` | 2 | 12 x 116 x 105 | 146,160.00 | Approximate wheel-mount brackets to the existing uprights |
-| `extrusion-4080-1210` | 2 | 40 x 80 x 1210 | 1,527,340.52 | Donor monitor stand uprights 80 mm behind the wheel uprights (Y 960..1040, Z 0..1210) |
-| `extrusion-4080-1250` | 1 | 40 x 80 x 1250 | 1,577,831.11 | Upstream v0.4.5 monitor middle beam behind the monitor uprights (Y 1040..1080, Z 1020..1100, X -335..915) |
+| `extrusion-4080-1210` | 2 | 40 x 80 x 1210 | 1,527,340.52 | Shared wheel + monitor uprights (X -40..0 / 580..620, Y 800..880, Z 0..1210) |
+| `extrusion-4080-1250` | 1 | 40 x 80 x 1250 | 1,577,831.11 | Upstream v0.4.5 monitor middle beam on shared uprights' front face (Y 760..800, Z 1020..1100, X -335..915) |
 | `extrusion-4080-580` | 2 | 40 x 80 x 580 | 732,113.64 | Monitor side arms, pivoting at X = 290 +/- 730, Y 910, 20 deg outboard of straight back |
 | `plate-vesa-220` | 3 | 220 x 220 x 4 | 174,449.21 | Donor VESA 100/200 monitor plates (centre + 2 side, side plates parallel to arms) |
 | `plate-monitor-clamp-left` | 1 | 175.3 x 120.8 x 6 | 75,957.28 | Upstream v0.4.5 tapered clamp plate, top-left of beam (Z 1100..1106) |
@@ -121,8 +127,6 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 | `plexi-panel-200x160x3` | 20 | 3 x 160 x 200 | 95,601.80 | 3 mm plexiglass beam-gap panels: 4 outer + 6 inner per side, four Ø6.5 holes each |
 | `plexi-panel-200x80x3` | 2 | 3 x 80 x 200 | 47,601.80 | Outer beam-gap filler panels against the wheel uprights, four Ø6.5 holes each |
 | `plexi-panel-200x50x3` | 2 | 3 x 50 x 200 | 29,800.90 | Inner beam-gap filler panels against the floor pedal deck, two Ø6.5 holes each |
-| `plexi-vertical-760x160x3` | 2 | 3 x 160 x 760 | 363,804.51 | Outer vertical sheets floor to Z 760 between wheel and monitor uprights, 5 x 2 holes |
-| `plexi-vertical-400x160x3` | 2 | 3 x 160 x 400 | 191,402.70 | Inner vertical sheets Z 360..760 between wheel and monitor uprights, 3 x 2 holes |
 
 - **Base frame (unchanged baseline)** - two 1450 mm `40120` side rails (X 0..40 and
   540..580) tied by three 500 mm `40120` crossmembers at Y = 0..40, 450..490 and
@@ -131,10 +135,10 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   580..590, Y = 1090..1450, Z = 0..160; one 10 mm `plate-top` (600 x 360 mm) at
   Z = 160..170; two true 40 x 40 `4040` crossbars under it at Y = 1110 and 1430,
   Z = 120..160. Position adjustment is a later change (M-007).
-- **Existing Pro Rig superstructure** - two `4080` x 760 wheel uprights stay at
-  X = -40..0 and 580..620, Y = 800..880, Z = 0..760, carrying the trapezoid wheel mount
-  plate (X 0..580, Z 580..740, Y around 676..680) and its two brackets. The shifter side
-  arm is removed (M-002).
+- **Shared wheel + monitor uprights (replaces both old pairs)** - two `4080` x 1210
+  uprights at X = -40..0 and 580..620, Y = 800..880, Z = 0..1210 carry the trapezoid wheel
+  mount plate (X 0..580, Z 580..740, Y 670..750) + brackets on their lower front face and
+  the monitor head above. The shifter side arm is removed (M-002).
 - **Upper 40120 frame (new)** - two `40120` x 1450 upper side beams directly above the
   base rails at X = 0..40 and 540..580, Y = 0..1450, Z = 240..360 (top at 360), joined at
   the front (pedal-deck) end by one `40120` x 500 crossmember at Y = 1410..1450,
@@ -151,33 +155,34 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   V=80) aligns with the upper beam's topmost side-face T-slot at Z = 340. It spans roughly
   Y 1057..1444 and Z 327.5..509.8; the crossbars clear the Z = 360 beam top by ~9 mm and
   the side plates overlap the upper beams from Z 327.5..360, bolting into the T-slot.
-- **Donor triple monitor stand (new, no feet, moved back 80 mm, head from upstream v0.4.5)**
-  - two `4080` x 1210 uprights stand 80 mm behind the wheel uprights' rear face, same X
-  lanes and orientation (X -40..0 and 580..620, Y 960..1040, Z 0..1210). The head is
-  mounted **behind** these uprights instead of between them: `4080` x 1250 middle beam
-  at X -335..915, Y 1040..1080, Z 1020..1100; centre 220 mm VESA plate on its driver face
-  (Y 1036..1040); two tapered 6 mm clamp plates traced from the Elite Rig plan (left on
-  top Z 1100..1106, right underneath Z 1008..1014) with 8 corner brackets and 8 clamp
-  bolts; two 580 mm side arms pivoting at the plate corners (X = 290 +/- 730, Y 910),
-  swung 20 deg outboard of straight back, with O12 x 96 pivot bolts; and two outer
-  220 mm VESA plates parallel to the arms on the driver-facing side, spanning 1829 mm
-  across the swung arms.
-- **Plexiglass cable-run enclosure (new)** - 28 sheets of 3 mm clear plexiglass
-  enclosing the 40 mm cavities around the rig:
+- **Monitor head (v0.4.5, now front-mounted on the shared uprights)** - `4080` x 1250
+  middle beam at X -335..915, Y 760..800, Z 1020..1100 (on the front face of the shared
+  uprights, above the wheel mount); centre 220 mm VESA plate 2 in ahead (Y 705.2..709.2,
+  Z 950..1170); tapered 6 mm clamp plates (left top Z 1100..1106, right bottom
+  Z 1008..1014) with 8 corner brackets + 8 clamp bolts; two 580 mm side arms pivoting at
+  X = 290 +/- 513.64, Y 630, swung **45 deg**, with O12 x 96 pivot bolts; outer 220 mm VESA
+  plates at (-279.30, 471.39) / (859.30, 471.39), Z 950..1170. The side plates slide
+  t = 151.51 mm from the pivot along the arms (246.51 mm from the inboard end); side clamp
+  plates/brackets move inward 216.36 mm.
+- **Monitors (viewer-only)** - three LG 27GP83B-B panel heads (614.2 x 364.8 x 51.7 mm,
+  VESA 100x100) vendored from `../lg-27gp83b` @ `e5a15c3` into `src/lg_27gp83b/`.
+  Centre monitor Y 643.5..695.2 (screen front 643.5, back 695.2) lines up with the wheel
+  plate Y 670..750; all monitors stay ahead of the shared uprights at Y = 800. Side
+  monitors are yawed 45 deg and their front inner corners touch the centre monitor front
+  corners at (-17.1, 643.5) / (597.1, 643.5). Each VESA plate is held 2 in (50.8 mm) off
+  its aluminium extrusion (mount stack left as empty space) and each monitor back sits
+  10 mm off the plate face on cable spacers.
+- **Plexiglass cable-run enclosure (new)** - 24 sheets of 3 mm clear plexiglass for the
+  40 mm beam-gap cavity (the four old vertical between-upright sheets are removed because
+  the upright pairs are merged):
   - Beam-gap panels are 200 mm tall (Z 80..280) and overlap the lower rail and upper beam
     by 40 mm. Per side the **outer** face runs from the rear upright face (Y 80) to the
-    wheel upright (Y 800): 4 x 160 mm + 1 x 80 mm panels. The **inner** face runs from
+    shared upright (Y 800): 4 x 160 mm + 1 x 80 mm panels. The **inner** face runs from
     Y 80 to the front edge of the floor pedal deck (Y 1090): 6 x 160 mm + 1 x 50 mm
     panels. X lanes: -3..0 outer-left, 40..43 inner-left, 537..540 inner-right,
     580..583 outer-right. Bolt holes sit 20 mm in from panel ends and at Z = 100 / 260
-    (first side-face T-slots of lower rail / upper beam).
-  - Vertical sheets span Y 840..1000 between the wheel upright (ends Y 880) and monitor
-    upright (starts Y 960), overlapping each upright by 40 mm: outer sheets at
-    X -43..-40 and 620..623 run floor to Z = 760 with 5 x 2 holes; inner sheets at
-    X 0..3 and 577..580 start at the top of the upper 40120 (Z = 360) and run to
-    Z = 760 with 3 x 2 holes.
-  - The 40 mm space between each outer/inner pair is an enclosed cable run; surfaces
-    are intended for electronics mounting inside and outside.
+    (first side-face T-slots of lower rail / upper beam). The 40 mm space between each
+    outer/inner pair is an enclosed cable run and electronics-mounting surface.
 - **Rear supports (done)** - two `4080` x 360 uprights in the rear outer corners,
   X -40..0 and 580..620, Y 0..80, Z 0..360 (top flush with the upper 40120 top; 80 mm
   deep in Y like the other uprights). Together with the existing and front pairs they
