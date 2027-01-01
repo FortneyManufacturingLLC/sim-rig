@@ -3,7 +3,7 @@
 
 Run from the repository root:
 
-    uv run python -m sim_rig_sidecar.export
+    uv run python -m sim_rig._sidecar.export
 
 Writes under ``exports/``:
 

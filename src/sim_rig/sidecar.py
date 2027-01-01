@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Viewer placement of the Sim-Rig-Sidecar beside the rig.
 
-Geometry comes from the vendored first-party ``sim_rig_sidecar`` and
-``fractal_torrent`` packages (sibling repos ``../sim-rig-sidecar`` @ ``1d6396b``
-and ``../fractal-torrent`` @ ``39f40fe``).  The sidecar stands on the same room
+Geometry comes from the vendored first-party sidecar package
+(``sim_rig._sidecar``) and ``fractal_torrent`` packages (sibling repos
+``../sim-rig-sidecar`` @ ``1d6396b`` and ``../fractal-torrent`` @ ``39f40fe``).
+The sidecar is vendored under the ``sim_rig`` namespace rather than as a
+top-level ``sim_rig_sidecar`` package so installing ``sim-rig`` does not
+shadow the real ``sim-rig-sidecar`` package in environments that depend on
+both.  The sidecar stands on the same room
 floor as the current RS ULTIMATE platform underside (rig Z = -300): its local
 world floor default (-220) is overridden with :data:`sim_rig.params.FLOOR_Z_MM`.
 It parks to the left with its right face at X -338.0, 10 mm clear of the rig's
@@ -21,7 +25,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from sim_rig_sidecar import SIDECAR, SIDECAR_NODES, SidecarSpec, sidecar_instances_world
+from ._sidecar import SIDECAR, SIDECAR_NODES, SidecarSpec, sidecar_instances_world
 
 from .params import FLOOR_Z_MM
 

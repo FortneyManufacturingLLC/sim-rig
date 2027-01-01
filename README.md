@@ -405,7 +405,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `2b93f1d`) used by the viewer generator for the 30 motion-grouped platform nodes |
 | `src/lg_27gp83b/` | Vendored first-party LG UltraGear 27GP83B-B panel-head reference CAD package (`../lg-27gp83b` @ `e5a15c3`) used by the viewer generator for the three-monitor array and fourth top monitor |
 | `src/rsl_10s_mkii/` | Vendored first-party RSL Speedwoofer 10S MKII reference CAD package (`../rsl-speedwoofer-10s-mkii` @ `ca50469`) used for the front-right floor subwoofer |
-| `src/sim_rig_sidecar/` | Vendored first-party Sim-Rig-Sidecar package (`../sim-rig-sidecar` @ `1d6396b`) used for the 7 static sidecar nodes |
+| `src/sim_rig/_sidecar/` | Vendored first-party Sim-Rig-Sidecar package (`../sim-rig-sidecar` @ `1d6396b`) used for the 7 static sidecar nodes |
 | `src/fractal_torrent/` | Vendored first-party Fractal Design Torrent package (`../fractal-torrent` @ `39f40fe`) used by the sidecar's footless Torrent TG |
 | `src/sim_rig/seat.py` | Seat rails, corner brackets, forward U pull handle and seat sliders ported from `tk-racing-pro` @ `03fd3ae` |
 | `src/sim_rig/sidecar.py` | World placement of the sidecar on the Z -300 floor, pulled back 80 mm with the rig front |

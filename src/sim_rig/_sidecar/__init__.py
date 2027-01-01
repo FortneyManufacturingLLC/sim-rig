@@ -3,7 +3,7 @@
 
 Quick start::
 
-    from sim_rig_sidecar import (
+    from sim_rig.sidecar import (
         SIDECAR, check_sidecar, cut_list, build_sidecar_assembly, estimate_mass_kg,
     )
 

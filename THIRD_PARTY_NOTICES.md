@@ -22,7 +22,7 @@ First-party vendored code (not third-party):
   `tools/generate_viewer_models.py` / the viewer to show and move the RS ULTIMATE mounted
   under the rig.
 
-- `src/sim_rig_sidecar/` is a synced copy of the first-party Fortney **Sim-Rig-Sidecar**
+- `src/sim_rig/_sidecar/` is a synced copy of the first-party Fortney **Sim-Rig-Sidecar**
   package from the sibling `sim-rig-sidecar` repository, vendored at commit `1d6396b`
   (CERN-OHL-S-2.0; no third-party code added beyond the shared dependencies). `src/fractal_torrent/`
   is a synced copy of the first-party **Fractal Design Torrent** open reference CAD package
