@@ -2,7 +2,7 @@
   "assembly": {
     "max_mm": [
       1160.7291,
-      1530.0,
+      1450.0,
       1210.0
     ],
     "min_mm": [
@@ -12,11 +12,11 @@
     ],
     "size_mm": [
       1741.4582,
-      1530.0,
+      1450.0,
       1210.0
     ],
-    "solid_count": 85,
-    "volume_mm3": 33047170.9803
+    "solid_count": 78,
+    "volume_mm3": 28809271.9259
   },
   "parts": {
     "bolt-monitor-clamp": {
@@ -247,25 +247,6 @@
       "solid_count": 1,
       "volume_mm3": 732113.6355
     },
-    "extrusion-4080-760": {
-      "max_mm": [
-        80.0,
-        40.0,
-        760.0
-      ],
-      "min_mm": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "size_mm": [
-        80.0,
-        40.0,
-        760.0
-      ],
-      "solid_count": 1,
-      "volume_mm3": 959321.3155
-    },
     "plate-monitor-clamp-left": {
       "max_mm": [
         -550.0,
@@ -380,6 +361,25 @@
       "solid_count": 1,
       "volume_mm3": 262434.0353
     },
+    "plexi-panel-200x130x3": {
+      "max_mm": [
+        130.0,
+        200.0,
+        3.0
+      ],
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_mm": [
+        130.0,
+        200.0,
+        3.0
+      ],
+      "solid_count": 1,
+      "volume_mm3": 77601.8031
+    },
     "plexi-panel-200x160x3": {
       "max_mm": [
         160.0,
@@ -398,25 +398,6 @@
       ],
       "solid_count": 1,
       "volume_mm3": 95601.8031
-    },
-    "plexi-panel-200x50x3": {
-      "max_mm": [
-        50.0,
-        200.0,
-        3.0
-      ],
-      "min_mm": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "size_mm": [
-        50.0,
-        200.0,
-        3.0
-      ],
-      "solid_count": 1,
-      "volume_mm3": 29800.9016
     },
     "plexi-panel-200x80x3": {
       "max_mm": [
