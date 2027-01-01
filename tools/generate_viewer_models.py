@@ -89,26 +89,7 @@ NODE_MEMBERS: dict[str, tuple[str, ...]] = {
         "inverted-deck-side-right",
         "inverted-deck-top-plate",
     ),
-    "monitor_setup": (
-        "monitor-upright-left",
-        "monitor-upright-right",
-        "monitor-crossbar",
-        "monitor-arm-left",
-        "monitor-arm-right",
-        "monitor-vesa-centre",
-        "monitor-vesa-left",
-        "monitor-vesa-right",
-        "monitor-clamp-plate-top-left",
-        "monitor-clamp-plate-bottom-right",
-        "monitor-clamp-bracket-1",
-        "monitor-clamp-bracket-2",
-        "monitor-clamp-bracket-3",
-        "monitor-clamp-bracket-4",
-        "monitor-clamp-bracket-5",
-        "monitor-clamp-bracket-6",
-        "monitor-clamp-bracket-7",
-        "monitor-clamp-bracket-8",
-    ),
+    "monitor_setup": (),  # every instance whose name starts with "monitor-"
     "plexi_panels": (),  # every instance whose name starts with \"plexi-\"
     "upright_rear": ("upright-rear-left", "upright-rear-right"),
 }
@@ -138,6 +119,9 @@ def _node_shapes():
     for node, names in NODE_MEMBERS.items():
         if node == "plexi_panels":
             out[node] = [inst.body for inst in instances if inst.name.startswith("plexi-")]
+            continue
+        if node == "monitor_setup":
+            out[node] = [inst.body for inst in instances if inst.name.startswith("monitor-")]
             continue
         missing = [name for name in names if name not in by_name]
         if missing:

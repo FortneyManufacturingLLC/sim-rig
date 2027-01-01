@@ -155,42 +155,56 @@ def test_monitor_uprights_moved_back_80mm_from_wheel_uprights(by_name) -> None:
     )
 
 
-def test_monitor_head_unit_mounted_behind_uprights(by_name) -> None:
-    # Crossbar sits behind the monitor uprights (front face at upright rear Y=1040),
-    # not between them: stock 805 length centred on X=290, 80 tall Z, 40 deep Y.
+def test_monitor_head_unit_refreshed_from_upstream_v045(by_name) -> None:
+    # Middle beam behind the monitor uprights (driver face at upright rear Y=1040),
+    # refreshed v0.4.5 geometry: 4080 x 1250 centred on X=290 (X -335..915),
+    # 80 tall Z 1020..1100, 40 deep Y 1040..1080.
     assert _bbox(by_name, "monitor-crossbar") == pytest.approx(
-        (-112.5, 692.5, 1040.0, 1080.0, 1020.0, 1100.0), abs=1e-3
+        (-335.0, 915.0, 1040.0, 1080.0, 1020.0, 1100.0), abs=1e-3
     )
+    assert by_name["monitor-crossbar"].part_key == "extrusion-4080-1250"
+    # centre VESA plate on the beam driver face: 220 wide, Z 950..1170, Y 1036..1040
     assert _bbox(by_name, "monitor-vesa-centre") == pytest.approx(
         (180.0, 400.0, 1036.0, 1040.0, 950.0, 1170.0), abs=1e-3
     )
-    # clamp plates + arms are all behind the uprights plane, arms swing 20 deg out
-    for name in ("monitor-clamp-plate-top-left", "monitor-clamp-plate-bottom-right"):
-        bb = _bbox(by_name, name)
-        assert (bb[2] + bb[3]) / 2 == pytest.approx(1060.0, abs=1e-3)
-        assert bb[1] - bb[0] == pytest.approx(160.0, abs=1e-3)
-        assert bb[3] - bb[2] == pytest.approx(130.0, abs=1e-3)
-        assert bb[5] - bb[4] == pytest.approx(6.0, abs=1e-3)
+    # plan-traced tapered clamp plates: left on top of beam (Z 1100..1106),
+    # right underneath (Z 1008..1014), both extending back toward driver to Y~919
+    left_plate = _bbox(by_name, "monitor-clamp-plate-left")
+    assert left_plate == pytest.approx(
+        (-435.31, -260.0, 919.17, 1040.0, 1100.0, 1106.0), abs=0.05
+    )
+    right_plate = _bbox(by_name, "monitor-clamp-plate-right")
+    assert right_plate == pytest.approx(
+        (840.0, 1015.31, 919.17, 1040.0, 1008.0, 1014.0), abs=0.05
+    )
+    # 8 clamp brackets (2 legs + bolt each) and 2 pivot bolts + 2 arms
+    for i in range(1, 9):
+        assert f"monitor-clamp-bracket-h-{i:02d}" in by_name
+        assert f"monitor-clamp-bracket-v-{i:02d}" in by_name
+        assert f"monitor-clamp-bolt-{i:02d}" in by_name
     for side in ("left", "right"):
         arm = _bbox(by_name, f"monitor-arm-{side}")
         assert arm[4] == pytest.approx(1020.0, abs=1e-3)
         assert arm[5] == pytest.approx(1100.0, abs=1e-3)
-        # outer VESA plate sits at the forward arm end, outside the frame width
+        pivot = _bbox(by_name, f"monitor-pivot-bolt-{side}")
+        assert pivot[4] == pytest.approx(970.0, abs=1e-3)
+        assert pivot[5] == pytest.approx(1066.0, abs=1e-3)
+        # outer VESA plate sits near the arm's outboard span, Z 950..1170
         vesa = _bbox(by_name, f"monitor-vesa-{side}")
         assert vesa[4] == pytest.approx(950.0, abs=1e-3)
         assert vesa[5] == pytest.approx(1170.0, abs=1e-3)
-        if side == "left":
-            assert vesa[1] < 0.0
-        else:
-            assert vesa[0] > 580.0
-    # complete 18-body monitor group, no donor feet carried over
+    # arms swung 20 deg outboard of straight back give ~1829 mm overall width
+    assert _bbox(by_name, "monitor-vesa-left")[0] == pytest.approx(-523.81, abs=0.05)
+    assert _bbox(by_name, "monitor-vesa-right")[1] == pytest.approx(1103.81, abs=0.05)
+    assert _bbox(by_name, "monitor-arm-left")[0] == pytest.approx(-624.6736, abs=0.05)
+    assert _bbox(by_name, "monitor-arm-right")[1] == pytest.approx(1204.6736, abs=0.05)
+    # complete 36-body monitor group (2 uprights + 34 head pieces), no donor feet
     monitor_names = sorted(name for name in by_name if name.startswith("monitor-"))
-    assert len(monitor_names) == 18
+    assert len(monitor_names) == 36
     assert not any("foot" in name for name in monitor_names)
-    # overall width matches the stock triple monitor stand (1410 mm)
     boxes = [by_name[name].body.bounding_box() for name in monitor_names]
-    assert min(b.min.X for b in boxes) == pytest.approx(-414.9219, abs=1e-2)
-    assert max(b.max.X for b in boxes) == pytest.approx(994.9219, abs=1e-2)
+    assert min(b.min.X for b in boxes) == pytest.approx(-624.6736, abs=0.05)
+    assert max(b.max.X for b in boxes) == pytest.approx(1204.6736, abs=0.05)
 
 
 def test_rear_4080_uprights_reach_top_of_upper_40120(by_name) -> None:

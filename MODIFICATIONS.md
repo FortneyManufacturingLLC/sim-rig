@@ -23,8 +23,9 @@ triple head mounted behind those uprights (no feet); four 3 mm plexiglass cable-
 panels extended into a full tiled cable-run enclosure (28 sheets) reaching from the rear
 uprights to the wheel uprights outside and on to the floor pedal deck inside, plus
 vertical sheets between the wheel and monitor uprights; rear corner 4080 uprights added
-(Z 0..360). Floor pedal-deck position adjustment still TBD. Model: 73 solids, 20 unique
-parts, envelope 1409.84 x 1530 x 1210 mm, volume 35,687,091.42 mm3.
+(Z 0..360); monitor head refreshed from `tk-racing-pro` upstream v0.4.5 (plan-traced
+stand). Floor pedal-deck position adjustment still TBD. Model: 91 solids, 24 unique
+parts, envelope 1829.35 x 1530 x 1210 mm, volume 36,076,228.04 mm3.
 
 ## Change register
 
@@ -40,16 +41,22 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-004 | 2026-12-31 | upper 40120 frame | Add two donor 40120 x 1450 upper side beams directly above the base rails (X 0..40 and 540..580, Y 0..1450, Z 240..360, top at Z = 360) + one donor 40120 x 500 front crossmember (X 40..540, Y 1410..1450, Z 240..360). Donor middle/rear crossmembers omitted (would interfere with the seat) | Second layer supported by six vertical supports (see M-006); top height chosen at a round 360 mm, about old shifter-arm height | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-005 | 2026-12-31 | donor front uprights | Add donor 4080 x 760 uprights just in front of the chassis: X -40..0 and 580..620, Y 1450..1530, Z 0..760 | Donor chassis wheel uprights in the front corners, moved fully in front of the pedal deck so they do not interfere with it | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-008 | 2026-12-31 | second pedal deck | Re-use donor's pedal deck as a second overhead pedal deck: 2 side plates + top plate + 2 x 4040 x 580, flipped 180 degrees about Z, tilted 15 degrees about X with the seat-facing edge raised; lower arc centre of the lowest side-plate bolt slot (canonical U=40, V=80, the 30 mm vertical slot) aligned to the upper beams' top side-face T-slot centreline at Z = 340; deck lowered 32.5 mm from old Z=360 contact, spans Y ~1057..1444 and Z 327.5..509.8, crossbars clear beam top by ~9 mm | Mount pedals inverted under the deck; side-panel bolt slot now bolts into the top beam slot instead of floating above the beam | `params.py`, `model.py`, tests, viewer, exports | done |
-| M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights in same X lanes/orientation as wheel uprights, 80 mm behind their rear face (X -40..0 / 580..620, Y 960..1040, Z 0..1210) + stock head unit mounted behind them: 4080 x 805 crossbar (X -112.5..692.5, Y 1040..1080, Z 1020..1100), 2 x 160 x 130 x 6 clamp plates + 8 x 26 mm brackets, 2 x 4080 x 580 side arms pivoting at X = 290 +/- 402.5 and 20 deg outward, 3 x 220 x 220 x 4 VESA 100/200 plates (stock 1410 mm overall width) | Mount the monitor triple setup on the rig using donor parts, with the head behind the uprights; uprights moved back 80 mm from the wheel uprights | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
+| M-009 | 2026-12-31 | monitor stand | Add donor triple monitor stand (no feet): 2 x 4080 x 1210 uprights in same X lanes/orientation as wheel uprights, 80 mm behind their rear face (X -40..0 / 580..620, Y 960..1040, Z 0..1210) with the triple head mounted behind them (head geometry updated by M-012) | Mount the monitor triple setup on the rig using donor parts, with the head behind the uprights; uprights moved back 80 mm from the wheel uprights | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-010 | 2026-12-31 | plexiglass cable-channel panels | Add four 3 mm clear plexiglass panels enclosing the vertical gap between the stacked 40120 beams on each side: outer + inner sheet per side (X -3..0, 40..43, 537..540, 580..583; Y 620..780; Z 80..280). Panel 200 mm tall (120 mm gap + 40 mm overlap each beam) x 160 mm long, four Ø6.5 mm holes at overlap centroids (Y 640/760; Z 100 lower rail first slot / Z 260 upper beam first slot) | Hide cables in the 40 mm wide channel between outer and inner sheets, bolted into the first side-face T-slot of each beam | `plates.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-011 | 2026-12-31 | cable-run enclosure | Extend plexi into a tiled cable-run enclosure (28 sheets, 3 mm): outer beam-gap runs from rear upright to wheel upright (Y 80..800: 4 x 160 + 1 x 80 per side), inner beam-gap runs from rear upright to floor pedal-deck front edge (Y 80..1090: 6 x 160 + 1 x 50 per side), all Z 80..280 with holes at first side-face slots Z 100 / 260; vertical between-upright sheets between wheel (Y 800..880) and monitor (Y 960..1040) uprights at Y 840..1000 (overlap 40 each): outer sheets X -43..-40 / 620..623, Z 0..760 (5 x 2 holes); inner sheets X 0..3 / 577..580, Z 360..760 (3 x 2 holes) | Enclose the 40 mm cable runs along the beams and up between the wheel and monitor uprights; provide inside/outside surfaces for electronics mounting | `plates.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-006 | 2026-12-31 | rear corner supports | Model two 4080 x 360 rear corner uprights in the same outside X lanes and orientation as the wheel uprights: X -40..0 / 580..620, Y 0..80, Z 0..360 (top flush with the upper 40120 top); completes six supports under the upper 40120 beams | Provide the planned rear supports at upper-beam height for now | `params.py`, `model.py`, tests, viewer, exports | done |
+| M-012 | 2026-12-31 | monitor head sync | Pull `tk-racing-pro` upstream monitor stand updates through v0.4.5 (commit `64a6e5a`) into the rig-mounted head: 4080 x 1250 middle beam (X -335..915, Y 1040..1080, Z 1020..1100), tapered plan-traced clamp plates (`plate-monitor-clamp-left` top Z 1100..1106, `-right` bottom Z 1008..1014), 8 corner brackets (h+v legs) + 8 clamp bolts, centre VESA plate on driver face, side arms pivoting at the clamp plate corners (X = 290 +/- 730, Y 910) 20 deg outboard of straight back with O12 x 96 pivot bolts, outer VESA plates parallel to arms; 1829 mm across swung arms | Upstream monitor mount is substantially more accurate (plan-traced); pull all reference updates on demand | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes
 
 - **M-007 floor pedal deck** - minor position change only; deck geometry and base below
   Z = 120 stay unchanged.
+- **Donor chassis availability** - the second TK Racing chassis planned as a parts donor
+  may be sold before purchase. All modelled "donor" parts are standard items (40120 /
+  4080 / 4040 extrusion, 3 mm plexiglass, 220 mm VESA plates, fasteners) that can be
+  sourced separately; the inverted-pedal mounting hardware will likely be a custom
+  design built around the second pedal deck / pedal set rather than a direct donor swap.
 - **Cable-run enclosure** - plexi layout is modelled as full tiled runs (beam outer
   80..800, inner 80..1090; vertical outer floor..760, inner 360..760). Bolt holes are
   Ø6.5 clearance holes at the geometry notes above; no bolts/T-nuts/fasteners modelled yet.
@@ -62,9 +69,10 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
   pivot/brackets and pedal hardware are still to be refined once the layout is agreed.
 - **Monitor stand mounting** - the monitor uprights are aligned with the wheel uprights
   (X -40..0 / 580..620), floor-standing 1210 mm donor length, and sit at Y 960..1040
-  (80 mm behind the wheel uprights' rear face at Y = 880). The stock head unit is shifted
-  back with them (crossbar front face at Y = 1040) with no feet. Brackets tying the
-  monitor uprights to the rig and the head unit to the uprights are not detailed yet.
+  (80 mm behind the wheel uprights' rear face at Y = 880). The head is the upstream
+  v0.4.5 plan-traced geometry shifted behind the uprights with the beam driver face at
+  Y = 1040, no feet. Brackets tying the monitor uprights to the rig and the head unit to
+  the uprights are not detailed yet.
 - **Plexiglass cable-run enclosure** - 28 identical-format 3 mm sheets: 20 x 200x160,
   2 x 200x80, 2 x 200x50 beam-gap panels plus 2 x 760x160 outer and 2 x 400x160 inner
   vertical sheets. Tiling uses 160 mm nominal panels plus clipped fillers against the

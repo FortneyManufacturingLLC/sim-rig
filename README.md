@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/gumyr/build123d"><img alt="CAD: build123d" src="https://img.shields.io/badge/CAD-build123d-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="https://github.com/FortneyManufacturingLLC/fortney-cad"><img alt="Toolkit: fortney-cad v0.1.4" src="https://img.shields.io/badge/toolkit-fortney--cad%20v0.1.4-19457D?style=flat-square&labelColor=BCC4CC"></a>
-  <img alt="Bodies: 73 solids" src="https://img.shields.io/badge/bodies-73%20solids-19457D?style=flat-square&labelColor=BCC4CC">
+  <img alt="Bodies: 91 solids" src="https://img.shields.io/badge/bodies-91%20solids-19457D?style=flat-square&labelColor=BCC4CC">
   <a href="https://fortneymanufacturingllc.github.io/sim-rig/"><img alt="Live 3D viewer" src="https://img.shields.io/badge/LIVE%203D%20VIEWER-Open%20in%20browser-19457D?style=flat-square&labelColor=BCC4CC"></a>
   <a href="LICENSE"><img alt="License: CERN-OHL-S-2.0" src="https://img.shields.io/badge/license-CERN--OHL--S--2.0-2F855A?style=flat-square&labelColor=BCC4CC"></a>
 </p>
@@ -54,10 +54,11 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 ## Modifications (status)
 
-The rig is now **73 solids / 20 unique parts**, envelope **1409.84 x 1530 x 1210 mm**
-(X -414.92..994.92, Y 0..1530, Z 0..1210), total volume **35,687,091.42 mm³**.
-The width and 1210 height come from the donor triple monitor stand (stock 1410 mm overall
-width, uprights 1210 mm long standing on the floor with no feet).
+The rig is now **91 solids / 24 unique parts**, envelope **1829.35 x 1530 x 1210 mm**
+(X -624.67..1204.67, Y 0..1530, Z 0..1210), total volume **36,076,228.04 mm³**.
+The width is the monitor head's swung side arms (1829 mm across) and the 1210 height is the
+donor monitor stand uprights. The monitor head was refreshed from `tk-racing-pro` v0.4.5
+(plan-traced clamp plates, 1250 mm middle beam, pivots at the plate corners).
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -67,7 +68,7 @@ width, uprights 1210 mm long standing on the floor with no feet).
 | M-004 | Upper 40120 frame | Add donor 40120 x 1450 side beams directly above the base rails (X 0..40 / 540..580, Z 240..360, top at 360) + donor 40120 x 500 front crossmember (Y 1410..1450, Z 240..360); donor middle/rear crossmembers omitted to clear the seat | done |
 | M-005 | Front uprights | Add donor 4080 x 760 uprights just in front of the chassis (X -40..0 / 580..620, **Y 1450..1530**, Z 0..760) so they are clear of the pedal deck | done |
 | M-008 | Second pedal deck | Re-use the donor's pedal deck as a second overhead deck above the top beams: flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; the lowest side-plate bolt slot (canonical U=40, V=80, lower arc centre of the 30 mm vertical slot) is aligned with the upper beam's topmost side-face T-slot centreline at Z = 340, lowering the deck 32.5 mm from the old floating position (spans Y 1056.6..1443.9, Z 327.5..509.8; crossbars clear the Z = 360 beam top by ~9 mm) | Mount pedals inverted under the deck at a bolted height, without floating in space | done |
-| M-009 | Monitor stand | Add the donor triple monitor stand (no feet): two 4080 x 1210 uprights 80 mm behind the wheel uprights' rear face in the same X lanes and orientation (X -40..0 / 580..620, Y 960..1040, Z 0..1210), and the rest of the stock triple head (4080 x 805 crossbar, 2 clamp plates + 8 brackets, 2 x 4080 x 580 side arms at 20 deg, 3 x 220 mm VESA plates) mounted behind the uprights instead of between them (crossbar Y 1040..1080, X -112.5..692.5, Z 1020..1100) | Move the monitor stand back 80 mm; mount the triple setup on the rig using donor parts with the head behind the uprights | done |
+| M-009 | Monitor stand | Add the donor triple monitor stand (no feet): two 4080 x 1210 uprights 80 mm behind the wheel uprights' rear face in the same X lanes and orientation (X -40..0 / 580..620, Y 960..1040, Z 0..1210), and the triple head mounted behind them instead of between them. Head refreshed from upstream v0.4.5: 4080 x 1250 middle beam (X -335..915, Y 1040..1080, Z 1020..1100), tapered left/right clamp plates (6 mm; left top Z 1100..1106, right bottom Z 1008..1014), 8 corner brackets + 8 clamp bolts, centre 220 mm VESA plate on driver face, two 4080 x 580 arms pivoting at the plate corners (X 290 +/- 730, Y 910, 20 deg outboard of straight back) with O12 x 96 pivot bolts, outer 220 mm VESA plates parallel to arms, 1829 mm across swung arms | Move the monitor stand back 80 mm; pull the accurate v0.4.5 monitor mount from `tk-racing-pro` | done |
 | M-010 | Plexi cable-channel panels | Add 3 mm clear plexiglass panels enclosing the gap between the stacked 40120 beams on each side (outer + inner sheet per side: X -3..0, 40..43, 537..540, 580..583; Z 80..280). Each beam panel is 200 mm tall (120 mm beam gap + 40 mm overlap onto each beam) with bolt holes at the overlap centroids aligned to the first side-face T-slots of the lower rail (Z = 100) and upper beam (Z = 260) | Hide cables in the 40 mm wide x 120 mm high cavity between the outer/inner sheets | done |
 | M-011 | Cable-run enclosure | Extend the plexi into tiled cable-run enclosure (28 sheets): outer beam-gap runs from rear upright to wheel upright (Y 80..800: 4 x 160 + 1 x 80 panel per side), inner beam-gap runs from rear upright to floor pedal-deck front edge (Y 80..1090: 6 x 160 + 1 x 50 per side); vertical sheets between wheel and monitor uprights (Y 840..1000 = 80 gap + 40 overlap each upright): outer sheets floor to Z = 760 (5 x 2 holes each), inner sheets from top of upper 40120 (Z = 360) to Z = 760 (3 x 2 holes each); left/right outer X -43..-40 and 620..623, inner X 0..3 and 577..580 | Enclosed 40 mm cable runs along the beams and up between the wheel and monitor uprights; inside/outside surfaces available for electronics mounting | done |
 | M-006 | Rear supports | Model the rear corner supports as 2 x 4080 x 360 uprights in the same external X lanes and orientation as the wheel uprights, Y 0..80, Z 0..360 (top flush with upper 40120 top) | Complete the six supports under the upper 40120 side beams | done |
@@ -89,11 +90,15 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
 | `plate-wheel-mount` | 1 | 580 x 160 x 4 | 262,434.04 | Existing Pro Rig wheel mount plate, approximate reference (Z 580..740) |
 | `bracket-wheel-mount` | 2 | 12 x 116 x 105 | 146,160.00 | Approximate wheel-mount brackets to the existing uprights |
 | `extrusion-4080-1210` | 2 | 40 x 80 x 1210 | 1,527,340.52 | Donor monitor stand uprights 80 mm behind the wheel uprights (Y 960..1040, Z 0..1210) |
-| `extrusion-4080-805` | 1 | 40 x 80 x 805 | 1,016,123.24 | Donor monitor crossbar behind the monitor uprights (Y 1040..1080, Z 1020..1100) |
-| `extrusion-4080-580` | 2 | 40 x 80 x 580 | 732,113.64 | Donor monitor side arms, pivoting at X = 290 +/- 402.5, 20 deg outward |
-| `plate-vesa-220` | 3 | 220 x 220 x 4 | 174,449.21 | Donor VESA 100/200 monitor plates (centre + 2 side) |
-| `plate-monitor-clamp` | 2 | 160 x 130 x 6 | 124,800.00 | Donor monitor clamp plates (top-left, bottom-right) |
-| `bracket-monitor-clamp` | 8 | 26 x 26 x 26 | 17,576.00 | Donor corner brackets clamping the monitor plates to the crossbar |
+| `extrusion-4080-1250` | 1 | 40 x 80 x 1250 | 1,577,831.11 | Upstream v0.4.5 monitor middle beam behind the monitor uprights (Y 1040..1080, Z 1020..1100, X -335..915) |
+| `extrusion-4080-580` | 2 | 40 x 80 x 580 | 732,113.64 | Monitor side arms, pivoting at X = 290 +/- 730, Y 910, 20 deg outboard of straight back |
+| `plate-vesa-220` | 3 | 220 x 220 x 4 | 174,449.21 | Donor VESA 100/200 monitor plates (centre + 2 side, side plates parallel to arms) |
+| `plate-monitor-clamp-left` | 1 | 175.3 x 120.8 x 6 | 75,957.28 | Upstream v0.4.5 tapered clamp plate, top-left of beam (Z 1100..1106) |
+| `plate-monitor-clamp-right` | 1 | 175.3 x 120.8 x 6 | 75,957.28 | Upstream v0.4.5 tapered clamp plate, bottom-right of beam (Z 1008..1014) |
+| `bracket-monitor-clamp-h` | 8 | 26 x 24 x 4 | 2,496.00 | Corner bracket horizontal legs |
+| `bracket-monitor-clamp-v` | 8 | 26 x 4 x 24 | 2,496.00 | Corner bracket vertical legs |
+| `bolt-monitor-clamp` | 8 | O9 x 8 | 508.94 | Clamp bolt heads/studs |
+| `bolt-monitor-pivot` | 2 | O12 x 96 | 10,857.34 | Arm pivot bolts (Z 970..1066) |
 | `plexi-panel-200x160x3` | 20 | 3 x 160 x 200 | 95,601.80 | 3 mm plexiglass beam-gap panels: 4 outer + 6 inner per side, four Ø6.5 holes each |
 | `plexi-panel-200x80x3` | 2 | 3 x 80 x 200 | 47,601.80 | Outer beam-gap filler panels against the wheel uprights, four Ø6.5 holes each |
 | `plexi-panel-200x50x3` | 2 | 3 x 50 x 200 | 29,800.90 | Inner beam-gap filler panels against the floor pedal deck, two Ø6.5 holes each |
@@ -127,14 +132,17 @@ Full register and rationale: [`MODIFICATIONS.md`](MODIFICATIONS.md).
   V=80) aligns with the upper beam's topmost side-face T-slot at Z = 340. It spans roughly
   Y 1057..1444 and Z 327.5..509.8; the crossbars clear the Z = 360 beam top by ~9 mm and
   the side plates overlap the upper beams from Z 327.5..360, bolting into the T-slot.
-- **Donor triple monitor stand (new, no feet, moved back 80 mm)** - two `4080` x 1210
-  uprights stand 80 mm behind the wheel uprights' rear face, same X lanes and orientation
-  (X -40..0 and 580..620, Y 960..1040, Z 0..1210). The stock head unit is mounted
-  **behind** these uprights instead of between them: `4080` x 805 crossbar at
-  X -112.5..692.5, Y 1040..1080, Z 1020..1100; centre 220 mm VESA plate on its front face;
-  two 160 x 130 x 6 clamp plates (top-left, bottom-right) with 8 corner brackets; two
-  580 mm side arms pivoting at X = 290 +/- 402.5 and swung 20 deg outward; and two outer
-  220 mm VESA plates, giving the stock 1410 mm overall width.
+- **Donor triple monitor stand (new, no feet, moved back 80 mm, head from upstream v0.4.5)**
+  - two `4080` x 1210 uprights stand 80 mm behind the wheel uprights' rear face, same X
+  lanes and orientation (X -40..0 and 580..620, Y 960..1040, Z 0..1210). The head is
+  mounted **behind** these uprights instead of between them: `4080` x 1250 middle beam
+  at X -335..915, Y 1040..1080, Z 1020..1100; centre 220 mm VESA plate on its driver face
+  (Y 1036..1040); two tapered 6 mm clamp plates traced from the Elite Rig plan (left on
+  top Z 1100..1106, right underneath Z 1008..1014) with 8 corner brackets and 8 clamp
+  bolts; two 580 mm side arms pivoting at the plate corners (X = 290 +/- 730, Y 910),
+  swung 20 deg outboard of straight back, with O12 x 96 pivot bolts; and two outer
+  220 mm VESA plates parallel to the arms on the driver-facing side, spanning 1829 mm
+  across the swung arms.
 - **Plexiglass cable-run enclosure (new)** - 28 sheets of 3 mm clear plexiglass
   enclosing the 40 mm cavities around the rig:
   - Beam-gap panels are 200 mm tall (Z 80..280) and overlap the lower rail and upper beam
@@ -169,7 +177,8 @@ are removed in `tk-racing-pro` v0.4.0 and are not part of the baseline.
 
 `sim-rig` is a product fork of `tk-racing-pro`: it carries its own commit history and
 takes reference updates on demand. The `upstream` remote points at the local reference
-checkout (`C:/dev/tk-racing-pro`; push disabled):
+checkout (`C:/dev/tk-racing-pro`; push disabled). Latest upstream fetch includes
+`v0.4.5` (`64a6e5a`); its monitor stand head geometry is now pulled into `sim-rig`.
 
 ```powershell
 git fetch upstream --tags
@@ -229,7 +238,7 @@ fails if the committed STEP or JSON files are stale.
 ```python
 from sim_rig import build_assembly, build_instances, profile_4080
 
-rig = build_assembly()             # 73-solid Compound in the assembly frame
+rig = build_assembly()             # 91-solid Compound in the assembly frame
 bodies = build_instances()         # placed bodies with names and part keys
 member = profile_4080(750)         # any length, local frame
 ```
@@ -241,8 +250,8 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 
 | File | What it is |
 |---|---|
-| `exports/sim-rig.step` | Complete 73-solid rig assembly |
-| `exports/parts/<part-key>.step` | One STEP per unique part (20 files) |
+| `exports/sim-rig.step` | Complete 91-solid rig assembly |
+| `exports/parts/<part-key>.step` | One STEP per unique part (24 files) |
 | `exports/metrics.json` | Volume, area, bounding box and solid count for the assembly and each part |
 | `exports/bom.json` | Bill of materials with quantities and materials |
 | `docs/index.html` | Self-contained interactive 3D viewer (GitHub Pages artifact) |
@@ -258,7 +267,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/profile_sections.py` | Measured 2-D cross-sections of the vendor profiles |
 | `src/sim_rig/plates.py` | The two baseline aluminium chassis plate builders |
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
-| `src/sim_rig/model.py` | Placement of all 73 bodies + BOM |
+| `src/sim_rig/model.py` | Placement of all 91 bodies + BOM |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |

@@ -62,8 +62,11 @@ from .params import (
 from .plates import build_plexi_panel, build_plexi_sheet, build_side_plate, build_top_plate
 from .profiles import extrude_profile
 from .superstructure import (
-    build_monitor_clamp_bracket,
+    build_monitor_bracket_h,
+    build_monitor_bracket_v,
+    build_monitor_clamp_bolt,
     build_monitor_clamp_plate,
+    build_monitor_pivot_bolt,
     build_vesa_plate,
     build_wheel_mount_bracket,
     build_wheel_mount_plate,
@@ -232,8 +235,12 @@ def build_parts(params: RigParams | None = None) -> dict[str, Part]:
         "plate-wheel-mount": build_wheel_mount_plate(params.wheel_mount),
         "bracket-wheel-mount": build_wheel_mount_bracket(params.wheel_mount),
         "plate-vesa-220": build_vesa_plate(params.monitor_stand),
-        "plate-monitor-clamp": build_monitor_clamp_plate(params.monitor_stand),
-        "bracket-monitor-clamp": build_monitor_clamp_bracket(params.monitor_stand),
+        "plate-monitor-clamp-left": build_monitor_clamp_plate(params.monitor_stand, -1.0),
+        "plate-monitor-clamp-right": build_monitor_clamp_plate(params.monitor_stand, 1.0),
+        "bracket-monitor-clamp-h": build_monitor_bracket_h(params.monitor_stand),
+        "bracket-monitor-clamp-v": build_monitor_bracket_v(params.monitor_stand),
+        "bolt-monitor-clamp": build_monitor_clamp_bolt(params.monitor_stand),
+        "bolt-monitor-pivot": build_monitor_pivot_bolt(params.monitor_stand),
     }
     panel = params.plexi_panel
     height = _plexi_height_mm(params)
@@ -370,11 +377,15 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
 
 
 def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
-    """Mount the donor triple monitor stand uprights and head unit on the rig.
+    """Mount donor monitor uprights and the v0.4.5 plan-traced triple head.
 
-    Uprights stand immediately behind the wheel uprights, same X lanes and
-    orientation.  The stock head unit (crossbar, clamps, side arms, VESA plates)
-    is shifted behind the monitor uprights rather than spanning between them.
+    Uprights stand 80 mm behind the wheel uprights in the same X lanes and
+    orientation.  The stock head geometry is refreshed from tk-racing-pro
+    v0.4.5: 4080 x 1250 middle beam behind the uprights, tapered clamp plates
+    on the beam's top-left and bottom-right with 8 corner brackets + bolts,
+    centre VESA plate on the driver face, two 580 mm side arms pivoting at the
+    clamp plate corners (20 deg outboard of straight back) with pivot bolts,
+    and outer 220 mm VESA plates parallel to the arms.
     """
     mon: MonitorStandParams = params.monitor_stand
     instances: list[RigInstance] = []
@@ -392,14 +403,14 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
         )
     )
 
-    # 2) crossbar behind the monitor uprights (front face at upright rear face)
+    # 2) middle beam behind the uprights; its driver-facing face is at beam_front_y
     upright_depth = PROFILES[mon.upright_profile].width_mm
     beam_front_y = mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
-    beam_depth = PROFILES[mon.crossbar_profile].height_mm
-    beam_center_y = beam_front_y + beam_depth / 2.0
-    half_sp = mon.crossbar_length_mm / 2.0
-    cross_half = PROFILES[mon.crossbar_profile].width_mm / 2.0
-    # 4080 along X: local x(80) -> +Z, local y(40) -> +Y, local z(length) -> -X
+    z_bottom = mon.crossbar_z_bottom_mm
+    z_top = z_bottom + mon.crossbar_height_mm
+    z_mid = z_bottom + mon.crossbar_height_mm / 2.0
+    identity = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+    # local x(80) -> +Z, local y(40) -> +Y, local z(length) -> -X
     cross_frame = ((0.0, 0.0, 1.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0))
     instances.append(
         RigInstance(
@@ -407,97 +418,129 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
             _part_key(mon.crossbar_profile, mon.crossbar_length_mm),
             _placed(
                 extrude_profile(mon.crossbar_profile, mon.crossbar_length_mm),
-                (mon.center_x_mm + half_sp, beam_front_y, mon.arm_z_mm - cross_half),
+                (mon.center_x_mm + mon.crossbar_length_mm / 2.0, beam_front_y, z_bottom),
                 *cross_frame,
             ),
         )
     )
 
-    # 3) centre VESA plate on the front face of the crossbar
+    # 3) centre VESA plate on the beam's driver-facing (lower Y) face
     instances.append(
         RigInstance(
             "monitor-vesa-centre",
             "plate-vesa-220",
             _placed(
                 build_vesa_plate(mon),
-                (mon.center_x_mm, beam_front_y - mon.plate_thickness_mm / 2.0, mon.arm_z_mm),
+                (mon.center_x_mm, beam_front_y - mon.plate_thickness_mm / 2.0, z_mid),
                 (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0),
             ),
         )
     )
 
-    # 4) two clamp plates (top-left and bottom-right) with four corner brackets each
-    plate_w, plate_d, plate_t = mon.clamp_plate_size_mm
+    ang = math.radians(mon.side_arm_angle_deg)
+    s, c = math.sin(ang), math.cos(ang)
     bracket_index = 0
-    for sx, z_plate, name in (
-        (-1.0, mon.arm_z_mm + 40.0, "monitor-clamp-plate-top-left"),
-        (1.0, mon.arm_z_mm - 46.0, "monitor-clamp-plate-bottom-right"),
+    for side, plate_z, side_name in (
+        (-1.0, z_top + 6.0, "left"),
+        (1.0, z_bottom - 6.0, "right"),
     ):
-        px = mon.center_x_mm + sx * half_sp
-        py = beam_center_y
+        top_plate = side < 0
+        # 4) tapered clamp plate traced from the Elite Rig plan drawing
         instances.append(
             RigInstance(
-                name,
-                "plate-monitor-clamp",
+                f"monitor-clamp-plate-{side_name}",
+                f"plate-monitor-clamp-{side_name}",
                 _placed(
-                    build_monitor_clamp_plate(mon),
-                    (px, py, z_plate + plate_t / 2.0),
-                    (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0),
+                    build_monitor_clamp_plate(mon, side),
+                    (mon.center_x_mm, beam_front_y, plate_z - mon.clamp_plate_thickness_mm),
+                    *identity,
                 ),
             )
         )
-        z_br = mon.arm_z_mm + 40.0 if sx < 0 else mon.arm_z_mm - 40.0
-        for bx in (-1.0, 1.0):
-            for by in (-1.0, 1.0):
+        # 5) four corner brackets clamping each plate to the beam rear face
+        for bx in (mon.center_x_mm + side * 676.0, mon.center_x_mm + side * 576.0):
+            if top_plate:
+                wedge_z, outer_z = z_top, z_top + mon.clamp_plate_thickness_mm
+                zs = -1.0
+            else:
+                wedge_z, outer_z = z_bottom, z_bottom - mon.clamp_plate_thickness_mm
+                zs = 1.0
+            for base_z, sign in ((wedge_z, zs), (outer_z, -zs)):
                 bracket_index += 1
                 instances.append(
                     RigInstance(
-                        f"monitor-clamp-bracket-{bracket_index}",
-                        "bracket-monitor-clamp",
+                        f"monitor-clamp-bracket-h-{bracket_index:02d}",
+                        "bracket-monitor-clamp-h",
                         _placed(
-                            build_monitor_clamp_bracket(mon),
-                            (
-                                px + bx * (plate_w / 2.0 - 18.0),
-                                py + by * (plate_d / 2.0 - 18.0),
-                                z_br,
-                            ),
-                            (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0),
+                            build_monitor_bracket_h(mon),
+                            (bx, beam_front_y - 12.0, base_z + sign * 2.0),
+                            *identity,
+                        ),
+                    )
+                )
+                instances.append(
+                    RigInstance(
+                        f"monitor-clamp-bracket-v-{bracket_index:02d}",
+                        "bracket-monitor-clamp-v",
+                        _placed(
+                            build_monitor_bracket_v(mon),
+                            (bx, beam_front_y - 2.0, base_z + sign * 12.0),
+                            *identity,
+                        ),
+                    )
+                )
+                instances.append(
+                    RigInstance(
+                        f"monitor-clamp-bolt-{bracket_index:02d}",
+                        "bolt-monitor-clamp",
+                        _placed(
+                            build_monitor_clamp_bolt(mon),
+                            (bx, beam_front_y - 12.0, outer_z - zs * 4.0),
+                            *identity,
                         ),
                     )
                 )
 
-    # 5) two side arms + outer VESA plates, pivoting on the clamp plates
-    s = math.sin(math.radians(mon.side_arm_angle_deg))
-    c = math.cos(math.radians(mon.side_arm_angle_deg))
-    arm_half = PROFILES[mon.arm_profile].width_mm / 2.0
-    for side, sx in (("left", -1.0), ("right", 1.0)):
-        dx, dy = sx * s, -c
-        px = mon.center_x_mm + sx * half_sp
-        py = beam_center_y
+        # 6) side arm pivoting at the clamp plate's rear corner
+        dx, dy = side * s, -c
+        pivot_x = mon.center_x_mm + side * mon.pivot_offset_x_mm
+        pivot_y = beam_front_y - mon.pivot_back_mm
+        in_x = pivot_x - dx * mon.pivot_from_arm_end_mm
+        in_y = pivot_y - dy * mon.pivot_from_arm_end_mm
         ey = (dy, -dx, 0.0)
-        ox = px - ey[0] * 20.0
-        oy = py - ey[1] * 20.0
         instances.append(
             RigInstance(
-                f"monitor-arm-{side}",
+                f"monitor-arm-{side_name}",
                 _part_key(mon.arm_profile, mon.arm_length_mm),
                 _placed(
                     extrude_profile(mon.arm_profile, mon.arm_length_mm),
-                    (ox, oy, mon.arm_z_mm - arm_half),
+                    (in_x - ey[0] * 20.0, in_y - ey[1] * 20.0, z_bottom),
                     (0.0, 0.0, 1.0), ey, (dx, dy, 0.0),
                 ),
             )
         )
-        end_x = px + dx * mon.arm_length_mm
-        end_y = py + dy * mon.arm_length_mm
         instances.append(
             RigInstance(
-                f"monitor-vesa-{side}",
+                f"monitor-pivot-bolt-{side_name}",
+                "bolt-monitor-pivot",
+                _placed(
+                    build_monitor_pivot_bolt(mon),
+                    (pivot_x, pivot_y, z_bottom - 2.0),
+                    *identity,
+                ),
+            )
+        )
+        # 7) outer VESA plate parallel to the arm on the driver-facing side
+        nx, ny = -side * c, -s
+        t_arm = mon.plate_center_from_arm_end_mm
+        instances.append(
+            RigInstance(
+                f"monitor-vesa-{side_name}",
                 "plate-vesa-220",
                 _placed(
                     build_vesa_plate(mon),
-                    (end_x, end_y, mon.arm_z_mm),
-                    (0.0, 0.0, 1.0), ey, (dx, dy, 0.0),
+                    (in_x + dx * t_arm + nx * 22.0, in_y + dy * t_arm + ny * 22.0, z_mid),
+                    (0.0, 0.0, 1.0), (ny, -nx, 0.0), (nx, ny, 0.0),
                 ),
             )
         )
@@ -790,8 +833,12 @@ def bom(params: RigParams | None = None) -> list[dict]:
         "plate-wheel-mount": "Aluminium 6061-T6, 4 mm plate (approximate reference)",
         "bracket-wheel-mount": "Aluminium 6061-T6 bracket (approximate reference)",
         "plate-vesa-220": "Aluminium 6061-T6, 4 mm VESA plate (approximate reference)",
-        "plate-monitor-clamp": "Aluminium 6061-T6, 6 mm plate (approximate reference)",
-        "bracket-monitor-clamp": "Aluminium 6061-T6 bracket (approximate reference)",
+        "plate-monitor-clamp-left": "Aluminium 6061-T6, 6 mm tapered clamp plate (upstream v0.4.5)",
+        "plate-monitor-clamp-right": "Aluminium 6061-T6, 6 mm tapered clamp plate (upstream v0.4.5)",
+        "bracket-monitor-clamp-h": "Aluminium 6061-T6 bracket leg 26 x 24 x 4 (upstream v0.4.5)",
+        "bracket-monitor-clamp-v": "Aluminium 6061-T6 bracket leg 26 x 4 x 24 (upstream v0.4.5)",
+        "bolt-monitor-clamp": "Steel bolt head M9 x 8 (approximate)",
+        "bolt-monitor-pivot": "Steel pivot bolt O12 x 96 (approximate)",
     }
     for key in counts:
         if key.startswith("plexi-"):

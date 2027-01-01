@@ -231,33 +231,40 @@ class MonitorStandParams:
     wheel uprights' rear face: they occupy Y 960..1040 (wheel uprights
     Y 800..880), leaving an 80 mm gap, and the whole head unit moves back with
     them.  In the X lanes of the existing wheel uprights and in the same
-    orientation (40 mm across X, 80 mm along Y).  The intact
-    stock triple-monitor head unit (4080 x 805 crossbar, two 160 x 130 x 6
-    clamp plates with 8 corner brackets, two 4080 x 580 side arms and three
-    220 x 220 x 4 VESA plates) is mounted behind the monitor uprights instead
-    of spanning between them: the crossbar front face sits at the uprights'
-    rear face (Y = 1040), centered on X = 290, extending to X -112.5..692.5 as
-    on the stock stand.
+    orientation (40 mm across X, 80 mm along Y).  The triple-monitor head is
+    refreshed from tk-racing-pro v0.4.5 (plan-traced): a 4080 x 1250 middle beam,
+    tapered clamp plates on the beam's top-left and bottom-right with 8 corner
+    brackets/bolts, centre VESA plate on the driver face, two 580 mm arms
+    pivoting at the clamp plate corners (20 deg outboard of straight back),
+    pivot bolts, and outer 220 mm VESA plates parallel to the arms.  It is
+    mounted behind the monitor uprights instead of spanning between them: the
+    beam front face sits at the uprights' rear face (Y = 1040), centered on
+    X = 290 (X -335..915).
     """
 
     upright_profile: str = "4080"
     upright_length_mm: float = 1210.0
     upright_x_min_mm: tuple[float, float] = (-40.0, 580.0)
     upright_y_min_mm: float = 960.0  # 80 mm behind the wheel uprights (rear face 880)
+    behind_gap_mm: float = 0.0  # gap between upright rear face and crossbar front face
+    # Head geometry refreshed from tk-racing-pro v0.4.5 (plan-traced monitor stand)
     crossbar_profile: str = "4080"
-    crossbar_length_mm: float = 805.0
+    crossbar_length_mm: float = 1250.0
+    crossbar_z_bottom_mm: float = 1020.0
+    crossbar_height_mm: float = 80.0
     arm_profile: str = "4080"
     arm_length_mm: float = 580.0
-    arm_z_mm: float = 1060.0  # crossbar / arms span Z 1020..1100
     side_arm_angle_deg: float = 20.0
+    pivot_from_arm_end_mm: float = 95.0
+    plate_center_from_arm_end_mm: float = 285.0
+    pivot_offset_x_mm: float = 730.0  # pivot corner from centre X
+    pivot_back_mm: float = 130.0  # pivot corner behind the beam's driver face
+    clamp_plate_thickness_mm: float = 6.0
     plate_size_mm: float = 220.0
     plate_thickness_mm: float = 4.0
     vesa_inner_mm: float = 100.0
     vesa_outer_mm: float = 200.0
-    clamp_plate_size_mm: tuple[float, float, float] = (160.0, 130.0, 6.0)
-    bracket_size_mm: float = 26.0
     center_x_mm: float = 290.0
-    behind_gap_mm: float = 0.0  # gap between upright rear face and crossbar front face
 
 
 MONITOR_STAND = MonitorStandParams()

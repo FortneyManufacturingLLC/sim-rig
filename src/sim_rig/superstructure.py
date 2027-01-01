@@ -7,8 +7,11 @@
   that tie the wheel mount plate to the existing uprights
 * :func:`build_vesa_plate` - 220 x 220 x 4 mm VESA 100/200 monitor plate with
   concave side scallops (from the donor triple monitor stand)
-* :func:`build_monitor_clamp_plate` / :func:`build_monitor_clamp_bracket` -
-  slide clamps and corner brackets for the monitor crossbar
+* :func:`build_monitor_clamp_plate` - tapered plan-traced clamp plates (left /
+  right mirror pair) from the reference monitor stand v0.4.5
+* :func:`build_monitor_bracket_h` / :func:`build_monitor_bracket_v` /
+  :func:`build_monitor_clamp_bolt` / :func:`build_monitor_pivot_bolt` - clamp
+  corner bracket legs, bolt heads and arm pivot bolts
 
 The existing and new uprights, the upper 40120 side beams, the monitor crossbar
 and arms are plain profile extrusions built by :mod:`sim_rig.profiles` and
@@ -31,6 +34,7 @@ from build123d import (
     Polygon,
     RectangleRounded,
     extrude,
+    fillet,
 )
 
 from .params import MONITOR_STAND, WHEEL_MOUNT, MonitorStandParams, WheelMountParams
@@ -154,21 +158,65 @@ def build_vesa_plate(params: MonitorStandParams = MONITOR_STAND) -> Part:
     return bp.part.translate((0.0, 0.0, -thickness_mm / 2.0))
 
 
-def build_monitor_clamp_plate(params: MonitorStandParams = MONITOR_STAND) -> Part:
-    """Slide-clamp plate for the monitor crossbar, local origin at its centre."""
-    w, d, t = params.clamp_plate_size_mm
-    return Box(w, d, t)
+def build_monitor_clamp_plate(
+    params: MonitorStandParams = MONITOR_STAND, side: float = -1.0
+) -> Part:
+    """Tapered monitor clamp plate (tk-racing-pro v0.4.5 plan-traced outline).
+
+    Local XY is relative to the beam centre X and the beam's driver-face Y:
+    a 150 mm wide flag flat against the beam face tapering back to the arm
+    pivot corner 130 mm behind the beam and 30 mm outboard of the beam end,
+    with the inner shoulder 35 mm behind the beam.  side = -1 is the left/top
+    plate, side = +1 the right/bottom plate (mirrored about X=0).
+    """
+    pts = [
+        (side * 700.0, 0.0),
+        (side * 550.0, 0.0),
+        (side * 552.0, -35.0),
+        (side * 730.0, -130.0),
+    ]
+    pivot = pts[3]
+    shoulder = pts[2]
+    with BuildPart() as bp:
+        with BuildSketch(Plane.XY) as sk:
+            Polygon(*pts, align=None)
+            pick = [
+                v
+                for v in sk.vertices()
+                if (abs(v.X - pivot[0]) < 1.0 and abs(v.Y - pivot[1]) < 1.0)
+                or (abs(v.X - shoulder[0]) < 1.0 and abs(v.Y - shoulder[1]) < 1.0)
+            ]
+            fillet(pick, radius=10.0)
+        extrude(amount=params.clamp_plate_thickness_mm)
+    return bp.part
 
 
-def build_monitor_clamp_bracket(params: MonitorStandParams = MONITOR_STAND) -> Part:
-    """Corner bracket cube clamping a monitor clamp plate, centred locally."""
-    size = params.bracket_size_mm
-    return Box(size, size, size)
+def build_monitor_bracket_h(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Horizontal leg of a monitor clamp corner bracket, centred locally."""
+    return Box(26.0, 24.0, 4.0)
+
+
+def build_monitor_bracket_v(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Vertical leg of a monitor clamp corner bracket, centred locally."""
+    return Box(26.0, 4.0, 24.0)
+
+
+def build_monitor_clamp_bolt(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Bolt head/stud on a clamp corner bracket (centred locally along Z)."""
+    return Cylinder(radius=4.5, height=8.0)
+
+
+def build_monitor_pivot_bolt(params: MonitorStandParams = MONITOR_STAND) -> Part:
+    """Vertical arm pivot bolt, centred locally along Z."""
+    return Cylinder(radius=6.0, height=params.crossbar_height_mm + 16.0)
 
 
 __all__ = [
-    "build_monitor_clamp_bracket",
+    "build_monitor_bracket_h",
+    "build_monitor_bracket_v",
+    "build_monitor_clamp_bolt",
     "build_monitor_clamp_plate",
+    "build_monitor_pivot_bolt",
     "build_vesa_plate",
     "build_wheel_mount_bracket",
     "build_wheel_mount_plate",
