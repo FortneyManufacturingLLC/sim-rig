@@ -321,6 +321,29 @@ MONITORS = MonitorArrayParams()
 
 
 @dataclass(frozen=True)
+class SubwooferParams:
+    """RSL Speedwoofer 10S MKII on the floor just left of the motion platform.
+
+    The cabinet sits at the same floor level as the RS ULTIMATE bottom assembly
+    (rig Z -220), just outboard of the platform's left edge (X -260) with a
+    small gap, and its front-most extent flush with the platform's front edge
+    (Y 1420).  The driver is aimed diagonally back toward the seat: 45 deg
+    between +X (inward) and -Y (back toward the driver).  Port/amp face
+    outboard/forward into open room.
+    """
+
+    floor_z_mm: float = -220.0  # same floor as the RS ULTIMATE platform underside
+    yaw_deg: float = 45.0  # driver normal at 45 deg from +X toward -Y (seat)
+    platform_left_x_mm: float = -260.0
+    platform_front_y_mm: float = 1420.0
+    side_gap_mm: float = 15.0  # left of platform edge
+    include_grille: bool = False  # driver visible (grille off)
+
+
+SUBWOOFER = SubwooferParams()
+
+
+@dataclass(frozen=True)
 class RigParams:
     """Dimensions and placement of the complete sim rig."""
 
@@ -359,6 +382,7 @@ class RigParams:
     second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
     monitor_stand: MonitorStandParams = MonitorStandParams()
     monitors: MonitorArrayParams = MonitorArrayParams()
+    subwoofer: SubwooferParams = SubwooferParams()
     plexi_panel: PlexiPanelParams = PlexiPanelParams()
     # rear corner 4080 uprights, top at the upper 40120 top (Z = 360) for now
     rear_uprights: UprightPairParams = UprightPairParams(length_mm=360.0, y_min_mm=0.0)

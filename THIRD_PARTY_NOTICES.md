@@ -27,4 +27,11 @@ First-party vendored code (not third-party):
   It is used only by `tools/generate_viewer_models.py` to show the three monitors mounted
   on the sim rig's monitor stand.
 
+- `src/rsl_10s_mkii/` is a synced copy of the first-party Fortney **RSL Speedwoofer 10S
+  MKII** open reference CAD package from the sibling `rsl-speedwoofer-10s-mkii` repository,
+  vendored at commit `ca50469` (geometry CERN-OHL-S-2.0, Python scripts/tests GPL-3.0-only;
+  unofficial, not affiliated with RSL Speakers). It is used only by
+  `tools/generate_viewer_models.py` / `sim_rig.subwoofer` to show the subwoofer on the floor
+  beside the motion platform.
+
 Add a row here with source and license before adding any third-party CAD, images or code.

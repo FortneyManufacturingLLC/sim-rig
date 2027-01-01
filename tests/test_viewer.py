@@ -28,6 +28,7 @@ EXPECTED_NODES = {
     "monitor_shells",
     "monitor_screens",
     "monitor_accents",
+    "subwoofer",
 }
 
 

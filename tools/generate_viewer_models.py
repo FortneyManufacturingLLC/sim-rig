@@ -47,6 +47,7 @@ from pygltflib import (
 
 from sim_rig.model import _placed, build_instances, monitor_array_layout
 from sim_rig.params import VARIANTS
+from sim_rig.subwoofer import subwoofer_parts
 from rs_ultimate.attach import (
     RIG_BOTTOM_ASSEMBLY_NODE,
     RIG_VERTICAL_ACTUATORS_NODE,
@@ -76,6 +77,7 @@ NODE_ORDER = (
     "monitor_shells",
     "monitor_screens",
     "monitor_accents",
+    "subwoofer",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -129,6 +131,7 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "monitor_shells": ("lg27gp83b_shell_black_plastic", (0.040, 0.042, 0.048), 0.10, 0.52),
     "monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
     "monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
+    "subwoofer": ("rsl_10s_mkii_black", (0.040, 0.040, 0.044), 0.08, 0.55),
 }
 
 
@@ -167,6 +170,8 @@ def _node_shapes():
             else:
                 monitor_nodes["monitor_accents"].append(body)
     out.update(monitor_nodes)
+    # RSL Speedwoofer 10S MKII on the floor front-left of the motion platform.
+    out["subwoofer"] = subwoofer_parts(VARIANTS["standard"])
     return out
 
 
