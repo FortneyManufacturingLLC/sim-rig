@@ -297,6 +297,30 @@ PLEXI_PANEL = PlexiPanelParams()
 
 
 @dataclass(frozen=True)
+class MonitorArrayParams:
+    """Three LG 27GP83B-B monitors on the triple monitor stand (Fortney mod).
+
+    Between each VESA plate and the aluminium extrusion there is a 2 in
+    (50.8 mm) mount stack which is not drawn - only the resulting space is
+    modelled.  A 10 mm spacer separates each monitor's flat VESA back plane
+    from the driver-facing face of its VESA plate so the cables can come out.
+    The side monitors yaw out from the centre monitor and are positioned so
+    their front inner corners just meet the centre monitor's front corners.
+    """
+
+    monitor_width_mm: float = 614.2
+    monitor_height_mm: float = 364.8
+    monitor_depth_mm: float = 51.7
+    mount_gap_mm: float = 50.8  # 2 in between VESA plate and extrusion (not drawn)
+    spacer_mm: float = 10.0  # spacer between VESA plate face and monitor back
+    side_yaw_deg: float = 45.0  # side monitor angle from the centre monitor
+    side_contact_gap_mm: float = 0.0  # extra gap between touching front edges
+
+
+MONITORS = MonitorArrayParams()
+
+
+@dataclass(frozen=True)
 class RigParams:
     """Dimensions and placement of the complete sim rig."""
 
@@ -333,6 +357,7 @@ class RigParams:
     front_uprights: UprightPairParams = UprightPairParams(y_min_mm=1450.0)
     second_deck: SecondPedalDeckParams = SecondPedalDeckParams()
     monitor_stand: MonitorStandParams = MonitorStandParams()
+    monitors: MonitorArrayParams = MonitorArrayParams()
     plexi_panel: PlexiPanelParams = PlexiPanelParams()
     # rear corner 4080 uprights, top at the upper 40120 top (Z = 360) for now
     rear_uprights: UprightPairParams = UprightPairParams(length_mm=360.0, y_min_mm=0.0)

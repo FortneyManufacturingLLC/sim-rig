@@ -9,11 +9,11 @@
     ],
     "kicker": "FORTNEY SIM RIG / REBUILD CONCEPT",
     "heading_html": "Fortney <span>Sim Rig</span>",
-    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360) completing the six supports for the upper beams. <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: donor triple monitor stand refreshed from tk-racing-pro v0.4.5 &mdash; uprights 80 mm behind the wheel uprights (Y 960..1040) and the accurate plan-traced head mounted behind them: 4080 x 1250 middle beam, tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners 20 degrees outboard of straight back, pivot bolts, and outer 220 mm VESA plates (1829 mm across the swung arms). <strong>Cyan</strong>: 3 mm plexiglass cable-run enclosure: 24 beam-gap panels tiled from the rear uprights to the wheel uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090), plus four vertical sheets between wheel and monitor uprights (Y 840..1000), outer floor to Z = 760 and inner from Z = 360 to Z = 760. The 40 mm cavities between outer and inner sheets form enclosed cable runs all around the sides. Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> motion platform: the dark anodised extrusion platform and 3-DOF hardware (bottom assembly) and the four dark-red vertical actuators are separate toggleable nodes, using the vendored best-effort reference model from the standalone <code>rs-ultimate</code> repository.",
+    "lead_html": "Working rebuild of the Fortney Sim Rig, built on a forked <strong>TK Racing Pro</strong> baseline. The ten-body chassis stays untouched: 40120 base frame, 4040 deck crossbars, side/top plates and the floor pedal deck. The existing Pro Rig wheel uprights and wheel mount stay in place while the shifter side arm has been removed. <strong>Orange</strong>: two donor 40120 side beams above the base rails (top Z = 360) joined by one front crossmember, two donor 4080 x 760 front uprights in front of the chassis (Y 1450..1530), and two 4080 x 360 rear-corner uprights (Y 0..80, top Z = 360) completing the six supports for the upper beams. <strong>Gold</strong>: donor second pedal deck above the top beams, flipped 180 degrees and tilted 15 degrees with the seat-facing edge raised; its lowest side-plate bolt slot aligns with the top side-face T-slot of the upper beams at Z = 340. <strong>Blue</strong>: donor triple monitor stand refreshed from tk-racing-pro v0.4.5 &mdash; uprights 80 mm behind the wheel uprights (Y 960..1040) and the accurate plan-traced head mounted behind them: 4080 x 1250 middle beam, tapered clamp plates, 8 corner brackets/bolts, centre VESA plate, 580 mm arms pivoting at the plate corners 20 degrees outboard of straight back, pivot bolts, and outer 220 mm VESA plates (1829 mm across the swung arms). <strong>Cyan</strong>: 3 mm plexiglass cable-run enclosure: 24 beam-gap panels tiled from the rear uprights to the wheel uprights outside (Y 80..800) and on to the floor pedal deck inside (Y 80..1090), plus four vertical sheets between wheel and monitor uprights (Y 840..1000), outer floor to Z = 760 and inner from Z = 360 to Z = 760. The 40 mm cavities between outer and inner sheets form enclosed cable runs all around the sides. Underneath sits an <strong>eRacing-Lab RS ULTIMATE Gen 2</strong> motion platform: the dark anodised extrusion platform and 3-DOF hardware (bottom assembly) and the four dark-red vertical actuators are separate toggleable nodes, using the vendored best-effort reference model from the standalone <code>rs-ultimate</code> repository. Three <strong>LG 27GP83B-B</strong> monitors are mounted on the VESA plates: each plate is held 2 in (50.8 mm) off the aluminium extrusion (mount stack shown as empty space), a 10 mm spacer puts the monitor back 10 mm off the plate face for cable access, and the side arms and plates are repositioned so the side monitors sit at 45 degrees with their inner front edges just touching the centre monitor.",
     "specs": [
       {
         "label": "Envelope",
-        "value": "1829.3 x 1530 x 1210 mm"
+        "value": "1741.5 x 1530 x 1242.4 mm"
       },
       {
         "label": "Bodies",
@@ -30,6 +30,10 @@
       {
         "label": "RS platform",
         "value": "RS ULTIMATE Gen 2 under rig"
+      },
+      {
+        "label": "Monitors",
+        "value": "3 x LG 27GP83B-B, 45 deg sides"
       }
     ],
     "hints": [
@@ -39,7 +43,7 @@
       "Slide Explode for a lifted view"
     ],
     "mark_html": "FortneyMFG <span class=\"sep\">/</span> Sim Rig",
-    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the monitor head and VESA plates are refreshed from <code>tk-racing-pro</code> v0.4.5 (plan-traced stand); other reference blockouts and the plexiglass bolt pattern are approximate design geometry. Orange: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1450..1530, Z 0..760), and two 4080 x 360 rear uprights (X -40..0 and 580..620, Y 0..80, Z 0..360). Gold: donor second pedal deck, flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; lowest side-plate bolt-slot arc centre aligned to the upper beam top side-face T-slot at Z = 340; spans Y ~1057..1444, Z 327.5..509.8. Blue: donor triple monitor stand &mdash; uprights X -40..0 and 580..620, Y 960..1040, Z 0..1210; v0.4.5 head behind them: 4080 x 1250 beam (X -335..915, Y 1040..1080, Z 1020..1100), centre 220 mm VESA plate on the driver face (Y 1036..1040), tapered clamp plates on the top-left (Z 1100..1106) and bottom-right (Z 1008..1014) with 8 corner brackets + 8 clamp bolts, two 580 mm arms pivoting at X = 290 +/- 730, Y 910 with O12 pivot bolts, outer 220 mm VESA plates parallel to the arms, 1829 mm across the swung arms. Cyan: 3 mm clear plexiglass, 28 sheets &mdash; beam-gap panels 200 mm tall (Z 80..280) in 160/80/50 mm lengths: outer tiled Y 80..800 (4 x 160 + 1 x 80 per side), inner tiled Y 80..1090 (6 x 160 + 1 x 50 per side), X -3..0, 40..43, 537..540, 580..583; vertical sheets Y 840..1000 between wheel and monitor uprights at X -43..-40, 0..3, 577..580, 620..623, outer Z 0..760 (5 x 2 holes), inner Z 360..760 (3 x 2 holes). The 40 mm spaces between outer/inner sheets form enclosed cable runs and electronics-mounting surfaces. The shifter side arm is removed. Floor pedal-deck position adjustment is still upcoming.",
+    "note_html": "<strong>Working concept</strong> &mdash; not for fabrication. Baseline chassis is synced from <code>tk-racing-pro</code> v0.4.0; the monitor head and VESA plates are refreshed from <code>tk-racing-pro</code> v0.4.5 (plan-traced stand); other reference blockouts and the plexiglass bolt pattern are approximate design geometry. Orange: upper 40120 side beams (X 0..40 and 540..580, Y 0..1450, Z 240..360), one 40120 x 500 front crossmember (Y 1410..1450), two 4080 x 760 front uprights (X -40..0 and 580..620, Y 1450..1530, Z 0..760), and two 4080 x 360 rear uprights (X -40..0 and 580..620, Y 0..80, Z 0..360). Gold: donor second pedal deck, flipped 180 degrees about Z, tilted 15 degrees with the seat-facing edge raised; lowest side-plate bolt-slot arc centre aligned to the upper beam top side-face T-slot at Z = 340; spans Y ~1057..1444, Z 327.5..509.8. Blue: donor triple monitor stand &mdash; uprights X -40..0 and 580..620, Y 960..1040, Z 0..1210; v0.4.5 head behind them: 4080 x 1250 beam (X -335..915, Y 1040..1080, Z 1020..1100), centre 220 mm VESA plate on the driver face (Y 1036..1040), tapered clamp plates on the top-left (Z 1100..1106) and bottom-right (Z 1008..1014) with 8 corner brackets + 8 clamp bolts, two 580 mm arms pivoting at X = 290 +/- 730, Y 910 with O12 pivot bolts, outer 220 mm VESA plates parallel to the arms, 1829 mm across the swung arms. Cyan: 3 mm clear plexiglass, 28 sheets &mdash; beam-gap panels 200 mm tall (Z 80..280) in 160/80/50 mm lengths: outer tiled Y 80..800 (4 x 160 + 1 x 80 per side), inner tiled Y 80..1090 (6 x 160 + 1 x 50 per side), X -3..0, 40..43, 537..540, 580..583; vertical sheets Y 840..1000 between wheel and monitor uprights at X -43..-40, 0..3, 577..580, 620..623, outer Z 0..760 (5 x 2 holes), inner Z 360..760 (3 x 2 holes). The 40 mm spaces between outer/inner sheets form enclosed cable runs and electronics-mounting surfaces. The shifter side arm is removed. Floor pedal-deck position adjustment is still upcoming. Monitors: three LG 27GP83B-B panel heads (614.2 x 364.8 x 51.7 mm, VESA 100x100) are vendored from <code>lg-27gp83b</code> @ e5a15c3 and placed as viewer-only geometry (shells, screens, red accents; not part of the 91-solid CAD assembly, BOM or STEP exports). VESA plates sit 50.8 mm (2 in) in front of the aluminium extrusion (undrawn mount stack), monitors sit 10 mm off the plate face on spacers, and the side arms/clamp plates/VESA plates are repositioned to 45 degrees so the side monitors' front inner corners just touch the centre monitor's front corners.",
     "count_noun": "parts visible",
     "stage_badge": "Fortney Sim Rig / rebuild concept"
   },
@@ -140,6 +144,27 @@
       "type": "checkbox",
       "label": "RS ULTIMATE bottom assembly",
       "section": "eRacing-Lab RS ULTIMATE Gen 2 (under the rig)",
+      "default": true
+    },
+    {
+      "id": "show_monitor_shells",
+      "type": "checkbox",
+      "label": "Monitor shells x 3 - front slab, rear disc, VESA",
+      "section": "Monitors - LG 27GP83B-B x 3",
+      "default": true
+    },
+    {
+      "id": "show_monitor_screens",
+      "type": "checkbox",
+      "label": "Monitor screens x 3 - active glass",
+      "section": "Monitors - LG 27GP83B-B x 3",
+      "default": true
+    },
+    {
+      "id": "show_monitor_accents",
+      "type": "checkbox",
+      "label": "Monitor red accents x 3 - rings + emblems",
+      "section": "Monitors - LG 27GP83B-B x 3",
       "default": true
     }
   ],
@@ -269,6 +294,33 @@
         "show_rs_vertical_actuators": true
       },
       "explode": 0.9
+    },
+    {
+      "id": "monitor_shells",
+      "glb": "models/sim-rig.glb",
+      "node": "monitor_shells",
+      "when": {
+        "show_monitor_shells": true
+      },
+      "explode": 1.4
+    },
+    {
+      "id": "monitor_screens",
+      "glb": "models/sim-rig.glb",
+      "node": "monitor_screens",
+      "when": {
+        "show_monitor_screens": true
+      },
+      "explode": 1.4
+    },
+    {
+      "id": "monitor_accents",
+      "glb": "models/sim-rig.glb",
+      "node": "monitor_accents",
+      "when": {
+        "show_monitor_accents": true
+      },
+      "explode": 1.4
     }
   ],
   "presets": [
@@ -291,7 +343,10 @@
         "show_plexi_panels": true,
         "show_upright_rear": true,
         "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true
+        "show_rs_bottom_assembly": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true
       }
     },
     {
@@ -313,12 +368,15 @@
         "show_plexi_panels": true,
         "show_upright_rear": false,
         "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false
+        "show_rs_bottom_assembly": false,
+        "show_monitor_shells": false,
+        "show_monitor_screens": false,
+        "show_monitor_accents": false
       }
     },
     {
       "id": "monitor-only",
-      "label": "Monitor stand only",
+      "label": "Monitor stand + monitors",
       "description": "Only the blue donor triple monitor stand: uprights behind the wheel-upright plane, stock head unit mounted behind them.",
       "view": "iso",
       "controls": {
@@ -335,7 +393,10 @@
         "show_plexi_panels": false,
         "show_upright_rear": false,
         "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false
+        "show_rs_bottom_assembly": false,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true
       }
     },
     {
@@ -357,7 +418,10 @@
         "show_plexi_panels": false,
         "show_upright_rear": false,
         "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false
+        "show_rs_bottom_assembly": false,
+        "show_monitor_shells": false,
+        "show_monitor_screens": false,
+        "show_monitor_accents": false
       }
     },
     {
@@ -379,7 +443,10 @@
         "show_plexi_panels": false,
         "show_upright_rear": false,
         "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true
+        "show_rs_bottom_assembly": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true
       }
     },
     {
@@ -401,7 +468,10 @@
         "show_plexi_panels": false,
         "show_upright_rear": false,
         "show_rs_vertical_actuators": false,
-        "show_rs_bottom_assembly": false
+        "show_rs_bottom_assembly": false,
+        "show_monitor_shells": false,
+        "show_monitor_screens": false,
+        "show_monitor_accents": false
       }
     },
     {
@@ -423,7 +493,35 @@
         "show_plexi_panels": true,
         "show_upright_rear": true,
         "show_rs_vertical_actuators": true,
-        "show_rs_bottom_assembly": true
+        "show_rs_bottom_assembly": true,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true
+      }
+    },
+    {
+      "id": "monitors",
+      "label": "Monitors on stand (45 deg)",
+      "description": "Triple LG 27GP83B-B monitors on the stand at 45 degrees, inner edges touching; VESA plates spaced 2 in off the extrusions and monitors 10 mm off the plates.",
+      "view": "iso",
+      "controls": {
+        "show_base_frame": false,
+        "show_deck_crossbars": false,
+        "show_deck_plates": false,
+        "show_uprights_existing": false,
+        "show_wheel_mount": false,
+        "show_upper_beams": false,
+        "show_upper_front_crossmember": false,
+        "show_front_uprights": false,
+        "show_second_deck": false,
+        "show_monitor_setup": true,
+        "show_plexi_panels": false,
+        "show_upright_rear": false,
+        "show_rs_vertical_actuators": false,
+        "show_rs_bottom_assembly": false,
+        "show_monitor_shells": true,
+        "show_monitor_screens": true,
+        "show_monitor_accents": true
       }
     }
   ],

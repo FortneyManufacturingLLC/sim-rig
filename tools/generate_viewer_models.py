@@ -13,12 +13,13 @@ One GLB is written with world-placed nodes for the baseline chassis and the
 superstructure/rebuild parts: ``base_frame``, ``deck_crossbars``, ``deck_plates``,
 ``uprights_existing``, ``wheel_mount``, ``upper_beams``,
 ``upper_front_crossmember``, ``front_uprights``, ``second_deck``,
-``monitor_setup``, ``plexi_panels``, ``upright_rear`` and the eRacing-Lab
+``monitor_setup``, ``plexi_panels``, ``upright_rear``, the eRacing-Lab
 RS ULTIMATE Gen 2 motion kit underneath (``rs_bottom_assembly`` and
-``rs_vertical_actuators``).  The Fortney additions are coloured orange/gold, the
-donor monitor stand blue, the plexiglass panels cyan, the rear uprights orange
-and the RS kit dark anodised / dark red so they stand out from the carried-over
-parts.
+``rs_vertical_actuators``) and three LG 27GP83B-B monitors on the stand arms
+(``monitor_shells``, ``monitor_screens``, ``monitor_accents``).  The Fortney
+additions are coloured orange/gold, the donor monitor stand blue, the
+plexiglass panels cyan, the rear uprights orange, the RS kit dark anodised /
+dark red and the monitors black plastic / glass / red accents.
 """
 from __future__ import annotations
 
@@ -44,13 +45,15 @@ from pygltflib import (
     Scene,
 )
 
-from sim_rig.model import build_instances
+from sim_rig.model import _placed, build_instances, monitor_array_layout
 from sim_rig.params import VARIANTS
 from rs_ultimate.attach import (
     RIG_BOTTOM_ASSEMBLY_NODE,
     RIG_VERTICAL_ACTUATORS_NODE,
     rs_nodes_in_tk_frame,
 )
+from lg_27gp83b import SPEC as MONITOR_SPEC
+from lg_27gp83b.body import build_head_instances as build_monitor_instances
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "models"
@@ -70,6 +73,9 @@ NODE_ORDER = (
     "upright_rear",
     "rs_bottom_assembly",
     "rs_vertical_actuators",
+    "monitor_shells",
+    "monitor_screens",
+    "monitor_accents",
 )
 
 #: Instance names grouped into viewer nodes.
@@ -120,6 +126,9 @@ MATERIALS: dict[str, tuple[str, tuple[float, float, float], float, float]] = {
     "upright_rear": ("donor_orange_anodized", (0.72, 0.34, 0.08), 0.60, 0.38),
     "rs_bottom_assembly": ("rs_ultimate_black", (0.050, 0.052, 0.058), 0.70, 0.42),
     "rs_vertical_actuators": ("rs_ultimate_red", (0.30, 0.045, 0.040), 0.62, 0.40),
+    "monitor_shells": ("lg27gp83b_shell_black_plastic", (0.040, 0.042, 0.048), 0.10, 0.52),
+    "monitor_screens": ("lg27gp83b_screen_glass", (0.018, 0.050, 0.085), 0.00, 0.18),
+    "monitor_accents": ("lg27gp83b_accent_red", (0.520, 0.030, 0.030), 0.00, 0.35),
 }
 
 
@@ -144,6 +153,20 @@ def _node_shapes():
     rs_nodes = rs_nodes_in_tk_frame()
     out["rs_bottom_assembly"] = list(rs_nodes[RIG_BOTTOM_ASSEMBLY_NODE])
     out["rs_vertical_actuators"] = list(rs_nodes[RIG_VERTICAL_ACTUATORS_NODE])
+    # Three LG 27GP83B-B monitors mounted on the VESA plates via the solved
+    # 45-degree touch layout (2 in undrawn mount gap + 10 mm cable spacer).
+    layout = monitor_array_layout(VARIANTS["standard"])
+    monitor_nodes: dict[str, list] = {"monitor_shells": [], "monitor_screens": [], "monitor_accents": []}
+    for place in layout.placements.values():
+        for inst in build_monitor_instances(MONITOR_SPEC):
+            body = _placed(inst.body, place.monitor_origin, *place.monitor_frame)
+            if inst.group == "shell":
+                monitor_nodes["monitor_shells"].append(body)
+            elif inst.group == "screen":
+                monitor_nodes["monitor_screens"].append(body)
+            else:
+                monitor_nodes["monitor_accents"].append(body)
+    out.update(monitor_nodes)
     return out
 
 

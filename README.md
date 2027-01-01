@@ -48,8 +48,16 @@ Underneath are two dark-anodised / dark-red eRacing-Lab **RS ULTIMATE Gen 2** no
 assembly, BOM or STEP exports), vendored from the sibling `../rs-ultimate` repo at
 `be5ce5f` into `src/rs_ultimate/` and placed in the rig frame by
 `rs_ultimate.attach.rs_nodes_in_tk_frame()` (offset `(290, 725, -220)`).
-Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand only**, **Second
-pedal deck only**, **Existing Pro Rig**, **Base only**, **Rebuild on RS ULTIMATE Gen 2**.
+Three **LG 27GP83B-B** monitors are mounted on the VESA plates as viewer-only geometry
+(`monitor_shells`, `monitor_screens`, `monitor_accents`): each plate sits **2 in (50.8 mm)**
+in front of the aluminium extrusion (the undrawn mount stack is just empty space), each
+monitor back sits **10 mm** off the plate face on spacers for cable access, and the side
+arms / clamp plates / VESA plates are repositioned to **45°** so the side monitors' front
+inner corners just touch the centre monitor. The monitor model is vendored from the
+sibling `../lg-27gp83b` repo at `e5a15c3` into `src/lg_27gp83b/`.
+Presets: **Rebuild concept**, **Cable-run plexi only**, **Monitor stand + monitors**,
+**Monitors on stand (45 deg)**, **Second pedal deck only**, **Existing Pro Rig**,
+**Base only**, **Rebuild on RS ULTIMATE Gen 2**.
 
 Regenerate the viewer after geometry changes:
 
@@ -60,15 +68,16 @@ python ../hardware-viewer/tools/build_viewer.py viewer.json
 
 ## Modifications (status)
 
-The rig is now **91 solids / 24 unique parts**, envelope **1829.35 x 1530 x 1210 mm**
-(X -624.67..1204.67, Y 0..1530, Z 0..1210), total volume **36,076,228.04 mm³**.
-The width is the monitor head's swung side arms (1829 mm across) and the 1210 height is the
-donor monitor stand uprights. The monitor head was refreshed from `tk-racing-pro` v0.4.5
-(plan-traced clamp plates, 1250 mm middle beam, pivots at the plate corners); no newer
-monitor-mount changes exist upstream (verified against `tk-racing-pro` HEAD `c5e6fcd`).
-The eRacing-Lab RS ULTIMATE Gen 2 platform from `tk-racing-pro` is propagated here as
-viewer-only nodes (`rs_bottom_assembly` + `rs_vertical_actuators`) via vendored
-`src/rs_ultimate/` @ `be5ce5f`.
+The rig is now **91 solids / 24 unique parts**, envelope **1741.46 x 1530 x 1210 mm**
+(X -580.73..1160.73, Y 0..1530, Z 0..1210), total volume **36,076,228.04 mm³**
+(viewer with the three monitors reaches Z 1242.4 mm).
+The width is set by the side arm outboard ends after the arm/pivot repositioning for the
+45° monitor array. The monitor head was refreshed from `tk-racing-pro` v0.4.5 (plan-traced
+clamp plates, 1250 mm middle beam); no newer monitor-mount changes exist upstream (verified
+against `tk-racing-pro` HEAD `c5e6fcd`). The eRacing-Lab RS ULTIMATE Gen 2 platform from
+`tk-racing-pro` is propagated here as viewer-only nodes (`rs_bottom_assembly` +
+`rs_vertical_actuators`) via vendored `src/rs_ultimate/` @ `be5ce5f`. Three LG 27GP83B-B
+monitors are mounted on the stand in the viewer via vendored `src/lg_27gp83b/` @ `e5a15c3`.
 
 | ID | Area | Change | Status |
 |---|---|---|---|
@@ -279,6 +288,7 @@ Assembly frame: +X across the rig, +Y from the seat end toward the pedal deck (Y
 | `src/sim_rig/superstructure.py` | Wheel mount plate + brackets carried from the reference Pro Rig |
 | `src/sim_rig/model.py` | Placement of all 91 bodies + BOM |
 | `src/rs_ultimate/` | Vendored first-party RS ULTIMATE Gen 2 reference CAD package (`../rs-ultimate` @ `be5ce5f`) used by the viewer generator |
+| `src/lg_27gp83b/` | Vendored first-party LG UltraGear 27GP83B-B panel-head reference CAD package (`../lg-27gp83b` @ `e5a15c3`) used by the viewer generator for the three monitors |
 | `src/sim_rig/export.py` | Regenerates `exports/` (STEP, metrics, BOM) |
 | `tools/generate_viewer_models.py` | Builds `models/sim-rig.glb` from build123d for the viewer |
 | `viewer.json` | Shared hardware-viewer manifest (controls, layers, presets, explode) |

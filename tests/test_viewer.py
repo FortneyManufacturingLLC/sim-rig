@@ -25,6 +25,9 @@ EXPECTED_NODES = {
     "upright_rear",
     "rs_bottom_assembly",
     "rs_vertical_actuators",
+    "monitor_shells",
+    "monitor_screens",
+    "monitor_accents",
 }
 
 

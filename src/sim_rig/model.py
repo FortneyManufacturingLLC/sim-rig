@@ -53,6 +53,7 @@ from .params import (
     PROFILES,
     VARIANTS,
     CrossmemberParams,
+    MonitorArrayParams,
     MonitorStandParams,
     PlexiPanelParams,
     RigParams,
@@ -376,18 +377,139 @@ def _second_deck_instances(params: RigParams) -> list[RigInstance]:
     ]
 
 
-def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
-    """Mount donor monitor uprights and the v0.4.5 plan-traced triple head.
+@dataclass(frozen=True)
+class MonitorPlacement:
+    """Placement of one LG 27GP83B-B monitor and its VESA plate in the rig frame."""
 
-    Uprights stand 80 mm behind the wheel uprights in the same X lanes and
-    orientation.  The stock head geometry is refreshed from tk-racing-pro
-    v0.4.5: 4080 x 1250 middle beam behind the uprights, tapered clamp plates
-    on the beam's top-left and bottom-right with 8 corner brackets + bolts,
-    centre VESA plate on the driver face, two 580 mm side arms pivoting at the
-    clamp plate corners (20 deg outboard of straight back) with pivot bolts,
-    and outer 220 mm VESA plates parallel to the arms.
+    name: str
+    normal: tuple[float, float]  # unit XY normal pointing toward the driver
+    plate_center: tuple[float, float, float]
+    plate_frame: tuple[tuple[float, float, float], ...]
+    monitor_origin: tuple[float, float, float]
+    monitor_frame: tuple[tuple[float, float, float], ...]
+
+
+@dataclass(frozen=True)
+class MonitorArrayLayout:
+    """Solved layout for the three-monitor array on the v0.4.5 stand head."""
+
+    beam_front_y_mm: float
+    z_mid_mm: float
+    side_yaw_deg: float
+    mount_gap_mm: float
+    spacer_mm: float
+    side_arm_t_mm: float  # pivot to side VESA plate centre along the arm
+    side_pivots: dict[str, tuple[float, float]]
+    center_plate_center: tuple[float, float, float]
+    placements: dict[str, MonitorPlacement]
+
+
+def monitor_array_layout(params: RigParams) -> MonitorArrayLayout:
+    """Solve VESA plate / arm / monitor positions for the three-monitor array.
+
+    Centre monitor sits on the beam's driver face, shifted forward by the 2 in
+    (50.8 mm) undrawn mount gap.  Each side monitor is yawed by
+    ``monitors.side_yaw_deg`` and positioned so its front inner corner just
+    meets the centre monitor's front corner (a tiny optional gap allowed).
+    The side VESA plates sit 2 in + plate half-thickness in front of their arm
+    centreline; the side arms pivot at the shifted clamp-plate corners and slide
+    along the arm (``side_arm_t_mm``) so the plates land on the monitors' VESA
+    centres.  Monitors sit ``spacer_mm`` in front of each plate.
     """
     mon: MonitorStandParams = params.monitor_stand
+    arr: MonitorArrayParams = params.monitors
+    upright_depth = PROFILES[mon.upright_profile].width_mm
+    beam_front_y = mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
+    z_bottom = mon.crossbar_z_bottom_mm
+    z_mid = z_bottom + mon.crossbar_height_mm / 2.0
+    plate_half = mon.plate_thickness_mm / 2.0
+    plate_standoff = 22.0  # stock plate centre offset from arm centreline
+    w = arr.monitor_width_mm
+    d = arr.monitor_depth_mm
+    theta = math.radians(arr.side_yaw_deg)
+    s, c = math.sin(theta), math.cos(theta)
+    back_off = plate_half + arr.spacer_mm
+    m_norm = plate_standoff + arr.mount_gap_mm
+    cx = mon.center_x_mm
+
+    # Centre VESA plate / monitor (normal points straight at the driver, -Y)
+    n_c = (0.0, -1.0)
+    center_plate = (cx, beam_front_y - plate_half - arr.mount_gap_mm, z_mid)
+    center_back = (center_plate[0] + n_c[0] * back_off, center_plate[1] + n_c[1] * back_off, z_mid)
+    center_origin = (
+        center_back[0] + n_c[0] * d,
+        center_back[1] + n_c[1] * d,
+        z_mid,
+    )
+    # Monitor local frame from its driver-facing normal n: local X = (ny, -nx, 0)
+    # (horizontal across the panel), local Y = +Z (up), local Z = (-nx, -ny, 0)
+    # (from screen front toward the back / mount plate).
+    def _monitor_frame(nx: float, ny: float):
+        return ((ny, -nx, 0.0), (0.0, 0.0, 1.0), (-nx, -ny, 0.0))
+
+    center_place = MonitorPlacement(
+        name="centre",
+        normal=n_c,
+        plate_center=center_plate,
+        plate_frame=((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0)),
+        monitor_origin=center_origin,
+        monitor_frame=_monitor_frame(*n_c),
+    )
+
+    # Side monitors: left (side=-1) then mirror for right (+1)
+    pivot_y = beam_front_y - mon.pivot_back_mm
+    target_x = cx - w / 2.0 - arr.side_contact_gap_mm
+    target_y = center_back[1] + n_c[1] * d  # centre monitor front plane Y
+    m_total = m_norm + back_off
+    t_arm = (pivot_y - target_y - s * m_total + (w / 2.0) * c - d * s) / c
+    pivot_x_left = target_x + s * t_arm - c * m_total - (w / 2.0) * s - d * c
+    pivot_x_right = 2.0 * cx - pivot_x_left
+
+    n_left = (c, -s)
+    d_left = (-s, -c)
+    p_left = (
+        pivot_x_left + d_left[0] * t_arm + n_left[0] * m_norm,
+        pivot_y + d_left[1] * t_arm + n_left[1] * m_norm,
+        z_mid,
+    )
+    p_right = (2.0 * cx - p_left[0], p_left[1], p_left[2])
+    n_right = (-c, -s)
+
+    def _side_placement(name, nxy, p):
+        nx, ny = nxy
+        back = (p[0] + nx * back_off, p[1] + ny * back_off, z_mid)
+        origin = (back[0] + nx * d, back[1] + ny * d, z_mid)
+        return MonitorPlacement(
+            name=name,
+            normal=nxy,
+            plate_center=p,
+            plate_frame=((0.0, 0.0, 1.0), (ny, -nx, 0.0), (nx, ny, 0.0)),
+            monitor_origin=origin,
+            monitor_frame=_monitor_frame(nx, ny),
+        )
+
+    placements = {
+        "centre": center_place,
+        "left": _side_placement("left", n_left, p_left),
+        "right": _side_placement("right", n_right, p_right),
+    }
+    return MonitorArrayLayout(
+        beam_front_y_mm=beam_front_y,
+        z_mid_mm=z_mid,
+        side_yaw_deg=arr.side_yaw_deg,
+        mount_gap_mm=arr.mount_gap_mm,
+        spacer_mm=arr.spacer_mm,
+        side_arm_t_mm=t_arm,
+        side_pivots={"left": (pivot_x_left, pivot_y), "right": (pivot_x_right, pivot_y)},
+        center_plate_center=center_plate,
+        placements=placements,
+    )
+
+
+def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
+    """Mount donor monitor uprights, the v0.4.5 head and the monitor array layout."""
+    mon: MonitorStandParams = params.monitor_stand
+    layout = monitor_array_layout(params)
     instances: list[RigInstance] = []
 
     # 1) two donor monitor uprights: same orientation as the wheel uprights
@@ -404,11 +526,9 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
     )
 
     # 2) middle beam behind the uprights; its driver-facing face is at beam_front_y
-    upright_depth = PROFILES[mon.upright_profile].width_mm
-    beam_front_y = mon.upright_y_min_mm + upright_depth + mon.behind_gap_mm
+    beam_front_y = layout.beam_front_y_mm
     z_bottom = mon.crossbar_z_bottom_mm
     z_top = z_bottom + mon.crossbar_height_mm
-    z_mid = z_bottom + mon.crossbar_height_mm / 2.0
     identity = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
     # local x(80) -> +Z, local y(40) -> +Y, local z(length) -> -X
     cross_frame = ((0.0, 0.0, 1.0), (0.0, 1.0, 0.0), (-1.0, 0.0, 0.0))
@@ -424,41 +544,39 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
         )
     )
 
-    # 3) centre VESA plate on the beam's driver-facing (lower Y) face
+    # 3) centre VESA plate: 2 in undrawn mount gap in front of the beam face
+    centre_place = layout.placements["centre"]
     instances.append(
         RigInstance(
             "monitor-vesa-centre",
             "plate-vesa-220",
-            _placed(
-                build_vesa_plate(mon),
-                (mon.center_x_mm, beam_front_y - mon.plate_thickness_mm / 2.0, z_mid),
-                (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0),
-            ),
+            _placed(build_vesa_plate(mon), centre_place.plate_center, *centre_place.plate_frame),
         )
     )
 
-    ang = math.radians(mon.side_arm_angle_deg)
-    s, c = math.sin(ang), math.cos(ang)
     bracket_index = 0
     for side, plate_z, side_name in (
         (-1.0, z_top + 6.0, "left"),
         (1.0, z_bottom - 6.0, "right"),
     ):
         top_plate = side < 0
-        # 4) tapered clamp plate traced from the Elite Rig plan drawing
+        pivot_x, pivot_y = layout.side_pivots[side_name]
+        place = layout.placements[side_name]
+        # 4) tapered clamp plate shifted inward with the solved arm pivot
+        #    (local clamp pivot corner is at side * 730 from plate origin X).
         instances.append(
             RigInstance(
                 f"monitor-clamp-plate-{side_name}",
                 f"plate-monitor-clamp-{side_name}",
                 _placed(
                     build_monitor_clamp_plate(mon, side),
-                    (mon.center_x_mm, beam_front_y, plate_z - mon.clamp_plate_thickness_mm),
+                    (pivot_x - side * 730.0, beam_front_y, plate_z - mon.clamp_plate_thickness_mm),
                     *identity,
                 ),
             )
         )
         # 5) four corner brackets clamping each plate to the beam rear face
-        for bx in (mon.center_x_mm + side * 676.0, mon.center_x_mm + side * 576.0):
+        for bx in (pivot_x - side * 54.0, pivot_x - side * 154.0):
             if top_plate:
                 wedge_z, outer_z = z_top, z_top + mon.clamp_plate_thickness_mm
                 zs = -1.0
@@ -501,10 +619,10 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
                     )
                 )
 
-        # 6) side arm pivoting at the clamp plate's rear corner
+        # 6) side arm pivoting at the shifted clamp plate corner, swung at side_yaw_deg
+        ang = math.radians(layout.side_yaw_deg)
+        s, c = math.sin(ang), math.cos(ang)
         dx, dy = side * s, -c
-        pivot_x = mon.center_x_mm + side * mon.pivot_offset_x_mm
-        pivot_y = beam_front_y - mon.pivot_back_mm
         in_x = pivot_x - dx * mon.pivot_from_arm_end_mm
         in_y = pivot_y - dy * mon.pivot_from_arm_end_mm
         ey = (dy, -dx, 0.0)
@@ -530,18 +648,12 @@ def _monitor_stand_instances(params: RigParams) -> list[RigInstance]:
                 ),
             )
         )
-        # 7) outer VESA plate parallel to the arm on the driver-facing side
-        nx, ny = -side * c, -s
-        t_arm = mon.plate_center_from_arm_end_mm
+        # 7) outer VESA plate at the solved side placement (2 in ahead of arm)
         instances.append(
             RigInstance(
                 f"monitor-vesa-{side_name}",
                 "plate-vesa-220",
-                _placed(
-                    build_vesa_plate(mon),
-                    (in_x + dx * t_arm + nx * 22.0, in_y + dy * t_arm + ny * 22.0, z_mid),
-                    (0.0, 0.0, 1.0), (ny, -nx, 0.0), (nx, ny, 0.0),
-                ),
+                _placed(build_vesa_plate(mon), place.plate_center, *place.plate_frame),
             )
         )
 

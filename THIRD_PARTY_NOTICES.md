@@ -20,4 +20,11 @@ First-party vendored code (not third-party):
   code added beyond the shared dependencies listed above). It is used only by
   `tools/generate_viewer_models.py` to show the RS ULTIMATE mounted under the rig.
 
+- `src/lg_27gp83b/` is a synced copy of the first-party Fortney **LG UltraGear
+  27GP83B-B** open reference CAD package (panel head in VESA configuration) from the
+  sibling `lg-27gp83b` repository, vendored at commit `e5a15c3` (geometry
+  CERN-OHL-S-2.0, Python scripts/tests GPL-3.0-only; unofficial, not affiliated with LG).
+  It is used only by `tools/generate_viewer_models.py` to show the three monitors mounted
+  on the sim rig's monitor stand.
+
 Add a row here with source and license before adding any third-party CAD, images or code.

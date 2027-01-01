@@ -7,10 +7,12 @@ from .model import (
     build_assembly,
     build_instances,
     build_parts,
+    monitor_array_layout,
 )
 from .params import (
     PROFILES,
     VARIANTS,
+    MonitorArrayParams,
     MonitorStandParams,
     PlexiPanelParams,
     RigParams,
@@ -42,6 +44,7 @@ __all__ = [
     "DEFAULT_VARIANT",
     "PROFILES",
     "VARIANTS",
+    "MonitorArrayParams",
     "MonitorStandParams",
     "PlexiPanelParams",
     "RigInstance",
@@ -54,6 +57,7 @@ __all__ = [
     "build_assembly",
     "build_instances",
     "build_parts",
+    "monitor_array_layout",
     "build_monitor_bracket_h",
     "build_monitor_bracket_v",
     "build_monitor_clamp_bolt",

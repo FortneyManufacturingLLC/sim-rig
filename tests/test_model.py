@@ -62,14 +62,14 @@ def test_assembly_envelope_and_volume() -> None:
     solids = assembly.solids()
     assert len(solids) == 91
     bb = assembly.bounding_box()
-    assert bb.min.X == pytest.approx(-624.6736, abs=1e-3)
+    assert bb.min.X == pytest.approx(-580.7291, abs=1e-3)
     assert bb.min.Y == pytest.approx(0.0, abs=1e-3)
     assert bb.min.Z == pytest.approx(0.0, abs=1e-3)
-    assert bb.max.X == pytest.approx(1204.6736, abs=1e-3)
+    assert bb.max.X == pytest.approx(1160.7291, abs=1e-3)
     assert bb.max.Y == pytest.approx(1530.0, abs=1e-3)
     assert bb.max.Z == pytest.approx(1210.0, abs=1e-3)
     assert (bb.size.X, bb.size.Y, bb.size.Z) == pytest.approx(
-        (1829.3472, 1530.0, 1210.0), abs=1e-2
+        (1741.4582, 1530.0, 1210.0), abs=1e-2
     )
 
     total = sum(solid.volume for solid in solids)

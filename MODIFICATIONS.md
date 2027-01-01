@@ -25,7 +25,8 @@ uprights to the wheel uprights outside and on to the floor pedal deck inside, pl
 vertical sheets between the wheel and monitor uprights; rear corner 4080 uprights added
 (Z 0..360); monitor head refreshed from `tk-racing-pro` upstream v0.4.5 (plan-traced
 stand). Floor pedal-deck position adjustment still TBD. Model: 91 solids, 24 unique
-parts, envelope 1829.35 x 1530 x 1210 mm, volume 36,076,228.04 mm3.
+parts, envelope 1741.46 x 1530 x 1210 mm, volume 36,076,228.04 mm3; viewer adds three
+LG 27GP83B-B monitors mounted at 45 degrees on the stand.
 
 ## Change register
 
@@ -47,12 +48,19 @@ Add one row per Fortney change; keep the code, tests, viewer and exports in sync
 | M-006 | 2026-12-31 | rear corner supports | Model two 4080 x 360 rear corner uprights in the same outside X lanes and orientation as the wheel uprights: X -40..0 / 580..620, Y 0..80, Z 0..360 (top flush with the upper 40120 top); completes six supports under the upper 40120 beams | Provide the planned rear supports at upper-beam height for now | `params.py`, `model.py`, tests, viewer, exports | done |
 | M-012 | 2026-12-31 | monitor head sync | Pull `tk-racing-pro` upstream monitor stand updates through v0.4.5 (commit `64a6e5a`) into the rig-mounted head: 4080 x 1250 middle beam (X -335..915, Y 1040..1080, Z 1020..1100), tapered plan-traced clamp plates (`plate-monitor-clamp-left` top Z 1100..1106, `-right` bottom Z 1008..1014), 8 corner brackets (h+v legs) + 8 clamp bolts, centre VESA plate on driver face, side arms pivoting at the clamp plate corners (X = 290 +/- 730, Y 910) 20 deg outboard of straight back with O12 x 96 pivot bolts, outer VESA plates parallel to arms; 1829 mm across swung arms | Upstream monitor mount is substantially more accurate (plan-traced); pull all reference updates on demand | `superstructure.py`, `params.py`, `model.py`, tests, viewer, exports | done |
 | M-013 | 2026-12-31 | RS ULTIMATE viewer integration | Propagate `tk-racing-pro` commit `c5e6fcd` RS ULTIMATE Gen 2 integration: vendor first-party `src/rs_ultimate/` @ `be5ce5f`, add viewer-only nodes `rs_bottom_assembly` (dark, 42 solids, X -260..840, Y 30..1420, Z -220..-6) and `rs_vertical_actuators` (dark red, 4 solids, XY (-86, 215), (666, 215), (-86, 1235), (666, 1235), Z -20..560) at offset (290, 725, -220); add controls/layers/"Rebuild on RS ULTIMATE Gen 2" preset; viewer nodes only (not in 91-solid CAD assembly/BOM/STEP exports) | Bring the sim-rig viewer in line with the updated `tk-racing-pro` viewer and its RS ULTIMATE under-rig model | `src/rs_ultimate/`, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
+| M-014 | 2026-12-31 | three-monitor array | Vendor LG 27GP83B-B panel-head model (`src/lg_27gp83b/` @ `e5a15c3`) and mount three monitors in the viewer. Centre monitor plate 2 in (50.8 mm) ahead of beam driver face (Y 987.2), monitor back 12 mm ahead of plate centre (10 mm spacer to plate face; cables clear). Side monitors yawed 45 deg; side arms pivoted at shifted clamp corners X -223.64 / 803.64, Y 910; clamp plates + brackets moved inward 216.36 mm; side VESA plate centres solved at (-279.30, 751.39) / (859.30, 751.39), Y 751.39, arm slide t=151.51 from pivot (plate 246.51 from arm inboard end). Side monitor front inner corners meet centre monitor front corners at (-17.1, 923.5) / (597.1, 923.5). CAD envelope now X -580.73..1160.73; monitors are viewer-only nodes `monitor_shells`, `monitor_screens`, `monitor_accents` | Mount the user's three LG 27GP83B-B monitors on the stand with 2 in mount stack space, 10 mm cable spacers and 45 deg touching side monitors | `src/lg_27gp83b/`, `params.py`, `model.py`, `tools/generate_viewer_models.py`, `viewer.json`, `tests/test_monitors.py`, `tests/test_superstructure.py`, `tests/test_viewer.py`, `models/sim-rig.glb`, `docs/index.html`, `exports/sim-rig-viewer.html`, `README.md` | done |
 | M-007 | 2026-12-31 | floor pedal deck | Minor floor pedal-deck position change (everything else about the deck stays the same) | Fit adjustment; details TBD | pending design discussion | planned |
 
 ## Planned / candidate changes
 
 - **M-007 floor pedal deck** - minor position change only; deck geometry and base below
   Z = 120 stay unchanged.
+- **Monitor array** - the 2 in (50.8 mm) mount stack between each VESA plate and the
+  aluminium extrusion is modelled as empty space (not drawn), as are the 10 mm cable
+  spacers between each plate face and monitor back. Arms/clamp plates/VESA plates are
+  repositioned for 45 deg side monitors touching the centre monitor at the front corners;
+  actual hinge/lock hardware and cable routing are TBD. Monitors are viewer-only geometry
+  (not part of the CAD BOM/STEP exports).
 - **Donor chassis availability** - the second TK Racing chassis planned as a parts donor
   may be sold before purchase. All modelled "donor" parts are standard items (40120 /
   4080 / 4040 extrusion, 3 mm plexiglass, 220 mm VESA plates, fasteners) that can be
